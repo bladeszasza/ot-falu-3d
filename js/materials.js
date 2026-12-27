@@ -19,7 +19,7 @@ const LIFE=`
    if(e>0.){float roof=step(.42,aC.w),h1=fract(sin(dot(aC.xz+sd*7.,vec2(12.9,78.2)))*4375.5);
      if(aT.z<.5){float q=1.-smoothstep(0.,1.2,e);p.y*=q;if(q<.01)p=vec3(0.);}
      else if(aT.z<1.5){float q=smoothstep(0.,7.,e-h1*3.);p.y=mix(p.y,min(p.y,.35+.5*h1),roof>.5?smoothstep(0.,4.,e-h1*2.):q);float z=smoothstep(9.,15.,e);p.y=mix(p.y,-1.5,z);vMud=q*.6;}
-     else if(aT.z<2.5){float q=smoothstep(0.,.9,e-h1*.7);vChar=smoothstep(0.,.8,e);if(roof>.5)p.y=mix(p.y,.25+.3*h1,q);else p.y*=1.-.35*q*h1;float z=smoothstep(5.,8.,e);p.y=mix(p.y,-1.5,z);}
+     else if(aT.z<2.5){float q=smoothstep(.75,1.7,e-h1*.12);vChar=smoothstep(0.,1.1,e);if(roof>.5)p.y=mix(p.y,.25+.3*h1,q);else p.y*=1.-.35*q*h1;float z=smoothstep(5.,8.,e);p.y=mix(p.y,-1.5,z);}
      else if(aT.z<3.5){float q=smoothstep(0.,2.4,e-sd*2.);if(roof>.5){p.y-=q*(2.0+.3*sd);p.y+=q*(p.x*.13*(sd-.5)+p.z*.10*(sd-.4));p.y=max(p.y,.12+.3*h1);}else{p.y*=1.-.8*q;p.xz*=1.+.14*q*h1;}vMud=q;float z=smoothstep(11.,15.,e);p.y=mix(p.y,-1.5,z);}
      else if(aC.x<-9.05||(aC.x>-8.7&&aC.x<-8.5)){float q=smoothstep(0.,.5,e);if(aC.y>6.8&&distance(aC.xyz,transformed)>.002)p=mix(p,vec3(-10.85,4.,0.),q);else if(p.y>6.)p.y=mix(p.y,6.5+2.1*fract(sin(dot(floor(p.xz*2.+.5),vec2(12.9,78.2)))*4375.5),q);float z=smoothstep(4.,6.5,e);p.y=mix(p.y,-1.5,z);}
      else{float q=smoothstep(0.,.5,e-h1*.3);if(roof>.5){p.y-=q*(.9+sd);p.y+=q*(p.x*.22*(sd-.5));p.y=max(p.y,.2);}else p.y*=1.-.7*q*step(.35,h1);float z=smoothstep(4.,6.5,e);p.y=mix(p.y,-1.5,z);vMud=q*.3;}

@@ -12,7 +12,7 @@ let G=null;// a 3D rész, ha van
 const A={ch:0,m:'story',scr:false,playing:false,S:S1,rig:null};let ui;
 const small=()=>innerWidth<760,url=()=>{const u=new URL(location);u.searchParams.delete('ch');u.searchParams.delete('ev');if(A.m==='story'){if(A.ch)u.searchParams.set('ch',CH[A.ch].id)}else u.searchParams.set('ev',Math.round(toY(A.S)));history.replaceState(null,'',u)};
 let skyN=1,seq=null,rew=0,skyA=null,skyB=null,skyT=1,skySec=2,vfree=null;
-const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h]=CH[c].sh[i],[x,z]=G?G.where(k):[0,0];const o={x:x+dx,z:z+dz,d,az,el,a,b,h},m=small()&&CH[c].mob?.[i];if(m){[o.x,o.z,o.d,o.az,o.el]=[x+m[0],z+m[1],m[2],m[3],m[4]]}return o};
+const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h]=CH[c].sh[i],[x,z]=G?G.where(k):[0,0];const o={x:x+dx,z:z+dz,d,az,el,a,b,h},m=small()&&CH[c].mob?.[i];if(m){[o.x,o.z,o.d,o.az,o.el]=[x+m[0],z+m[1],m[2],m[3],m[4]]}else if(small()&&d<130)o.d=d*.84;return o};
 function setSky(n,s,sec){const to={gold:.35,fall:0,leaf:1,...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skyN=1;skySec=Math.max(.01,sec)}
 const mixs=(a,b,u)=>{const o={};for(const k in b)o[k]=lerp(a[k],b[k],u);o.az=a.az+(((b.az-a.az+540)%360)-180)*u;return o};
 function run(c,i,sec){const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
