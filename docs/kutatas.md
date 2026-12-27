@@ -13,7 +13,7 @@ A falvak: **Pat** (Páth, szlovákul Patince), **Izsa** (Iža), **Dunaradvány**
 2. **Melyik falut említik először?** Zsitvatőt, **1075-ben**: a garamszentbenedeki apátság kapott itt tizenegy halászt házastul. A többi név a 13. században tűnik fel: Virt 1256, Dunaradvány 1260, Izsa és Pat biztosan 1268.
 3. **Mi pusztított?** Háború (Radvány 1303, a török kor mind az öt helyen), földrengés (Izsa 1763, 1773, 1822), tűz (Zsitvatő 1847, Radvány 1885, Izsa 1899), jeges és nyári árvíz (Pat 1876-tól, Izsa 1899, Pat és Izsa 1965).
 4. **1965-ben** Paton 99, Izsán 273 (más forrás szerint 267) ház dőlt össze. **Dunaradványról, Virtről és Zsitvatőről nem találtam 1965-ös házveszteséget**, ezért az oldal sem mutat ilyet.
-5. **Melyik falu nőtt nagyra?** Izsa (1930: 2363 lakos) és Dunaradvány (1930: 1514). Pat és Virt mindig kicsi maradt. Zsitvatő a legrégebbi név az öt közül, mégsem lett belőle újra önálló falu.
+5. **Melyik falu nőtt nagyra?** Izsa (1930: 2363 lakos) és Dunaradvány (1930: 1514, Virttel együtt). Pat és Virt mindig kicsi maradt. Zsitvatő a legrégebbi név az öt közül, mégsem lett belőle újra önálló falu.
 6. **Miből épültek a házak?** Föld, vessző, nád és fa volt az alap egészen a 20. századig. Izsán a házak alapja és vagy száz kút a római erőd köveiből készült. 1965 után új házak épültek szlovákiai és csehországi járások segítségével.
 
 ---
