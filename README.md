@@ -16,6 +16,10 @@ An interactive 3D presentation about five neighbouring villages on the Slovak ba
 
 Languages: Hungarian, Slovak, English, German, Spanish, Dutch, Italian.
 
+| The Roman fort at Iža, simplified | The peace talks of 1606 | Patince under water, 1965 |
+|---|---|---|
+| ![Roman fort](img/fort.jpg) | ![Tents at the river mouth](img/peace.jpg) | ![Flooded houses](img/flood.jpg) |
+
 ## Using it
 
 - **Story:** 18 chapters. Step with the arrow keys, by swiping the text card, or with the buttons. The play button runs through them.
