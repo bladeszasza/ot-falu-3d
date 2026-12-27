@@ -22,7 +22,7 @@ Languages: Hungarian, Slovak, English, German, Spanish, Dutch, Italian.
 
 ## Using it
 
-- **Story:** 20 chapters. Step with the arrow keys, by swiping the text card, or with the buttons. The play button runs through them.
+- **Story:** 21 chapters. Step with the arrow keys, by swiping the text card, or with the buttons. The play button runs through them.
 - **Explore:** drag the time bar and click a village.
 - **Compare:** estimated house counts, disasters, building materials and first mentions of the five villages side by side. A separate table shows which disaster struck which villages at the same time; click a year to see it in the landscape.
 
@@ -32,8 +32,8 @@ Labels in the picture carry a mark for the kind of evidence, and every chapter h
 
 | Kind | Examples |
 |---|---|
-| Excavated or still visible | Neolithic pits near Patince; the Roman fort at Iža (172 × 172 m) and the marching camps; Avar-period graves at Žitavská Tôň and Virt; the 11th to 12th century sunken houses near Patince; the church of Patince |
-| Written source | charters of 1075 to 1268; the destruction of Radvaň in 1303; tax lists of the 16th to 18th centuries; the earthquakes of 1763 and 1822 at Iža; the fires of 1847, 1885 and 1899; the floods of 1876, 1899 and 1965 |
+| Excavated or still visible | Neolithic pits near Patince; the Roman fort at Iža (172 × 172 m) and the marching camps; Avar-period graves at Žitavská Tôň and Virt, with the earrings, braid clasps and harness mounts of the horsemen; the 11th to 12th century sunken houses near Patince; the church of Patince |
+| Written source | charters of 1075 to 1268; the destruction of Radvaň in 1303; tax lists of the 16th to 18th centuries; sturgeon catches at Iža, Patince and Radvaň from 1569 to 1581; the millers’ dance recorded at Radvaň; the roofed grave crosses of Iža; the earthquakes of 1763 and 1822 at Iža; the fires of 1847, 1885 and 1899; the floods of 1876, 1899 and 1965 |
 | Local memory | grazing cattle, the poultry and washing clothes at the Danube below Patince, told by local people and published without names |
 | Typical of the region | rammed-earth and mud-brick farmhouses, clothing, the shape of the houses built after 1965 |
 | Our reconstruction | the exact place of single houses, extent of marsh, forest and flood water, tents of the 1606 peace talks, number of houses where no count exists |
@@ -52,6 +52,8 @@ Villages that no longer exist (Lándor, Örs, Jenő, Astanc, Halas, medieval Ži
 - Excavation at Iža, Ďatelinová Street, *Slovenská archeológia* 62/1, 2014: [PDF](https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_2014_1.pdf)
 - Living Danube Limes, Leányvár–Iža, 2021
 - Village histories: [Patince](https://www.obecpatince.sk/obec-2/historia-1/), [e-obce.sk](https://www.e-obce.sk/obec/iza/2-historia.html)
+- Gy. Alapy, *A csallóközi halászat története*, 1933 (sturgeon fishing): [PDF](https://www.jamk.hu/ek/public/10020402/alapy_sz.pdf)
+- J. Liszka, *Fejezetek a szlovákiai Kisalföld néprajzából*, 1992 (grave crosses): [PDF](https://kisebbsegkutato.tk.hu/uploads/files/olvasoszoba/magyarsagkutataskonyvtara/Fejezetek_a_szlovakiai_kisalfold_neprajzabol.pdf)
 - P. Danišovič on the 1965 flood, *Geografický časopis* 18, 1966: [PDF](https://www.sav.sk/journals/uploads/01311032GEOG_1966_1_Danisovic.pdf)
 
 The complete list is in the "Sources" window of the site and in the research notes.

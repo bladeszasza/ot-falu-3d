@@ -328,6 +328,52 @@ Patról származó, név nélkül közölt visszaemlékezések szerint a tehenek
 - A többi faluról nincs ilyen adatunk. Valószínű, hogy hasonló volt, de ezt nem állítjuk.
 - ⬜ Saját rekonstrukció: a palló, a sulykolás, a tehenek színe, az állatok száma és a hétköznapi ruha.
 
+### Viselet és szokás a korábbi korokból
+
+Az „Élet a Duna partján" fejezet mintájára megnéztük, melyik korábbi korból maradt helyi adat. Csak azt tettük be, ami az öt falu valamelyikéhez köthető.
+
+**Avar lovas, Zsitvatő, 8. század második fele** 🟩 ([Budinský-Krička 1956][sla56])
+
+- A 26. sír gazdag lovasáé: két arany fülbevaló háromszemű csüngővel; két aranyozott, hatszögletű hajfonatszorító, a hosszú viseléstől megkopva; öv, kengyel, lándzsa. A lova fején tolldísz tartója volt, bőrre szegelt aranyozott pántokból. A toll nem maradt meg.
+- A 24. sírból való a nyolc aranyozott korong a lószerszámról: kettő a kantárról, kettő a szügyről, négy a hátsó részről. A szíjvégek és a kerek övveretek mintája a 29. és a 31. sír.
+- ⬜ A képen látható alak tehát **több sír leleteit egyesíti**. A ruha szabása és színe, a nyereg és a takaró a mi rekonstrukciónk.
+
+**Vizafogás, 1569–1581** 🟦 ([Alapy Gyula 1933][alapy], a komáromi számadások alapján)
+
+| Év | Adat |
+|---|---|
+| 1569 | Az udvar új gátakat állíttatott Izsánál és Patnál. Izsánál 29 viza és egy tok, Patnál 7 viza |
+| 1570 | A komáromi halászok az izsai és a pati vízen is halásztak; Sántha Gergely két emberét a törökök kirabolták |
+| 1572 | Komárom, Izsa és Pat vizén együtt 147 viza |
+| 1575. január 1. | „Dunaradvány körül" a jég alól tíz és fél mázsás vizát húztak ki |
+| 1575 | Izsánál 35 viza |
+| 1581 | Izsánál 64 viza és 8 tok |
+
+- A halat Komáromból szekéren, néha hajón vitték Bécsbe, élve vagy besózva.
+- A forrás a helyet nevezi meg, nem a halászokat: többnyire **komáromiak** dolgoztak itt. Ezért az oldal sem állítja, hogy izsaiak fogták a halat.
+- A gát alakja 🟨 Alapy általános leírása: vastag cölöpök, köztük vesszőfonat, szűk nyílás, belül kanyargó sorok. A helye és mérete ⬜.
+- A mázsát nem számoltuk át. A későbbi bécsi mázsa kb. 56 kg volt, de nem tudjuk, a számadás melyik mértéket használta.
+- ⬜ A halászok ruhája, a szekér, a jégen álló emberek és a lék képe.
+- Izsánál a tokfogást állítólag már egy 1276-os pápai oklevél említi. Ezt csak [Borovszkynál][bk7] találtuk, ezért az oldalon nincs rajta.
+
+**Molnárveszedelem, a molnárok tánca** 🟦 ([A Vág–Garam köze][tanc])
+
+- Dunaradványon és Mocson gyűjtötték. A céhek báljain a céhmester elkiáltotta: „Jön a molnárveszedelem!" Egyre gyorsabb csárdás következett, majd a süllyedő malom jelenete, jajgatva futkosó táncosokkal.
+- A kora **bizonytalan**. A képen a 19. század első feléhez tettük, mert akkor Radványnál működtek a hajómalmok. A molnárcéh végét 1874-re csak a [hu.wiki][whu_rad] teszi.
+- ⬜ A bál helye, a hangszerek, a ruhák és a lépések.
+
+**Pati dohány, 1851** 🟦: Fényes Elek szerint a pati lakosok „igen erős dohányt termesztenek" (a [hu.wiki][whu_pat] idézi). A szárítóállvány és a palánták elrendezése ⬜.
+
+**Izsai tetejes keresztek, 20. század** 🟦 ([Liszka József 1992][liszka]): a római katolikus temető tetejes fakeresztjeit minden évben, halottak napja előtt fehérre festették. Valószínűleg asztalos készítette őket. Hogy ma mennyi áll még, nem tudjuk. A sírok rendje és a képen látható emberek ⬜.
+
+**Izsai túró, 20. század** 🟪: Izsa polgármestere mesélte az [Új Nőnek][retes], hogy az asszonyok présben tégla alakúra formálták a túrót, mert úgy többet tudtak vinni a komáromi piacra. Évszám nincs hozzá.
+
+**Amit nem vettünk át**
+
+- A Borovszkynál leírt színes női viselet Naszvadé, Szentpéteré és Martosé. Nem tudjuk, hogy az öt faluban is ilyet hordtak-e.
+- **Izsap nem Izsa.** A csallóközi Izsap szokásait könnyű összekeverni az izsaiakkal.
+- **Virtről és Zsitvatőről** a 20. század előtti népszokást vagy viseletet nem találtunk.
+
 ### Hajók a Dunán 🟨
 
 A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA][sita]; [Wien Geschichte Wiki][ddsg]), és az út ezen a szakaszon vezet el. A hajók formája, a vontatott uszályok és a mai áruszállító és szállodahajó ⬜ vázlatos, nem egy-egy valódi hajó képe. Az évhatárok (gőzös 1832–1958, áruszállító 1968-tól, szállodahajó 1996-tól) a mi választásunk. A képen a távoli hajók nagyobbak a valóságosnál, hogy látszódjanak.
@@ -348,6 +394,9 @@ A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA]
 10. Voltak-e helyi járványok? Ehhez az egyházi anyakönyveket kellene átnézni.
 11. Hol állt pontosan Örs, Jenő és Astanc, és mi lett Astanc sorsa?
 12. Meddig jártak Patról a Dunához legeltetni és mosni? Van-e róla fénykép vagy leírás?
+13. Mikori a molnárveszedelem, és meddig táncolták Dunaradványon?
+14. Mi áll az izsai lakodalomról 1935-ben és a dunaradványi lakodalomról 1976-ban közölt néprajzi írásokban? Csak a címüket találtuk meg, a szövegüket nem.
+15. Áll-e még tetejes fakereszt az izsai temetőben?
 
 **Amit kihagytunk:** azt az állítást, hogy a vidék a 9. században lett a Magyar Királyság része. Ez téves, a királyság 1000 körül jött létre.
 
@@ -405,6 +454,9 @@ A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA]
 [netf]: https://netfolk.blog.hu/2014/07/26/izsai_viselet
 [ma7]: https://ma7.sk/tajaink/multidezo-husvetvaras-a-hajdani-izsai-kantor-lanyaval
 [tanc]: https://tanc.elohagyomany.sk/vaggaramkoze.html
+[alapy]: https://www.jamk.hu/ek/public/10020402/alapy_sz.pdf
+[liszka]: https://kisebbsegkutato.tk.hu/uploads/files/olvasoszoba/magyarsagkutataskonyvtara/Fejezetek_a_szlovakiai_kisalfold_neprajzabol.pdf
+[retes]: https://www.ujno.sk/az-izsai-retesfesztivalrol-es-toledoi-csipkerol
 [sita]: https://sita.sk/nasadoprava/na-trase-vieden-bratislava-budapest-zacala-pravidelna-lodna-doprava-pred-189-rokmi/
 [ddsg]: https://www.geschichtewiki.wien.gv.at/Donaudampfschifffahrtsgesellschaft
 [osm]: https://www.openstreetmap.org/copyright

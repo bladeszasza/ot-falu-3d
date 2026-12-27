@@ -12,10 +12,10 @@ let G=null;// a 3D rész, ha van
 const A={ch:0,m:'story',scr:false,playing:false,S:S1,rig:null};let ui;
 const small=()=>innerWidth<760,url=()=>{const u=new URL(location);u.searchParams.delete('ch');u.searchParams.delete('ev');if(A.m==='story'){if(A.ch)u.searchParams.set('ch',CH[A.ch].id)}else u.searchParams.set('ev',Math.round(toY(A.S)));history.replaceState(null,'',u)};
 let skyN=1,seq=null,rew=0,skyA=null,skyB=null,skyT=1,skySec=2,vfree=null;
-const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h]=CH[c].sh[i],[x,z]=G?G.where(k):[0,0];const o={x:x+dx,z:z+dz,d,az,el,a,b,h},m=small()&&CH[c].mob?.[i];if(m){[o.x,o.z,o.d,o.az,o.el]=[x+m[0],z+m[1],m[2],m[3],m[4]]}else if(small()&&d<130)o.d=d*.84;return o};
+const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h,,,y]=CH[c].sh[i],[x,z]=G?G.where(k):[0,0];const o={x:x+dx,z:z+dz,d,az,el,a,b,h,y},m=small()&&CH[c].mob?.[i];if(m){[o.x,o.z,o.d,o.az,o.el]=[x+m[0],z+m[1],m[2],m[3],m[4]]}else if(small()&&d<130)o.d=d*.84;return o};
 function setSky(n,s,sec){const to={gold:.35,fall:0,leaf:1,...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skyN=1;skySec=Math.max(.01,sec)}
 const mixs=(a,b,u)=>{const o={};for(const k in b)o[k]=lerp(a[k],b[k],u);o.az=a.az+(((b.az-a.az+540)%360)-180)*u;return o};
-function run(c,i,sec){const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
+function run(c,i,sec){const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,y:q.y,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sh[i][10]||CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
 A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A.m='story';ui.setMode('story');ui.chapter(i);url();if(!G)return;const q=shot(i,0),dS=Math.abs(q.a-A.S),tok=A.tok={};layout();G.need(CH[i]);
   if(o.now){A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);run(i,0,0);A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},0);return}
   if(was===0&&i===1&&wasM==='story'&&!calm){rew=1;setSky(CH[i].sky,CH[i].sea,6);run(i,0,6.5);return}
@@ -26,7 +26,8 @@ A.play=()=>{A.playing=!A.playing;ui.setPlay(A.playing);if(A.playing&&A.m==='free
 const stop=()=>{if(A.playing){A.playing=false;ui.setPlay(false)}};
 A.mode=m=>{if(m===A.m)return;if(m==='story')return A.goto(chapterAt(A.S));stop();A.m='free';seq=null;rew=0;ui.setMode('free');ui.vill.hidden=true;ui.free();layout();url();if(!G)return;freeS(2);const v=A.rig.v;if(v.d<900)A.rig.fly({x:v.x,z:v.z,d:small()?3600:2600,az:v.az,el:26},2.4)};
 A.scrub=S=>{stop();A.scr=true;seq=null;rew=0;A.S=S;if(A.m==='story'){ui.now&&0}else freeS()};
-const freeS=s=>{const c=chapterAt(A.S);if(s||c!==A.fc){A.fc=c;setSky(CH[c].sky,CH[c].sea,s||1.2)}};
+// szabad nézetben egy fejezeten belül is válthat az évszak (saját évszakú beállítás)
+const seaAt=(c,S)=>CH[c].sh.find(h=>h[10]&&S>=h[6]-.3&&S<=h[7]+.4),freeS=s=>{const c=chapterAt(A.S),h=seaAt(c,A.S),k=h?c+.5:c;if(s||k!==A.fc){A.fc=k;setSky(h?h[9]:CH[c].sky,h?h[10]:CH[c].sea,s||1.2)}};
 A.scrubEnd=S=>{A.scr=false;if(A.m==='story'){const c=chapterAt(S);if(c!==A.ch){A.ch=c;ui.chapter(c);url();if(G){setSky(CH[c].sky,CH[c].sea,1.5);const q=shot(c,0);run(c,0,3);seq.keep=1;A.rig.drift=0;void q}}}else url()};
 A.village=v=>{stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.free();ui.village(v);layout();url();if(!G)return;const[x,z]=G.site(v,toY(A.S));A.rig.fly({x,z,d:small()?1500:1050,az:196,el:27},3);A.rig.drift=.8;A.fc=-1;freeS()};
 A.when=(v,S)=>{A.village(v);if(!G){return}const s0=A.S;G.ahead(S-2,S+2);vfree={a:s0,b:clamp(S,S0,S1),t:0};const[x,z]=G.site(v,toY(S));A.rig.fly({x,z,d:small()?1300:900,az:200,el:25},3);A.rig.drift=.8};
@@ -54,7 +55,7 @@ async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U
     if(vfree){vfree.t+=dt/(vfree.sec||2.6);A.S=lerp(vfree.a,vfree.b,clamp(vfree.t));if(vfree.t>=1){vfree=null;url()}freeS()}
     const S=A.S,Y=toY(S);U.uS.value=S;applyEra(S,Y);if(rew){L.uFl.value.set(-1,-1,-1);L.uIce.value=0}dis.visible=life.g.visible=!rew;
     if(skyT<1||skyN){skyN=0;skyT=Math.min(1,skyT+dt/skySec);const m=mixs(skyA,skyB,skyT);sky.apply(m);L.uGold.value=m.gold;L.uFall.value=m.fall;PL.PU.uLeaf.value=m.leaf>.5?1:0}
-    rig.tick(dt,calm);life.tick(dt,S,rig,calm);U.uCam.value.copy(cam.position);sky.follow(v3.set(rig.v.x,rig.v.y,rig.v.z),rig.v.d*rig.k);PL.syncPlants(sky);wat.userData.tick();vil.userData.tick(cam.position,S);sc.tick(rew?0:dt,S,cam.position);if(rew)sc.g.visible=false;else sc.g.visible=true;cam.updateMatrixWorld();
+    rig.tick(dt,calm);life.tick(dt,S,rig,calm);U.uCam.value.copy(cam.position);sky.follow(v3.set(rig.v.x,rig.v.y,rig.v.z),rig.v.d*rig.k);PL.syncPlants(sky);wat.userData.tick();vil.userData.tick(cam.position,S,rig.v,rig.v.d*rig.k<2600?Math.max(14,rig.v.d*rig.k*.75):9e9);sc.tick(rew?0:dt,S,cam.position);if(rew)sc.g.visible=false;else sc.g.visible=true;cam.updateMatrixWorld();
     if(!s&&!rew&&(idle+=dt)>.4){idle=0;sc.ahead(S-1,S+3)}}
   const draw=()=>{ren.render(scene,cam);ui.tick(A.S,toY(A.S),cam,Object.assign(v=>{const[x,z]=G.site(v,toY(A.S));return[x,z,ground(x,z)+12]},{y:(x,z)=>ground(x,z)+12}),rew?[]:flood(sc.tags),A.m==='story'?(CH[A.ch].v.length<5?CH[A.ch].v:[]):[],wide())};
   // nagy vízfelületnél jelöljük, hogy a kiterjedése vázlat
