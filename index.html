@@ -1,2 +1,46 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>dev</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;overflow:hidden}canvas{width:100%;height:100%;display:block}</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head><body><canvas id="view"></canvas><script type="module" src="js/main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Öt falu a Duna mentén</title>
+<meta name="description" content="Pat, Izsa, Dunaradvány, Virt és Zsitvatő története 3D-ben, az első telepektől máig.">
+<meta name="theme-color" content="#14272b">
+<meta property="og:title" content="Öt falu a Duna mentén">
+<meta property="og:description" content="Five villages on the Slovak bank of the Danube, from the first settlers until today, in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bladeszasza.github.io/ot-falu-3d/img/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314272b'/%3E%3Cpath d='M3 22q5-4 10 0t10 0 6-1' fill='none' stroke='%237fc0c4' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M8 16l8-8 8 8' fill='none' stroke='%23e8b98a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/vollkorn@5.2.8/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.2.9/index.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+</head>
+<body class="loading">
+<canvas id="view" tabindex="0"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="pins"></div>
+<header id="top">
+  <button id="brand" type="button"><b data-t="ui.title"></b></button>
+  <nav>
+    <div class="seg" role="group"><button id="m-story" type="button" data-t="ui.story"></button><button id="m-free" type="button" data-t="ui.free"></button></div>
+    <button id="b-cmp" type="button" class="tb"><svg viewBox="0 0 20 20"><path d="M3 16V9M8 16V4M13 16v-5M18 16V7"/></svg><span data-t="ui.compare"></span></button>
+    <button id="b-ab" type="button" class="tb"><svg viewBox="0 0 20 20"><path d="M4 4h8l4 4v8H4zM7 10h6M7 13h6"/></svg><span data-t="ui.about"></span></button>
+    <label class="tb lang"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c4 4 4 10 0 14M10 3c-4 4-4 10 0 14"/></svg><select id="lang"></select></label>
+  </nav>
+</header>
+<main id="card" aria-live="polite"></main>
+<aside id="vill" hidden></aside>
+<footer id="bar">
+  <button id="prev" type="button" class="rb"><svg viewBox="0 0 20 20"><path d="M12.500 4.500L7 10l5.500 5.500"/></svg></button>
+  <button id="play" type="button" class="rb"><svg viewBox="0 0 20 20"><path class="pl" d="M7 4.500v11l8.500-5.500z"/><path class="pa" d="M7 5v10M13 5v10"/></svg></button>
+  <div id="tl"><svg id="riv" preserveAspectRatio="none" viewBox="0 0 392 20"></svg><div id="dots"></div><input id="time" type="range" min="0" max="392" step="0.25"><output id="now"></output></div>
+  <button id="list" type="button" class="rb"><svg viewBox="0 0 20 20"><path d="M4 5.500h12M4 10h12M4 14.500h12"/></svg></button>
+  <button id="next" type="button" class="rb"><svg viewBox="0 0 20 20"><path d="M7.500 4.500L13 10l-5.500 5.500"/></svg></button>
+</footer>
+<dialog id="dlg"></dialog>
+<div id="load"><p class="lt" data-t="ui.title"></p><p class="ls" data-t="ui.sub"></p><i><b></b></i></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -173,7 +173,10 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(...p)=>g.add(sin
   // pati gőzszivattyú-telep, 1897
   a(B=>{walls(B,'brick',{L:15,W:9,h:5.4,r:3,t:[1.05,.98,.92],w:0,base:.8});roof(B,'tile',{L:15,W:9,h:5.4,r:3,ov:.4,t:[.95,.85,.8]});for(let i=0;i<4;i++)win(B,side(15,9,'s'),-5.2+i*3.5,1.4,1.3,2.4,{t:[.9,.9,.86]});door(B,15,9,'f',0,1.8,2.8);B.with({w:0,o:.5,tint:[1,.92,.86]},()=>B.lathe('brick',-10,0,[[1.5,-.5],[1.4,2.5],[1.05,3],[.72,21],[.86,21.2],[.86,21.8],[.6,21.8]],12))},2818,284,-.89,1897,9999,'pit','#ffffff');
   return g}
+const POS={reng:AT.ch,gat77:[300,1140],breach:BREACH,virtg:[2790,-330]};
 export class Scenes{constructor(C){this.C=C;this.m={};this.g=new THREE.Group();this.tags=[]}
+  has(k){return!!S[k]}
+  pos(k){return AT[k]||POS[k]}
   need(k){if(!this.m[k]){const s=S[k][2](this.C).end();s.key=k;s.w=[S[k][0],S[k][1]];this.m[k]=s;this.g.add(s.g);this.C.built?.(k)}return this.m[k]}
   // a közeledő jeleneteket előre felépítjük
   ahead(s0,s1){for(const k in S)if(!this.m[k]&&S[k][0]<s1&&S[k][1]>s0){this.need(k);return true}return false}

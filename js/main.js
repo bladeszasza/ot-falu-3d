@@ -1,27 +1,62 @@
+// Öt falu a Duna mentén: a jelenet összerakása és a bemutató vezérlése.
 import * as THREE from 'three';
-import {loadGeo,height} from './geo.js';
-import {makeTextures} from './textures.js';
-import {makeMats,U} from './materials.js';
-import {Sky} from './sky.js';
-import {terrain,water,L,ground,SITE,SPOTS} from './land.js';
-import {initPlants,forest,setMats,syncPlants,PU} from './plants.js';
-import {villages} from './houses.js';
-import {Scenes,landmarks,disasters,AT,WIN} from './scenes.js';
-import {applyEra} from './era.js';
+import {clamp,lerp} from './util.js';
+import {t,setLang,guess} from './i18n.js';
+import {UI} from './ui.js';
+import {CH,SKY,chapterAt} from './story.js';
 import {toS,toY,S0,S1} from './time.js';
-import {clamp,lerp,ease,smooth} from './util.js';
-const Q=new URLSearchParams(location.search),mob=matchMedia('(pointer:coarse)').matches||innerWidth<760,low=Q.has('low')?Q.get('low')==='1':mob;
-const cv=document.getElementById('view'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance',logarithmicDepthBuffer:false});
-ren.setPixelRatio(Math.min(devicePixelRatio,low?1.5:1.75));ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.0;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,60000);
-const V={tx:0,ty:0,tz:0,d:9000,az:180,el:35};let S=390,time=0;
-function place(){const a=V.az*Math.PI/180,e=V.el*Math.PI/180;cam.position.set(V.tx+Math.sin(a)*Math.cos(e)*V.d,V.ty+Math.sin(e)*V.d,V.tz-Math.cos(a)*Math.cos(e)*V.d);const g=ground(cam.position.x,cam.position.z)+Math.max(.6,V.d*.006);if(cam.position.y<g)cam.position.y=g;cam.lookAt(V.tx,V.ty,V.tz);cam.near=clamp(V.d*.02,.12,40);cam.far=clamp(V.d*30,16000,60000);cam.updateProjectionMatrix()}
-const t0=performance.now(),log=[];const mark=n=>log.push(n+' '+Math.round(performance.now()-t0));
-await loadGeo();mark('geo');const T=makeTextures(low);mark('tex');const M=makeMats(T);setMats(M);const sky=new Sky(scene,low?1024:2048);
-const land=terrain(low,T);scene.add(land);mark('land');const wat=water(low);scene.add(wat);mark('water');initPlants(T,ren,low?.5:1);mark('plants');const wood=forest(low?.35:1);scene.add(wood);mark('forest');const vil=villages(M,low);scene.add(vil);mark('houses');
-const C={M,T,L,U,low,S:()=>S},lm=landmarks(C);scene.add(lm);mark('landmarks');const sc=new Scenes(C);scene.add(sc.g);const dis=disasters(C,vil.userData.list);scene.add(dis);mark('fx');
-sky.apply({alt:32,az:215,cover:.35,haze:1,snow:0,dim:1});
-function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
-function frame(dt){time+=dt;U.uTime.value=time;U.uS.value=S;const Y=toY(S);applyEra(S,Y);place();U.uCam.value.copy(cam.position);sky.follow(new THREE.Vector3(V.tx,V.ty,V.tz),V.d);syncPlants(sky);wat.userData.tick();vil.userData.tick(cam.position,S);sc.tick(dt,S,cam.position);ren.render(scene,cam)}
-let last=0;ren.setAnimationLoop(t=>{frame(Math.min(.05,(t-last)/1000));last=t});
-window.__v={V,U,L,sky,ren,scene,cam,log,set S(v){S=v},get S(){return S},year(y){S=toS(y)},go(x,z,d,az,el,y){Object.assign(V,{tx:x,tz:z,ty:y??ground(x,z),d,az,el})},frame,SITE,vil,ground,PU,sc,AT,WIN,show(k,d=60,az=180,el=18,s,dx=0,dz=0){S=s??(WIN[k][0]+Math.min(WIN[k][1],392))/2;sc.need(k);const m=sc.m[k];this.go(m.X+dx,m.Z+dz,d,az,el);return S}};
+const Q=new URLSearchParams(location.search),coarse=matchMedia('(pointer:coarse)').matches,low=Q.has('low')?Q.get('low')==='1':coarse||innerWidth<760,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s),cv=$('#view'),tick=()=>new Promise(r=>setTimeout(r,0));
+await setLang(guess());for(const e of document.querySelectorAll('#load [data-t]'))e.textContent=t(e.dataset.t);const prog=p=>{$('#load b').style.width=p+'%';return tick()};
+let G=null;// a 3D rész, ha van
+const A={ch:0,m:'story',scr:false,playing:false,S:S1,rig:null};let ui;
+const small=()=>innerWidth<760,url=()=>{const u=new URL(location);u.searchParams.delete('ch');u.searchParams.delete('ev');if(A.m==='story'){if(A.ch)u.searchParams.set('ch',CH[A.ch].id)}else u.searchParams.set('ev',Math.round(toY(A.S)));history.replaceState(null,'',u)};
+let seq=null,rew=0,skyA=null,skyB=null,skyT=1,skySec=2,vfree=null;
+const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h]=CH[c].sh[i],[x,z]=G?G.where(k):[0,0];return{x:x+dx,z:z+dz,d,az,el,a,b,h}};
+function setSky(n,s,sec){const to={...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skySec=Math.max(.01,sec)}
+const mixs=(a,b,u)=>{const o={};for(const k in b)o[k]=lerp(a[k],b[k],u);o.az=a.az+(((b.az-a.az+540)%360)-180)*u;return o};
+function run(c,i,sec){const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};G.ahead(q.a,q.b)}
+A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A.m='story';ui.setMode('story');ui.chapter(i);url();if(!G)return;const q=shot(i,0),dS=Math.abs(q.a-A.S),tok=A.tok={};layout();G.need(CH[i]);
+  if(o.now){A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);run(i,0,0);A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},0);return}
+  if(was===0&&i===1&&wasM==='story'&&!calm){rew=1;setSky(CH[i].sky,CH[i].sea,6);run(i,0,6.5);return}
+  if(dS>44||calm){$('#veil').classList.add('on');await new Promise(r=>setTimeout(r,400));if(A.tok!==tok)return;A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1)*1.5,az:q.az-16,el:q.el+7},0);run(i,0,calm?0:2.6);setTimeout(()=>$('#veil').classList.remove('on'),120);return}
+  setSky(CH[i].sky,CH[i].sea,3.2);const L=Math.hypot(q.x-A.rig.v.x,q.z-A.rig.v.z);run(i,0,clamp(2.4+L/2600,2.6,5.2))};
+A.step=d=>{if(A.m==='free')return A.goto(clamp(chapterAt(A.S)+(d>0?1:0),1,CH.length-1));A.goto(A.ch+d)};
+A.play=()=>{A.playing=!A.playing;ui.setPlay(A.playing);if(A.playing&&A.m==='free')A.goto(chapterAt(A.S));A.pt=0};
+const stop=()=>{if(A.playing){A.playing=false;ui.setPlay(false)}};
+A.mode=m=>{if(m===A.m)return;if(m==='story')return A.goto(chapterAt(A.S));stop();A.m='free';seq=null;rew=0;ui.setMode('free');ui.vill.hidden=true;ui.free();layout();url();if(!G)return;setSky(freeSky(),{},2);const v=A.rig.v;if(v.d<900)A.rig.fly({x:v.x,z:v.z,d:small()?3600:2600,az:v.az,el:26},2.4)};
+const freeSky=()=>{A.fc=chapterAt(A.S);const c=CH[A.fc];return Object.assign(SKY[c.sky],{}),c.sky};
+A.scrub=S=>{stop();A.scr=true;seq=null;rew=0;A.S=S;if(A.m==='story'){ui.now&&0}else freeS()};
+const freeS=()=>{const c=chapterAt(A.S);if(c!==A.fc){A.fc=c;setSky(CH[c].sky,CH[c].sea,1.2)}};
+A.scrubEnd=S=>{A.scr=false;if(A.m==='story'){const c=chapterAt(S);if(c!==A.ch){A.ch=c;ui.chapter(c);url();if(G){setSky(CH[c].sky,CH[c].sea,1.5);const q=shot(c,0);run(c,0,3);seq.keep=1;A.rig.drift=0;void q}}}else url()};
+A.village=v=>{stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.free();ui.village(v);layout();url();if(!G)return;const[x,z]=G.site(v,toY(A.S));A.rig.fly({x,z,d:small()?1500:1050,az:196,el:27},3);A.rig.drift=.8;A.fc=-1;freeS()};
+A.when=(v,S)=>{A.village(v);if(!G){return}const s0=A.S;G.ahead(S-2,S+2);vfree={a:s0,b:clamp(S,S0,S1),t:0};const[x,z]=G.site(v,toY(S));A.rig.fly({x,z,d:small()?1300:900,az:200,el:25},3);A.rig.drift=.8};
+A.closeVillage=()=>{layout()};
+A.lang=async l=>{await setLang(l);try{localStorage.setItem('ot-falu-lang',l)}catch{}const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u);const v=ui.vv;ui.paint();if(v&&!ui.vill.hidden){ui.free();ui.village(v)}else if(A.m==='story')ui.chapter(A.ch);else ui.free();ui.setPlay(A.playing);if(ui.dlg.open)ui.dlg.close()};
+// a kép közepe a kártyától szabadon maradó rész közepére kerül
+function layout(){const r=A.rig;if(!r)return;const w=innerWidth,h=innerHeight,p=ui.vill.hidden?ui.card:ui.vill;if(small()){const c=clamp(p.offsetHeight||h*.36,60,h*.56);r.oy=-(c+30)/2/h*.92;r.ox=0;r.pk=clamp(1.0+(1.25-w/(h-c-110))*.75,1,1.75)}else{r.ox=Math.min(.17,(p.offsetWidth+18)/2/w);r.oy=-.025;r.pk=clamp(1.5/(w/h),1,1.5)}}
+addEventListener('keydown',e=>{if(e.target.matches('input,select')||ui?.dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();A.step(1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();A.step(-1)}else if(k==='Home')A.goto(0);else if(k===' '&&!e.target.matches('button,summary,a')){e.preventDefault();A.play()}else if(k==='Escape'&&!ui.vill.hidden)ui.vill.querySelector('.x').click()});
+ui=new UI(A);ui.v3=new THREE.Vector3();ui.paint();ui.setPlay(false);
+const first=()=>{const c=CH.findIndex(c=>c.id===Q.get('ch')),y=parseFloat(Q.get('ev'));if(isFinite(y)){A.S=clamp(toS(y),S0,S1);A.goto(0,{now:1});A.S=clamp(toS(y),S0,S1);A.m='x';A.mode('free')}else A.goto(c>0?c:0,{now:1})};
+async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U},{Sky},LD,PL,{villages},{applyEra},{Scenes,landmarks,disasters},{Rig}]=await Promise.all(['geo','textures','materials','sky','land','plants','houses','era','scenes','rig'].map(m=>import(`./${m}.js`)));const{L,ground,SITE}=LD;
+  const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});let pr=Math.min(devicePixelRatio,low?1.6:1.75);ren.setPixelRatio(pr);ren.toneMapping=THREE.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,60000);await loadGeo();await prog(18);const T=makeTextures(low);await prog(52);const M=makeMats(T);PL.setMats(M);const sky=new Sky(scene,low?1024:2048);scene.add(LD.terrain(low,T));await prog(66);const wat=LD.water(low);scene.add(wat);await prog(72);PL.initPlants(T,ren,low?.5:1);await prog(78);scene.add(PL.forest(low?.35:1));await prog(84);const vil=villages(M,low);scene.add(vil);await prog(90);
+  const C={M,T,L,U,low,S:()=>A.S};scene.add(landmarks(C));const sc=new Scenes(C);scene.add(sc.g);const dis=disasters(C,vil.userData.list);scene.add(dis);await prog(95);
+  const rig=A.rig=new Rig(cam,cv);rig.onUser=()=>{if(seq)seq.user=1;stop()};
+  G={where:k=>k==='c'?[0,0]:k==='zitf'?[3915,85]:sc.pos(k)||SITE[k],site:(v,y)=>v==='pat'&&y<1762?SITE.pat0:SITE[v],need:c=>{for(const s of c.sh)sc.pos(s[0])&&s[0]!=='zitf'&&s[0]!=='c'&&sc.has(s[0])&&sc.need(s[0])},ahead:(a,b)=>sc.ahead(a,b)};
+  const size=()=>{const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;layout();ui.paint();if(A.m==='story'&&ui.i!==w){ui.chapter(A.ch)}};let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,120)});ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;
+  cv.addEventListener('click',()=>{});const v3=new THREE.Vector3();let time=0,idle=0,ms=16,nf=0;
+  const wide=()=>rig.v.d*rig.k>430;
+  function upd(dt){time+=dt;U.uTime.value=time;const s=seq;if(s){s.t+=dt;const e=s.t-s.sec,q=s.q;if(rew){const u=clamp(s.t/s.sec);A.S=lerp(s.from,q.a,u*u*(3-2*u));if(u>=1)rew=0}else if(!s.keep){if(e<0)A.S=lerp(s.from,q.a,clamp(s.t/s.sec));else A.S=lerp(q.a,q.b,clamp(e/Math.min(q.h,9)))}
+      if(e>=0&&!s.user&&!rig.f){rig.drift=q.d>3000?.55:q.d>300?1.0:1.5;if(e>q.h&&s.i<CH[s.c].sh.length-1){const n=CH[s.c].sh[s.i+1],p=CH[s.c].sh[s.i],far=Math.hypot(n[1]-p[1],n[2]-p[2])+(n[0]!==p[0]?900:0);run(s.c,s.i+1,clamp(3+far/1500,3.4,5.5))}}
+      if(A.playing&&e>0){A.pt=(A.pt||0)+dt;const need=8+CH[s.c].sh.slice(0,-1).reduce((a,h)=>a+h[8]*0,0);if(s.i===CH[s.c].sh.length-1&&A.pt>need){A.pt=0;if(A.ch<CH.length-1)A.goto(A.ch+1);else stop()}}}
+    if(vfree){vfree.t+=dt/2.6;A.S=lerp(vfree.a,vfree.b,clamp(vfree.t));if(vfree.t>=1){vfree=null;url()}freeS()}
+    const S=A.S,Y=toY(S);U.uS.value=S;applyEra(S,Y);if(rew){L.uFl.value.set(-1,-1,-1);L.uIce.value=0}dis.visible=!rew;
+    if(skyT<1||!upd.k){skyT=Math.min(1,skyT+dt/skySec);const m=mixs(skyA,skyB,skyT);sky.apply(m);L.uGold.value=m.gold;L.uFall.value=m.fall;PL.PU.uLeaf.value=m.leaf>.5?1:0;upd.k=1}
+    rig.tick(dt,calm);U.uCam.value.copy(cam.position);sky.follow(v3.set(rig.v.x,rig.v.y,rig.v.z),rig.v.d*rig.k);PL.syncPlants(sky);wat.userData.tick();vil.userData.tick(cam.position,S);sc.tick(rew?0:dt,S,cam.position);if(rew)sc.g.visible=false;else sc.g.visible=true;cam.updateMatrixWorld();
+    if(!s&&!rew&&(idle+=dt)>.4){idle=0;sc.ahead(S-1,S+3)}}
+  const draw=()=>{ren.render(scene,cam);ui.tick(A.S,toY(A.S),cam,v=>{const[x,z]=G.site(v,toY(A.S));return[x,z,ground(x,z)+12]},rew?[]:sc.tags,A.m==='story'?(CH[A.ch].v.length<5?CH[A.ch].v:[]):[],wide())};
+  let last=0;const loop=now=>{const raw=(now-last)/1000;last=now;upd(Math.min(.06,raw));draw();if(raw<.25){ms=ms*.95+raw*50;if(++nf>70){nf=0;if(ms>34&&pr>.85){pr*=.84;ren.setPixelRatio(pr);ren.setSize(innerWidth,innerHeight,false)}else if(ms>46&&sky.sun.shadow.mapSize.x>512&&low){sky.sun.shadow.mapSize.set(512,512);sky.sun.shadow.map?.dispose();sky.sun.shadow.map=null}}}};
+  first();upd(.016);ren.compile(scene,cam);await prog(100);draw();document.body.classList.remove('loading');layout();$('#load').classList.add('off');setTimeout(()=>$('#load').remove(),900);ren.setAnimationLoop(loop);
+  window.__v={A,L,U,rig,sky,ren,scene,cam,sc,vil,ground,WHERE:G.where,get pr(){return pr},get ms(){return ms},step(sec,dt=.05){for(let k=0;k<sec/dt;k++)upd(dt);draw()},ch(id,sec=0){const i=typeof id==='number'?id:CH.findIndex(c=>c.id===id);A.goto(i,{now:1});this.step(Math.max(.1,sec))}}}
+start().catch(e=>{console.error(e);document.body.classList.remove('loading');document.body.classList.add('flat');$('#load')?.remove();const c=CH.findIndex(c=>c.id===Q.get('ch'));A.goto(c>0?c:0);ui.card.insertAdjacentHTML('beforeend',`<p class="hint">${t('ui.nogl')}</p>`)});
