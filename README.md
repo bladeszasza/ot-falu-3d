@@ -10,7 +10,7 @@ An interactive 3D presentation about five neighbouring villages on the Slovak ba
 |---|---|---|
 | Patince | Pat (Páth) | 1268 |
 | Iža | Izsa | 1268 |
-| Radvaň nad Dunajom | Dunaradvány | 1260 |
+| Radvaň nad Dunajom | Dunaradvány | 1267 |
 | Virt | Virt | 1256 |
 | Žitava, Žitavská Tôň (part of Radvaň) | Zsitvatő | 1075 |
 

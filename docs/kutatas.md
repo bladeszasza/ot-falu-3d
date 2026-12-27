@@ -10,7 +10,7 @@ A falvak: **Pat** (Páth, szlovákul Patince), **Izsa** (Iža), **Dunaradvány**
 ## Rövid válasz
 
 1. **Mióta élnek itt emberek falvakban?** Az újkőkor óta. A legrégebbi feltárt telepgödrök Pat és a Duna partján kerültek elő, a vonaldíszes kerámia idejéből (Kr. e. 6. évezred vége, 5. évezred eleje). Ez nem jelent folyamatos falut: a telepek többször megszűntek és újraindultak.
-2. **Melyik falut említik először?** Zsitvatőt, **1075-ben**: a garamszentbenedeki apátság kapott itt tizenegy halászt házastul. A többi név a 13. században tűnik fel: Virt 1256, Dunaradvány 1260, Izsa és Pat biztosan 1268.
+2. **Melyik falut említik először?** Zsitvatőt, **1075-ben**: a garamszentbenedeki apátság kapott itt tizenegy halászt házastul. A többi név a 13. században tűnik fel: Virt 1256, Dunaradvány 1267, Izsa és Pat 1268.
 3. **Mi pusztított?** Háború (Radvány 1303, a török kor mind az öt helyen), földrengés (Izsa 1763, 1773, 1822), tűz (Zsitvatő 1847, Radvány 1885, Izsa 1899), jeges és nyári árvíz (Pat 1876-tól, Izsa 1899, Pat és Izsa 1965).
 4. **1965-ben** Paton 99, Izsán 273 (más forrás szerint 267) ház dőlt össze. **Dunaradványról, Virtről és Zsitvatőről nem találtam 1965-ös házveszteséget**, ezért az oldal sem mutat ilyet.
 5. **Melyik falu nőtt nagyra?** Izsa (1930: 2363 lakos) és Dunaradvány (1930: 1514, Virttel együtt). Pat és Virt mindig kicsi maradt. Zsitvatő a legrégebbi név az öt közül, mégsem lett belőle újra önálló falu.
@@ -127,15 +127,23 @@ A falak és a tető anyaga (vessző, sár, nád) 🟨 a korszakra jellemző, a f
 |---|---|---|---|---|---|
 | Zsitvatő | **1075** | Sitoutui | I. Géza tizenegy halászt ad házastul a garamszentbenedeki apátságnak | [Borovszky][bk7]; [hu.wiki][whu_zs] | erős |
 | Virt | **1256** | terra Werth | IV. Béla a banai vár földjének egy részét adományozza | [Borovszky][bk7]; [e-obce.sk][virt_eo] | erős |
-| Dunaradvány | **1260** | Rodvan, Radoan | királyi lovászok és kertészek faluja; 1267-ben Radowan | [Borovszky][bk7]; [e-obce.sk][rad_eo] | erős |
-| Izsa | **1268** | Ysa, Isa | (a szlovák közigazgatási portál 1172-es „Esu" szőlőket is említ) | [slovensko.sk][iza_sk]; [Borovszky][bk7] | erős (1172: gyenge) |
-| Pat | **1268** | terra Poth | egy komáromi várjobbágy birtoka (az e-obce 1260-at ír) | [Borovszky][bk7]; [e-obce.sk][pat_eo] | erős (1260: gyenge) |
+| Dunaradvány | **1267** | Radowan | IV. Béla a királyi lovászok és gyümölcskertészek faluját Sixtus esztergomi kanonoknak adja | [Borovszky][bk7]; [slovensko.sk][rad_sk] | erős |
+| Izsa | **1268** | villa Ysa | a komáromi vár tartozéka | [hu.wiki][whu_iza] (Fejér, Codex diplomaticus IV/3, 455. alapján); [e-obce.sk][iza_eo] | erős |
+| Pat | **1268** | terra Poth | egy komáromi várjobbágy birtoka | [Borovszky][bk7]; [hu.wiki][whu_pat] | erős |
+
+**Korábbi évszámok, amelyeket nem vettünk át:**
+
+- *Dunaradvány, 1260:* „Rodvan" ([e-obce.sk][rad_eo], a Vlastivedný slovník obcí na Slovensku alapján) vagy „Rodoan" ([hu.wiki][whu_rad]). Egyik sem nevez meg hozzá oklevelet. [Borovszky][bk7] kifejezetten 1267-et írja az első okleveles említésnek. **Biztosság: gyenge.**
+- *Pat, 1260:* [e-obce.sk][pat_eo] és [hu.wiki][whu_pat], forrás nélkül. **Biztosság: gyenge.**
+- *Izsa, 1172:* „Esu" nevű szőlők ([slovensko.sk][iza_sk]). Bizonytalan, hogy a falura vonatkozik. **Biztosság: gyenge.** [Borovszky][bk7] csak V. Ince pápa 1276-os bulláját említi, az 1268-at nem.
 
 Zsitvatőn 1158-ban már vámot szedtek, 1373-ban révje volt („Portus de Sytwathew"). 15. századi gótikus templomának maradványait feltárták; romjai a 19. századig látszottak, köveit széthordták ([Borovszky][bk7]; [slovensko.sk][rad_sk]).
 
 ### 1303: Dunaradvány pusztulása 🟦
 
-A falut 1303-ban felégették vagy lerombolták. A források nem egyeznek abban, ki: [Borovszky][bk7] szerint „Péter nádor fia, Csák mester", az [e-obce.sk][rad_eo] és a [hu.wiki][whu_rad] szerint Csák Máté. **Biztosság: közepes.** Más faluról nincs ilyen adat.
+**Mi történt?** [Borovszky][bk7] szerint a támadó a falut *lerombolta, a lakosokat kirabolta*; felégetésről nem ír. Azt az [e-obce.sk][rad_eo] („obsadil a vypálil") és a [hu.wiki][whu_rad] („felperzselte") írja. **Biztosság: közepes.** Más faluról nincs ilyen adat.
+
+**Ki volt a támadó?** Bizonytalan. Borovszky „Péter nádor fia, Csák mester"-t ír, a másik két forrás Csák Mátét. Ez nem két ellenfél: Péter nádornak két ismert fia volt, Máté és Csák ([en.wiki][csakp]). Egy 1303. február 26-i oklevél is „Péter volt nádor fia, Chaak mester"-ként említi a testvért, de egy III. András korában történt ügyben ([Anjou-kori oklevéltár I, 358. sz.][anj]). Csák az angol Wikipédia szerint 1300 körül, gyermektelenül meghalt. Ha ez igaz, és az 1303-as évszám is pontos, akkor inkább Máté volt a támadó, de lehet, hogy a panasz egy korábbi támadásról szól. Magát az 1303-as radványi oklevelet nem találtuk meg; az Anjou-kori oklevéltár I. kötetének névmutatójában Radvány nem szerepel.
 
 ---
 
@@ -144,10 +152,12 @@ A falut 1303-ban felégették vagy lerombolták. A források nem egyeznek abban,
 | Falu | Mit tudunk | Forrás | Biztosság |
 |---|---|---|---|
 | Pat | 1532: felégették, adót nem fizet. 1549: 5 ház. 1556: 8. 1570: 26 ház. 1615: elhagyott | [hu.wiki][whu_pat] (Fekete 1943 és bécsi levéltári adat alapján); [Pat község][op_hist] | közepes |
-| Izsa | Nagyobb része elpusztult; az összeírók csak húsz lakható házat találtak. 1615: elhagyott | [Borovszky][bk7]; [hu.wiki][whu_iza] | közepes |
+| Izsa | Nagyobb része elpusztult; az összeírók csak húsz lakható házat találtak (évszám nélkül). 1615: egy jegyzék szerint elhagyott, lásd lent | [Borovszky][bk7]; [hu.wiki][whu_iza] | közepes; 1615: **gyenge** |
 | Dunaradvány | 1553: 3 ház, 23 évvel később 5 | [Borovszky][bk7] | közepes |
 | Virt | A falu elpusztult, 1615-ben elhagyott; utána puszta, majorokkal | [e-obce.sk][virt_eo]; [hu.wiki][whu_virt] | közepes |
-| Zsitvatő | A 16. század második felében elpusztult | [Borovszky][bk7]; [hu.wiki][whu_zs] | közepes |
+| Zsitvatő | A 16. század második felében elpusztult (Borovszky csak annyit ír: „a török világban") | [hu.wiki][whu_zs]; [Borovszky][bk7] | közepes |
+
+**Az 1615-ös adat Patnál, Izsánál és Virtnél** egyetlen levéltári iratra megy vissza: Bécs, ÖStA HHStA Türkei I., 100. doboz, 1615. július, fol. 153–157, 162. A [hu.wiki][whu_iza] idézi, magát az iratot nem láttuk. Patnál és Virtnél más forrás is ír török kori pusztulásról. **Izsánál a kép ellentmondásos:** [Borovszky][bk7] szerint 1593-tól közbirtokosok lakták, és temploma 1599-ben állt; az [e-obce.sk][iza_eo] szerint viszont a 16. században elnéptelenedett. Az oldal ezért Izsát 1615-ben kevés házzal, bizonytalanként mutatja, nem lakatlanként.
 
 - Izsa határában, a Kormos-lapos dűlőben a hagyomány szerint a menekülők föld alatti üregekben 🟥 ([Borovszky][bk7]) vagy a nádasban 🟥 ([Neumann–Rajtár 2025][ah25]) rejtőztek.
 - Komárom és Izsa között 16–17. századi tüzérségi sáncokat és 572 ólomgolyót találtak. Az 1668-as támadással való kapcsolat csak feltevés 🟥 ([Neumann–Rajtár 2025][ah25]).
@@ -156,7 +166,7 @@ A falut 1303-ban felégették vagy lerombolták. A források nem egyeznek abban,
 
 ### 1606: a zsitvatoroki béke 🟦
 
-1606. november 11-én a Zsitva torkolatánál zárták le a tizenöt éves háborút a Habsburg és az Oszmán Birodalom között. Az irat szerint a tárgyalók „a Duna és a Zsitva közötti táborban" voltak ([hu.wiki][hu_beke]). A pontos hely vitatott: van, aki a Duna közepét, és van, aki a túlparti Almást említi a török iratok aláírásánál. A tölgyfa, amely alatt a béke született, helyi hagyomány 🟥 ([Borovszky][bk7]). Régészek feltevése szerint a török hajók a mai virti tó helyén, a Zsitva torkolatában horgonyozhattak 🟥 ([Žitava, 2025][zit25]). Emlékmű 2006 óta áll. A képen a táborsátrak ⬜ saját rekonstrukció.
+1606. november 11-én a Zsitva torkolatánál zárták le a tizenöt éves háborút a Habsburg és az Oszmán Birodalom között. Az irat szerint a tárgyalók „a Duna és a Zsitva közötti táborban" voltak ([hu.wiki][hu_beke]). A pontos hely vitatott: van, aki a Duna közepét ([slovensko.sk][rad_sk]), és [Borovszky][bk7] a dunaalmási résznél azt írja, hogy a békét tulajdonképpen az ottani kolostor romjai között írták alá. A tölgyfa, amely alatt a béke született, helyi hagyomány 🟥 ([Borovszky][bk7]). Régészek feltevése szerint a török hajók a mai virti tó helyén, a Zsitva torkolatában horgonyozhattak 🟥 ([Žitava, 2025][zit25]). Emlékmű 2006 óta áll. A képen a táborsátrak ⬜ saját rekonstrukció.
 
 ---
 
@@ -165,10 +175,10 @@ A falut 1303-ban felégették vagy lerombolták. A források nem egyeznek abban,
 | Falu | Mit tudunk | Forrás | Biztosság |
 |---|---|---|---|
 | Pat | 1698: 20 gazda, 1699: 34 ház; 1715: 8 háztartás; 1754: 109, 1761: 99 lakos. **1760 körül a Pálffyak 21 családot telepítettek ide, és a régi falutól kb. 1 km-re keletre új falut építettek.** 1787: 23 ház, 121 lakos; 1828: 17 ház, 125 lakos; 1840–51 körül: 38 ház, 237 lakos | [Pat község][op_hist]; [hu.wiki][whu_pat] | közepes |
-| Izsa | A török után kb. 20 ép ház. 1691: a telepesek a nagy terhek elől elmennek; a 18. században újra teljes falu | [e-obce.sk][iza_eo]; [slovensko.sk][iza_sk] | közepes |
-| Dunaradvány | 1691: a telepesek elmennek, később újratelepül. 1664-ben dunai malmokat írnak össze; hajómolnár-céh 1874-ig. 1851: 160 katolikus, 306 református, 14 zsidó | [slovensko.sk][rad_sk]; [hu.wiki][whu_rad] | közepes |
+| Izsa | A török után kb. 20 ép ház. 1691: a telepesek a nagy terhek elől elmennek; 1721-re új templom épül ([Borovszky][bk7]), a 18. században újra teljes falu | [e-obce.sk][iza_eo]; [Borovszky][bk7] | közepes |
+| Dunaradvány | 1691: az új telepesek a nagy terhek elől elmennek; később újratelepül, az évét nem találtuk. A református templomot 1697-ben átalakítják ([Borovszky][bk7]). 1664-ben dunai malmokat írnak össze; hajómolnár-céh 1874-ig. 1851: 160 katolikus, 306 református, 14 zsidó | [e-obce.sk][rad_eo]; [hu.wiki][whu_rad] | közepes |
 | Virt | Puszta úrilakokkal; a Pyber-kastély kb. 1720 (más forrás szerint 17. századi kúria helyén). 1828: 29 ház, 158 lakos; 1851 körül: 257 lakos | [e-obce.sk][virt_eo]; [slovensko.sk][virt_sk]; [hu.wiki][whu_virt] | közepes |
-| Zsitvatő | Majorként éled újra. 1848: 12 zsellérház, 80 lakos, híd és fogadó. [Borovszky][bk7] szerint viszont „nem támadt fel többé": faluként valóban nem | [hu.wiki][whu_zs] (Fényes Elek alapján) | közepes |
+| Zsitvatő | Majorként éled újra, az évét nem találtuk. 1848: 12 zsellérház, 80 lakos, híd és fogadó. [Borovszky][bk7] szerint viszont „nem támadt fel többé": faluként valóban nem | [hu.wiki][whu_zs] (Fényes Elek alapján) | közepes |
 
 ---
 
@@ -178,7 +188,7 @@ A falut 1303-ban felégették vagy lerombolták. A források nem egyeznek abban,
 
 | Év | Mi történt | Hol igazolt | Számok | Forrás | Biztosság |
 |---|---|---|---|---|---|
-| 1303 | pusztítás | Dunaradvány | nincs | [Borovszky][bk7] | közepes |
+| 1303 | rombolás és rablás (Borovszky) vagy felégetés (e-obce, hu.wiki) | Dunaradvány | nincs | [Borovszky][bk7]; [e-obce.sk][rad_eo]; [hu.wiki][whu_rad] | közepes |
 | 1532 | felégetés | Pat | nincs | [hu.wiki][whu_pat] | közepes |
 | 1763. jún. 28. | földrengés (a Pannon-medence legnagyobbja ezer éve; M 5,7–6,5) | Izsa: VII. fok, a templom erősen megrongálódott | izsai házszám nincs | [en.wiki][quake]; [Borovszky][bk7] | erős |
 | 1773 | földrengés | Izsa: a templom boltozata beszakadt | | [Borovszky][bk7] | közepes |
@@ -276,9 +286,11 @@ Szokások: a ház végével állt az utcára, egy-két ablakkal; szoba, konyha, 
 3. Milyen háztípusok épültek Paton és Izsán 1965–66-ban?
 4. Azonos-e a feltárt 11–12. századi pati telep az oklevelek „Poth" földjével?
 5. Mikor égették fel az izsai templomot (1599 vagy 1604–06), és kik?
-6. Ki pusztította el Radványt 1303-ban?
+6. Ki támadta meg Radványt 1303-ban: Csák Máté vagy a testvére, Csák? És melyik oklevél írja le?
 7. Mikor volt az 1899-es izsai tűz: szeptember 11-én ([Borovszky][bk7]) vagy augusztus 11-én ([sk.wiki][wsk_iza])? A szeptember 20-i csicsói gátszakadás ([Danišovič][danis]) az előbbit erősíti.
-8. Voltak-e helyi járványok? Ehhez az egyházi anyakönyveket kellene átnézni.
+8. Melyik oklevélből való a Dunaradványra írt 1260-as „Rodvan" alak?
+9. Lakott volt-e Izsa 1615-ben?
+10. Voltak-e helyi járványok? Ehhez az egyházi anyakönyveket kellene átnézni.
 
 **Amit kihagytunk:** azt az állítást, hogy a vidék a 9. században lett a Magyar Királyság része. Ez téves, a királyság 1000 körül jött létre.
 
@@ -328,5 +340,7 @@ Szokások: a ház végével állt az utcára, egy-két ablakkal; szoba, konyha, 
 [whu_zs]: https://hu.wikipedia.org/wiki/Zsitvat%C5%91
 [wsk_iza]: https://sk.wikipedia.org/wiki/I%C5%BEa
 [hu_beke]: https://hu.wikipedia.org/wiki/Zsitvatoroki_b%C3%A9ke
+[anj]: https://library.hungaricana.hu/hu/view/KozMagyOkmanytarak_anjou_uj_01/?pg=199&layout=s
+[csakp]: https://en.wikipedia.org/wiki/Peter_I_Cs%C3%A1k
 [patnote]: https://github.com/bladeszasza/patince-3d/blob/main/docs/kutatas.md
 [osm]: https://www.openstreetmap.org/copyright
