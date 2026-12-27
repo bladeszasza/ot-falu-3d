@@ -4,6 +4,9 @@ import {clamp,lerp,noise2} from './util.js';
 export const O={lat:47.7455,lon:18.288,W:20480,H:10240};
 const MX=111320*Math.cos(O.lat*Math.PI/180),MY=111195;
 export const xz=(lat,lon)=>[(lon-O.lon)*MX,(O.lat-lat)*MY];
+// a falvak helye: régi mag és mai; SPOTS: a közeli jelenetek helye [x,z,sugár,üresen hagyott sugár]
+export const SITE={pat:[307,634],pat0:[-760,470],patK:[-1924,470],iza:[-4750,-560],rad:[6330,-160],virt:[2470,-890],zit:[3940,-10]};
+export const SPOTS=[];
 export const GW=513,GH=257,GC=40,WW=2048,WH=1024,WC=10,FW=512,FH=256;
 export const G={h:null,w:null,f:null,far:null,map:null};
 const bin=async u=>new Int16Array(await(await get(u)).arrayBuffer()),get=async u=>{const r=await fetch(new URL('../data/'+u,import.meta.url));if(!r.ok)throw Error(u+' '+r.status);return r};
