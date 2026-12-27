@@ -33,7 +33,7 @@ Labels in the picture carry a mark for the kind of evidence, and every chapter h
 | Kind | Examples |
 |---|---|
 | Excavated or still visible | Neolithic pits near Patince; the Roman fort at Iža (172 × 172 m) and the marching camps; Avar-period graves at Žitavská Tôň and Virt, with the earrings, braid clasps and harness mounts of the horsemen; the 11th to 12th century sunken houses near Patince; the church of Patince |
-| Written source | charters of 1075 to 1268; the destruction of Radvaň in 1303; tax lists of the 16th to 18th centuries; sturgeon catches at Iža, Patince and Radvaň from 1569 to 1581; the millers’ dance recorded at Radvaň; the roofed grave crosses of Iža; the earthquakes of 1763 and 1822 at Iža; the fires of 1847, 1885 and 1899; the floods of 1876, 1899 and 1965 |
+| Written source | charters of 1075 to 1268; the destruction of Radvaň in 1303; tax lists of the 16th to 18th centuries; sturgeon catches at Iža, Patince and Radvaň from 1567 to 1581; the millers’ dance recorded at Radvaň; the roofed grave crosses of Iža; the earthquakes of 1763 and 1822 at Iža; the fires of 1847, 1885 and 1899; the floods of 1876, 1899 and 1965 |
 | Local memory | grazing cattle, the poultry and washing clothes at the Danube below Patince, told by local people and published without names |
 | Typical of the region | rammed-earth and mud-brick farmhouses, clothing, the shape of the houses built after 1965 |
 | Our reconstruction | the exact place of single houses, extent of marsh, forest and flood water, tents of the 1606 peace talks, number of houses where no count exists |

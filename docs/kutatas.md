@@ -338,21 +338,25 @@ Az „Élet a Duna partján" fejezet mintájára megnéztük, melyik korábbi ko
 - A 24. sírból való a nyolc aranyozott korong a lószerszámról: kettő a kantárról, kettő a szügyről, négy a hátsó részről. A szíjvégek és a kerek övveretek mintája a 29. és a 31. sír.
 - ⬜ A képen látható alak tehát **több sír leleteit egyesíti**. A ruha szabása és színe, a nyereg és a takaró a mi rekonstrukciónk.
 
-**Vizafogás, 1569–1581** 🟦 ([Alapy Gyula 1933][alapy], a komáromi számadások alapján)
+**Vizafogás, 1567–1581** 🟦 ([Alapy Gyula 1933][alapy], a komáromi számadások alapján)
 
 | Év | Adat |
 |---|---|
-| 1569 | Az udvar új gátakat állíttatott Izsánál és Patnál. Izsánál 29 viza és egy tok, Patnál 7 viza |
-| 1570 | A komáromi halászok az izsai és a pati vízen is halásztak; Sántha Gergely két emberét a törökök kirabolták |
+| 1567 | Pati halászok 17 vizát fogtak a komáromi vizeken |
+| 1569 | Az udvar új gátakat állíttatott Izsánál és Patnál. Izsánál 29 viza és egy tok; Patnál 7 viza, az ottani halászok szegényes felszerelésével |
+| 1570 | Patnál 28 viza. A komáromi halászok az izsai és a pati vízen is megjelentek; a törökök elrabolták Sántha Gergely bokrának két vizáját |
 | 1572 | Komárom, Izsa és Pat vizén együtt 147 viza |
 | 1575. január 1. | „Dunaradvány körül" a jég alól tíz és fél mázsás vizát húztak ki |
-| 1575 | Izsánál 35 viza |
+| 1575 | Az izsai gátból 35 viza. Paton panaszkodtak a török közelségére és a hajdúkra |
 | 1581 | Izsánál 64 viza és 8 tok |
 
 - A halat Komáromból szekéren, néha hajón vitték Bécsbe, élve vagy besózva.
-- A forrás a helyet nevezi meg, nem a halászokat: többnyire **komáromiak** dolgoztak itt. Ezért az oldal sem állítja, hogy izsaiak fogták a halat.
+- **Nevek 1570-ből.** Paton a komáromi Csete Ferenc bokrán kívül Nagy Tamás, Pap János és Huny Márton halászott. Az izsai vizeken Both Jakab, Móré Mátyás, Csallósy István, Finta Ferenc, Balázs Bálint és Bánhegyi Gáspár. A könyv a névsort a **komáromi** halászmesterek neveként közli, tehát ők nem pati és nem izsai lakosok. Pati halászokról az 1567-es és az 1569-es adat szól, név nélkül.
+- Komáromi halászok is dolgoztak mindkét helyen. Izsán a szenttamási prépost volt a földesúr, és a halászat miatt perben állt a komáromi várral.
+- Patnál a halászat nyolcada a várbirtoké, másik nyolcada a pati nemeseké volt.
+- A Rákóczi-szabadságharc idején a komáromi halászok panaszt tettek, hogy a kurucok az izsai halásztanyáról 18 embert és négy halászhajót hajtottak el. 1767-ben Izsán még fogtak egy 46 fontos tokot.
 - A gát alakja 🟨 Alapy általános leírása: vastag cölöpök, köztük vesszőfonat, szűk nyílás, belül kanyargó sorok. A helye és mérete ⬜.
-- A mázsát nem számoltuk át. A későbbi bécsi mázsa kb. 56 kg volt, de nem tudjuk, a számadás melyik mértéket használta.
+- A mázsát nem számoltuk át, mert nem tudjuk, a számadás melyik mértéket használta.
 - ⬜ A halászok ruhája, a szekér, a jégen álló emberek és a lék képe.
 - Izsánál a tokfogást állítólag már egy 1276-os pápai oklevél említi. Ezt csak [Borovszkynál][bk7] találtuk, ezért az oldalon nincs rajta.
 
@@ -366,13 +370,13 @@ Az „Élet a Duna partján" fejezet mintájára megnéztük, melyik korábbi ko
 
 **Izsai tetejes keresztek, 20. század** 🟦 ([Liszka József 1992][liszka]): a római katolikus temető tetejes fakeresztjeit minden évben, halottak napja előtt fehérre festették. Valószínűleg asztalos készítette őket. Hogy ma mennyi áll még, nem tudjuk. A sírok rendje és a képen látható emberek ⬜.
 
-**Izsai túró, 20. század** 🟪: Izsa polgármestere mesélte az [Új Nőnek][retes], hogy az asszonyok présben tégla alakúra formálták a túrót, mert úgy többet tudtak vinni a komáromi piacra. Évszám nincs hozzá.
+**Izsai túró** 🟦 (sajtó): Izsa polgármestere mesélte az [Új Nőnek][retes], hogy az asszonyok présben tégla alakúra formálták a túrót, mert úgy többet tudtak vinni a komáromi piacra. Évszám nincs hozzá.
 
 **Amit nem vettünk át**
 
 - A Borovszkynál leírt színes női viselet Naszvadé, Szentpéteré és Martosé. Nem tudjuk, hogy az öt faluban is ilyet hordtak-e.
 - **Izsap nem Izsa.** A csallóközi Izsap szokásait könnyű összekeverni az izsaiakkal.
-- **Virtről és Zsitvatőről** a 20. század előtti népszokást vagy viseletet nem találtunk.
+- **Virtről és Zsitvatőről** az avar kori sírleletek és a 20. század közti időből népszokást vagy viseletet nem találtunk. A Zsitva halászatát 1573-ban Sándor István naszádos vajda bírta ([Alapy][alapy]), részletek nélkül.
 
 ### Hajók a Dunán 🟨
 
