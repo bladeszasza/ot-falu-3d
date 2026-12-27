@@ -5,7 +5,7 @@ import {lerp,rng,clamp} from './util.js';
 import {ground} from './land.js';
 import {SITE} from './geo.js';
 import {plots,CH} from './plots.js';
-import {toS} from './time.js';
+import {toS,toY} from './time.js';
 import {V} from './data.js';
 // --- tetők. A gerinc az x tengely mentén; hip: kontyolás mértéke (0 oromfal, 1 teljes konty)
 export function roof(B,m,{L,W,h,r,ov=.45,th=.12,t=[1,1,1],hip=0,sag=0,q=1,o=.62,ovx=null}){const a=L/2+(ovx??ov),b=W/2+ov,k=r/(W/2),ye=h-ov*k,yr=h+r,hx=hip*(W/2+ov)*.95;B.with({tint:t,o,w:0},()=>{const nu=q>.6?10:3,nv=q>.6?6:2,S=Math.hypot(b,yr-ye);
@@ -15,7 +15,7 @@ export function roof(B,m,{L,W,h,r,ov=.45,th=.12,t=[1,1,1],hip=0,sag=0,q=1,o=.62,
       if(!hip)for(const X of[0,1]){const n=X?1:-1,p=[e0(X,0),e1(X,0),e1(X,1),e0(X,1)];B.quad(m,...p,[[0,0],[0,th],[S,th],[S,0]],[n,0,0])}}
     if(hip)for(const s of[1,-1]){const f=o=>(u,v)=>{const y=lerp(ye,yr,v);return[s*lerp(a,a-hx,v),y+o,lerp(-b,b,u)*(1-v)]};B.surf(m,f(th),q>.6?6:2,nv,{uv:[2*b,Math.hypot(hx,yr-ye)],flip:s>0});B.quad(m,f(0)(0,0),f(0)(1,0),f(th)(1,0),f(th)(0,0),[[0,0],[2*b,0],[2*b,th],[0,th]],[s,0,0])}
     // gerinc
-    if(m==='thatch'){B.with({o:o+.08},()=>B.surf(m,(u,v)=>{const x=lerp(-a+hx-.05,a-hx+.05,u),A=(v-.5)*2.6;return[x,yr+th-.06-sag*.6*Math.sin(u*Math.PI)+Math.cos(A)*.17-.05,Math.sin(A)*.36]},nu,q>.6?6:2,{uv:[2*a,1],flip:true}))}
+    if(m==='thatch'){B.with({o:o+.08},()=>B.surf(m,(u,v)=>{const x=lerp(-a+hx-.12,a-hx+.12,u),A=(v-.5)*2.6,e=Math.min(1,.12+u*8,.12+(1-u)*8);return[x,yr+th-.06-sag*.6*Math.sin(u*Math.PI)+(Math.cos(A)*.17+.02)*e-.10+.03*e,Math.sin(A)*.36*(.4+.6*e)]},nu+4,q>.6?6:2,{uv:[2*a,1],flip:true}))}
     else if(q>.6)B.with({o:o+.08,tint:t.map(v=>v*.86)},()=>B.pole(m==='tile'?'tile':'wood',[-a+hx,yr+th-.03,0],[a-hx,yr+th-.03,0],.13,.13,7))})}
 // ablak a falsíkon: f(u,v,d) a fal síkjáról ad pontot
 export function win(B,f,u,v,w,h,{t=[.88,.86,.8],sh=null,q=1,cross=1,band=null}={}){const bx=(m,u0,v0,u1,v1,d0,d1)=>{const a=f(u0,v0,d0),b=f(u1,v1,d1);B.box(m,Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.min(a[2],b[2]),Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.max(a[2],b[2]))};B.with({w:0},()=>{if(band)B.t(band,()=>bx('plaster',u-w/2-.17,v-.15,u+w/2+.17,v+h+.17,-.02,.018));B.t([1,1,1],()=>bx('dark',u-w/2,v,u+w/2,v+h,-.05,.024));if(q<.6)return;const e=.055;B.t(t,()=>{bx('wood',u-w/2-e,v-e,u-w/2,v+h+e,-.01,.05);bx('wood',u+w/2,v-e,u+w/2+e,v+h+e,-.01,.05);bx('wood',u-w/2,v-e-.02,u+w/2,v,-.01,.08);bx('wood',u-w/2,v+h,u+w/2,v+h+e,-.01,.05);if(cross){bx('wood',u-.018,v,u+.018,v+h,0,.038);bx('wood',u-w/2,v+h*.62,u+w/2,v+h*.62+.03,0,.038)}});if(sh)B.t(sh,()=>{for(const s of[-1,1])bx('wood',u+s*(w*.78+e)-w*.23,v-.03,u+s*(w*.78+e)+w*.23,v+h+.03,0,.045)})})}
@@ -23,7 +23,7 @@ const side=(L,W,s)=>s==='f'?(u,v,d)=>[L/2+d,v,u]:s==='b'?(u,v,d)=>[-L/2-d,v,u]:s
 export function door(B,L,W,s,u,w,h,t=[.42,.33,.24],y=0){const f=side(L,W,s),bx=(m,u0,v0,u1,v1,d0,d1)=>{const a=f(u0,v0,d0),b=f(u1,v1,d1);B.box(m,Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.min(a[2],b[2]),Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.max(a[2],b[2]),{long:1})};B.with({w:0},()=>{B.t(t,()=>bx('wood',u-w/2,y,u+w/2,y+h,-.02,.045));B.t(t.map(v=>v*.7),()=>{bx('wood',u-w/2-.08,y,u-w/2,y+h+.08,-.02,.07);bx('wood',u+w/2,y,u+w/2+.08,y+h+.08,-.02,.07);bx('wood',u-w/2,y+h,u+w/2,y+h+.08,-.02,.07)})})}
 // falak: négyszög alaprajz, oromfallal
 export function walls(B,m,{L,W,h,r=0,t=[1,1,1],w=1,base=0,bt=[.6,.55,.48],gab=null,gt=null,y0=-.7,hip=0}){const a=L/2,b=W/2;B.with({tint:t,w,o:.2},()=>{const Q=(p,q,n,l)=>B.quad(m,[p[0],y0,p[1]],[q[0],y0,q[1]],[q[0],h,q[1]],[p[0],h,p[1]],[[0,y0],[l,y0],[l,h],[0,h]],n,[t.map(v=>v*.72),t.map(v=>v*.72),t,t]);Q([-a,b],[a,b],[0,0,1],L);Q([a,-b],[-a,-b],[0,0,-1],L);Q([a,b],[a,-b],[1,0,0],W);Q([-a,-b],[-a,b],[-1,0,0],W)});
-  if(r&&hip<.99)B.with({tint:gt||t,w:gab?0:w,o:.4},()=>{const rr=r*(1-hip);for(const s of[1,-1]){const X=s*a,c=b*(1-rr/r),M=gab||m;if(hip>0)B.quad(M,[X,h,s*b],[X,h,-s*b],[X,h+rr,-s*c],[X,h+rr,s*c],[[-b,h],[b,h],[c,h+rr],[-c,h+rr]],[s,0,0]);else B.tri(M,[X,h,s*b],[X,h,-s*b],[X,h+r,0],[[-b,h],[b,h],[0,h+r]])}});
+  if(r&&hip<.05)B.with({tint:gt||t,w:gab?0:w,o:.4},()=>{const rr=r*(1-hip);for(const s of[1,-1]){const X=s*a,c=b*(1-rr/r),M=gab||m;if(hip>0)B.quad(M,[X,h,s*b],[X,h,-s*b],[X,h+rr,-s*c],[X,h+rr,s*c],[[-b,h],[b,h],[c,h+rr],[-c,h+rr]],[s,0,0]);else B.tri(M,[X,h,s*b],[X,h,-s*b],[X,h+r,0],[[-b,h],[b,h],[0,h+r]])}});
   if(base)B.with({tint:bt,w:0,o:.05},()=>{for(const[x0,z0,x1,z1]of[[-a-.035,b,a+.035,b+.035],[-a-.035,-b-.035,a+.035,-b],[a,-b,a+.035,b],[-a-.035,-b,-a,b]])B.box(m==='stone'?'stone':m,x0,y0,z0,x1,base,z1)})}
 export const TH=[.92,.90,.86];
 // vesszőből font, sárral tapasztott széles kémény
@@ -57,7 +57,7 @@ export const geoOf=(k,q)=>{const B=new Builder(k==='pit'?2.6:k==='cube'||k==='ne
 // --- falusi telkek: valós utcák mentén, a magtól kifelé sorrendben
 const KIND={pit:0,abandon:1,fire:2,flood:3,quake:4};
 // milyen háztípus épült az adott évben
-const arch=(y,name,r)=>y<1250?'pit':y<1700?'mid':y<1880?(name==='zit'?'small':'long'):y<1950?(r<.55?'porch':r<.8?'reed':'long'):y<1992?'cube':(r<.6?'neu':'cube');
+const arch=(y,name,r)=>y<1250?'pit':y<1700?'mid':y<1880?(name==='zit'?'small':'long'):y<1959?(r<.55?'porch':r<.8?'reed':'long'):y<1992?'cube':(r<.6?'neu':'cube');
 const evk=(name,y)=>{const n=name==='pat0'?'pat':name;if(n==='pat')return y<1531.5?'abandon':y<1533?'fire':y<1700?'abandon':y>1876&&y<1877||y>1965.4&&y<1966?'flood':name==='pat0'?'pit':'pit';if(n==='iza')return y<1700?'abandon':y<1800&&y>1763||y>1822&&y<1823?'quake':y>1899.5&&y<1899.8?'fire':y>1965.4&&y<1966?'flood':'pit';if(n==='rad')return y>1302&&y<1304||y>1885&&y<1886?'fire':y<1700?'abandon':'pit';if(n==='zit')return y>1847&&y<1848?'fire':'abandon';return'abandon'};
 // szín: meszelt falak árnyalatai; 1965 után pasztellszínek
 const LIME=['#f4efe2','#efe8d6','#f6f3ea','#ece2cb','#e8e6dc','#f1e6cc'],PAST=['#e9d9a8','#e6c9a0','#d8dfc6','#e8ddcc','#cfdcd8','#e9c6ac','#efe7d2','#dcd2e0'],DAUB=['#cdb48c','#bfa57c','#d6c19c'];
@@ -65,7 +65,7 @@ export function populate(list){const out=[];for(const[name,ser]of list){const P=
     const start=(s,y,pi)=>{const i=pi??free.splice(Math.min(free.length-1,(r()*r()*Math.min(6,free.length))|0),1)[0];if(i==null)return;const h={i,s,y,e:99999,k:0,a:arch(y,name,r()),v:name,p:P[i]};alive.push(h);out.push(h)};
     for(let j=1;j<ser.length;j++){const[ya,na]=ser[j-1],[yb,nb]=ser[j],sa=toS(ya),sb=toS(yb);const d=Math.round(nb)-alive.length;if(d>0)for(let q=0;q<d;q++){const t=(q+.5+(r()-.5)*.6)/d;start(sa+(sb-sa)*clamp(t)-1.4,ya+(yb-ya)*t)}else if(d<0){const k=evk(name,(ya+yb)/2),fast=yb-ya<1.6;let n=-d;const ctr=[r()*2-1,r()*2-1];const O=alive.map((h,i)=>[h,k==='fire'?(h.p[0]-SITE[name][0])*ctr[0]+(h.p[1]-SITE[name][1])*ctr[1]+r()*60:k==='flood'||k==='quake'?(h.y>1955?1e3:0)+r():r()]).sort((a,b)=>b[1]-a[1]);if(k==='flood')O.sort((a,b)=>a[1]-b[1]);for(let q=0;q<n;q++){const h=O[q][0],t=fast?(k==='flood'?.15+.5*r():.05+.6*q/n):(q+r())/n;alive.splice(alive.indexOf(h),1);end(h,sa+(sb-sa)*t+(k==='flood'&&fast?5*r():0),k)}}
       // csere: a régi házak helyére lassan új típus kerül
-      const ren=yb-ya>4?alive.filter(h=>yb-h.y>(yb>1970?38:85)&&r()<clamp((yb-ya)/(yb>1970?60:110))):[];for(const h of ren){if(arch(yb,name,.2)===h.a&&yb<1960)continue;const s=sa+(sb-sa)*r();alive.splice(alive.indexOf(h),1);h.e=s;h.k=0;start(s+.8,Math.max(ya,yb-5),h.i);const q=free.indexOf(h.i);if(q>=0)free.splice(q,1)}}}
+      const ren=yb-ya>4?alive.filter(h=>yb-h.y>(yb>1970?38:85)&&r()<clamp((yb-ya)/(yb>1970?60:110))):[];for(const h of ren){if(arch(toY(sa+(sb-sa)*.7),name,.2)===h.a&&yb<1960)continue;const s=sa+(sb-sa)*r();alive.splice(alive.indexOf(h),1);h.e=s;h.k=0;start(s+.8,toY(s),h.i);const q=free.indexOf(h.i);if(q>=0)free.splice(q,1)}}}
   return out}
 const dummy=new THREE.Object3D();
 export function villages(M,low){const g=new THREE.Group(),L=[['pat0',V.pat.old],['pat',V.pat.houses],['iza',V.iza.houses],['rad',V.rad.houses],['virt',V.virt.houses],['zit',V.zit.houses]],H=populate(L),near=[];const by={};for(const h of H)((by[h.v]||={})[h.a]||=[]).push(h);

@@ -6,14 +6,14 @@ import {U,patch,HAZE} from './materials.js';
 import {clamp,lerp,smooth,noise2,rng} from './util.js';
 const X0=-O.W/2,Z0=-O.H/2;
 // a táj állapota: mocsár, erdő, szántó kiterjedése (0..1), nagytáblák aránya; utak, beépített terület, mai erdők, csatornák; évszak: aratás, ősz
-export const L={uM:{value:.4},uF:{value:.7},uA:{value:0},uBig:{value:0},uRoad:{value:0},uTown:{value:0},uWood:{value:0},uCan:{value:0},uGold:{value:.3},uFall:{value:0},uDike:{value:0},uBreach:{value:0},uMask:{value:null},uCanopy:{value:null},uRank:{value:null},uSdf:{value:null},uV:{value:Array.from({length:7},()=>new THREE.Vector3(0,0,1))},uHole:{value:new THREE.Vector4(0,0,0,0)},uHoleR:{value:0},uIce:{value:0},uLev:{value:0},uFl:{value:new THREE.Vector3(-1,-1,-1)},uFlv:{value:new THREE.Vector3(8.4,8.2,8.6)},uMist:{value:0}};
+export const L={uM:{value:.4},uF:{value:.7},uA:{value:0},uBig:{value:0},uRoad:{value:0},uTown:{value:0},uWood:{value:0},uCan:{value:0},uGold:{value:.3},uFall:{value:0},uDike:{value:0},uBreach:{value:0},uMask:{value:null},uCanopy:{value:null},uRank:{value:null},uSdf:{value:null},uV:{value:Array.from({length:7},()=>new THREE.Vector3(0,0,1))},uHole:{value:new THREE.Vector4(0,0,0,0)},uHoleR:{value:0},uIce:{value:0},uLev:{value:0},uFl:{value:new THREE.Vector3(-1,-1,-1)},uFlv:{value:new THREE.Vector3(8.4,8.2,8.6)},uMist:{value:0},uClear:{value:new THREE.Vector3(0,0,0)}};
 // a falvak helye: régi mag és mai
 export{SITE,SPOTS};
 let RK=null;
 // rangsorok: hol jelenik meg először mocsár, erdő, szántó
 export const rank=(x,z)=>{const u=clamp((x-X0)/GC-.5,0,FW-1.001),v=clamp((z-Z0)/GC-.5,0,FH-1.001),k=((v+.5|0)*FW+(u+.5|0))*4;return[RK[k]/255,RK[k+1]/255,RK[k+2]/255]};
 function ranks(){RK=new Uint8Array(FW*FH*4);const S=[...Object.values(SITE).filter((_,i)=>i!==2),[-9000,-300],[-7600,1500],[3000,1500],[6200,1500]];for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){const x=X0+(i+.5)*GC,z=Z0+(j+.5)*GC,k=(j*FW+i)*4,y=base(x,z),a=noise2(x/900,z/900),b=noise2(x/330+9,z/330),c=noise2(x/2100+3,z/2100),d0=shore(x,z,0),d1=shore(x,z,1);
-    let m=clamp((y-1.6)/7.5+(a-.5)*.28+(b-.5)*.16);if(d1<160)m=Math.min(m,.25+d1/500+(b-.5)*.2);if(z>shoreZ(x))m=clamp(m*1.2+.35);
+    let m=clamp((y-1.6)/7.5+(a-.5)*.28+(b-.5)*.16);if(d1<160)m=Math.min(m,.25+d1/500+(b-.5)*.2);if(z>shoreZ(x))m=clamp(m*1.2+.35);for(const s of SPOTS){const q=Math.hypot(x-s[0],z-s[1]);if(q<150&&d1>30&&d0>40)m=Math.max(m,.86*(1-smooth(70,150,q)))}
     const e=base(x+60,z)-base(x-60,z),f=base(x,z+60)-base(x,z-60),sl=Math.hypot(e,f)/120;let w=.22+a*.45+c*.45-(d0<420?(1-d0/420)*.42:0)-(d1<260?.22:0);if(z>1200&&y>24)w-=.45+Math.min(.3,sl);if(y>16&&z<1200)w+=.18;
     let D=1e9;for(const s of S)D=Math.min(D,Math.hypot(x-s[0],z-s[1]));let q=D/4200+(a-.5)*.34+(b-.5)*.12+Math.max(0,.34-m)*1.1+(d0<110?.5:0)+Math.max(0,sl-.12)*4;if(z>1200&&y>30)q+=.35;
     RK[k]=m*255;RK[k+1]=clamp(w)*255;RK[k+2]=clamp(q)*255;RK[k+3]=255}
@@ -31,7 +31,7 @@ function masks(low){const w=low?2048:4096,h=w/2,k=w/O.W,mk=()=>{const c=document
   const D=mk();D.strokeStyle='#fff';D.lineWidth=low?12:9;for(const p of M.canal){P(D,p);D.stroke()}
   const o=new Uint8Array(w*h*4);[A,C,B,D].forEach((c,n)=>{const d=c.getImageData(0,0,w,h).data;for(let i=0;i<w*h;i++)o[i*4+n]=d[i*4]});
   const t=new THREE.DataTexture(o,w,h);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=8;t.needsUpdate=true;return t}
-const DATA=`uniform float uM,uF,uA,uBig,uRoad,uTown,uWood,uCan,uGold,uFall,uWindT;uniform sampler2D uMask,uRank,uSdf,uGrass,uWave;uniform vec3 uV[7];uniform vec4 uHole;uniform float uHoleR;varying float vK,vY;varying vec3 vNw;
+const DATA=`uniform vec3 uClear;uniform float uM,uF,uA,uBig,uRoad,uTown,uWood,uCan,uGold,uFall,uWindT;uniform sampler2D uMask,uRank,uSdf,uGrass,uWave;uniform vec3 uV[7];uniform vec4 uHole;uniform float uHoleR;varying float vK,vY;varying vec3 vNw;
 float hs(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
 float gPool,gBare,gCan;vec2 gN;uniform sampler2D uCanopy;
 vec3 crop(float h,vec3 n){vec3 g1=vec3(.135,.195,.050),g2=vec3(.20,.245,.075),au=vec3(.46,.33,.125),st=vec3(.40,.32,.17),br=vec3(.165,.112,.068);vec3 c;if(h<.38)c=mix(g2,au,uGold);else if(h<.56)c=mix(g1,g1*1.25,n.r);else if(h<.70)c=mix(g2,st,uGold);else if(h<.86)c=br;else c=vec3(.17,.20,.075);return mix(c,mix(br,st,step(.5,fract(h*7.3))),uFall*step(.25,fract(h*13.7)));}
@@ -47,9 +47,9 @@ vec3 gcol(vec2 p,vec3 N,float y){vec2 uv=(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${
   rk.g=mix(rk.g,n0.r*.7+.2-smoothstep(30.,60.,y)*.4,1.-ins);
   vec3 mead=mix(vec3(.150,.200,.062),vec3(.235,.235,.090),clamp(n1.r*.7+n0.g*.6-.15,0.,1.));mead=mix(mead,vec3(.36,.30,.14),clamp(uGold*.55+(n1.g-.5)*.5,0.,1.)*.75);mead=mix(mead,vec3(.26,.21,.115),uFall*.6);
   vec3 c=mead;gBare=0.;
-  float F=1.-smoothstep(uF-.05,uF+.05,rk.g+(n1.g-.5)*.16);vec4 cp=mix(texture2D(uCanopy,p*.0062),texture2D(uCanopy,vec2(p.x*.77-p.y*.64,p.x*.64+p.y*.77)*.0071+.4),smoothstep(.45,.55,n1.b));vec3 fc=mix(vec3(.060,.092,.028),vec3(.150,.175,.055),n1.b*.35+cp.b*.65);fc=mix(fc,mix(vec3(.30,.17,.045),vec3(.23,.19,.06),cp.b),uFall*.8);fc*=.22+1.15*cp.a;gCan=0.;
-  float A=1.-smoothstep(uA-.03,uA+.03,rk.b+(n1.r-.5)*.07);c=mix(c,fc,F*(1.-A));gCan=F*(1.-A);if(A>.01)c=mix(c,fields(p,n1)*(.86+.28*n2.r),A);
-  float M=1.-smoothstep(uM-.05,uM+.05,rk.r+(n1.g-.5)*.22);vec3 mc=mix(vec3(.155,.165,.062),vec3(.26,.235,.115),n1.r*.6+n2.g*.4);mc=mix(mc,vec3(.30,.235,.125),uFall*.6+uGold*.2);c=mix(c,mc,M);
+  float Cl=uClear.z>1.?smoothstep(uClear.z*.9,uClear.z*1.05,distance(p,uClear.xy)+(n1.g-.5)*60.):1.;float F=1.-smoothstep(uF-.05,uF+.05,rk.g+(n1.g-.5)*.16);F*=Cl;vec4 cp=mix(texture2D(uCanopy,p*.0062),texture2D(uCanopy,vec2(p.x*.77-p.y*.64,p.x*.64+p.y*.77)*.0071+.4),smoothstep(.45,.55,n1.b));vec3 fc=mix(vec3(.060,.092,.028),vec3(.150,.175,.055),n1.b*.35+cp.b*.65);fc=mix(fc,mix(vec3(.30,.17,.045),vec3(.23,.19,.06),cp.b),uFall*.8);fc*=.22+1.15*cp.a;gCan=0.;
+  float A=1.-smoothstep(uA-.03,uA+.03,rk.b+(n1.r-.5)*.07);A*=Cl;c=mix(c,fc,F*(1.-A));gCan=F*(1.-A);if(A>.01)c=mix(c,fields(p,n1)*(.86+.28*n2.r),A);
+  float M=1.-smoothstep(uM-.05,uM+.05,rk.r+(n1.g-.5)*.22);M*=Cl;vec3 mc=mix(vec3(.155,.165,.062),vec3(.26,.235,.115),n1.r*.6+n2.g*.4);mc=mix(mc,vec3(.30,.235,.125),uFall*.6+uGold*.2);c=mix(c,mc,M);
   gPool=M*smoothstep(.66,.70,n1.b*.75+n0.r*.18+(n2.r-.5)*.06+(uM-rk.r)*.55-.04)*(1.-A);
   c=mix(c,fc*1.05,mk.b*uWood);gCan=max(gCan*(1.-M),mk.b*uWood);gN=(cp.rg-.5)*2.;
   float V=0.;for(int i=0;i<7;i++){float d=distance(p,uV[i].xy);V=max(V,1.-smoothstep(uV[i].z*.72,uV[i].z*1.12+1.,d+(n1.r-.5)*uV[i].z*.6));}
@@ -62,14 +62,14 @@ vec3 gcol(vec2 p,vec3 N,float y){vec2 uv=(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${
   float st=smoothstep(.955,.80,N.y+(n2.g-.5)*.10);c=mix(c,mix(vec3(.46,.37,.225),vec3(.33,.25,.15),n2.r),st*(1.-smoothstep(16.,34.,y))*.9);gBare=max(gBare,st);
   if(vK>.5){c=mix(mix(vec3(.155,.205,.065),vec3(.27,.255,.105),uGold*.6+n1.r*.4),vec3(.38,.32,.22),step(1.5,vK)*.7);gPool=0.;gBare=step(1.5,vK)*.6;}
   c*=.80+.40*n2.b*.5+.20*n1.g;
-  if(dc<420.){float k=1.-smoothstep(60.,420.,dc);vec3 g1=texture2D(uGrass,p*.42).rgb,g2=texture2D(uGrass,p*.137+.3).rgb;float gg=(g1.g*.65+g2.g*.35)*1.9;c*=mix(1.,mix(gg,.75+.5*n3.b+.15*n3.r,gBare),k*.8);}
+  if(dc<420.){float k=1.-smoothstep(60.,420.,dc);vec3 g1=texture2D(uGrass,p*.42).rgb,g2=texture2D(uGrass,p*.137+.3).rgb;vec3 n5=texture2D(uNoise,p*.112+.21).rgb;float gg=(g1.g*.65+g2.g*.35)*1.9;c*=mix(1.,mix(gg,.75+.5*n3.b+.15*n3.r,gBare),k*.9);float cl=smoothstep(.30,.72,n3.g*.5+n5.g*.5);c*=mix(vec3(1.),mix(vec3(.66,.72,.62),vec3(1.28,1.20,1.02),cl),k*(1.-gBare*.6));c=mix(c,vec3(.30,.255,.13),k*(1.-gBare)*.35*smoothstep(.60,.80,n5.r*.6+n3.b*.4));}
   return c;}`;
 export function landMat(){const m=new THREE.MeshLambertMaterial();return patch(m,{key:'land',leaf:3,un:{...L,uLv:L.uLev},vpars:'attribute float aK;attribute float aB;uniform float uDike,uBreach;varying float vK,vY;varying vec3 vNw;',
     vert:'vK=aK;vNw=normal;if(aK>.5){transformed.y-=(1.-uDike)*9.;transformed.y-=uBreach*7.*(1.-smoothstep(34.,62.,abs(aB)));}vY=position.y;',fpars:'uniform float uLv;'+DATA,
     frag:`if(uHoleR>.5){vec2 q=vWp.xz-uHole.xy;float c=cos(uHole.w),s=sin(uHole.w);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);if(abs(q.x)<uHole.z&&abs(q.y)<uHoleR)discard;}
 diffuseColor.rgb=gcol(vWp.xz,normalize(vNw),vWp.y);`,
     nrm:'if(gCan>.01)normal=normalize(normal+(viewMatrix*vec4(gN.x,0.,gN.y,0.)).xyz*.9);',
-    post:`if(gPool>.01){vec3 v=normalize(uCam-vWp);vec2 w=(texture2D(uWave,vWp.xz*.05+uTime*.012).rg+texture2D(uWave,vWp.xz*.017-uTime*.006).rg-1.)*.10;vec3 n=normalize(vec3(w.x,1.,w.y));vec3 r=reflect(-v,n);r.y=abs(r.y);float f=.10+.75*pow(1.-max(dot(n,v),0.),3.);vec3 wc=vec3(.030,.042,.034)*(.3+uHor);outgoingLight=mix(outgoingLight,mix(mix(wc,skyc(r),f)+uSunC*pow(max(dot(r,uSunD),0.),260.)*1.2,vec3(.72,.80,.88)*(.25+uHor*.8),uSnow*.8),gPool);}`})}
+    post:`if(gPool>.01){vec3 v=normalize(uCam-vWp);vec2 w=(texture2D(uWave,vWp.xz*.05+uTime*.012).rg+texture2D(uWave,vWp.xz*.017-uTime*.006).rg-1.)*.10;vec3 n=normalize(vec3(w.x,1.,w.y));vec3 r=reflect(-v,n);r.y=abs(r.y);float f=.24+.62*pow(1.-max(dot(n,v),0.),3.);vec3 wc=vec3(.030,.042,.034)*(.3+uHor);outgoingLight=mix(outgoingLight,mix(mix(wc,mix(skyc(r),uHor*.9,.5),f)+uSunC*pow(max(dot(r,uSunD),0.),260.)*1.2,vec3(.72,.80,.88)*(.25+uHor*.8),uSnow*.8),gPool);}`})}
 // részletesebb terep a közeli jelenetek helyén: [x,z,sugár]
 let LV=null;
 const N40=(()=>{let a=null;return()=>{if(!a){a=new Float32Array(GW*GH);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)a[j*GW+i]=height(X0+i*GC,Z0+j*GC)}return a}})();
@@ -97,7 +97,7 @@ function dike(m){let P=[];for(let x=X0+60;x<=SITE.zit[0]-260;x+=40){let z=shoreZ
   const Q=[];P.forEach((q,i)=>{const f=Math.abs(i-bi)<5?8:1;if(i<P.length-1)for(let k=0;k<f;k++)Q.push([lerp(q[0],P[i+1][0],k/f),lerp(q[1],P[i+1][1],k/f)])});
   Q.forEach((q,i)=>{const a=Q[Math.max(0,i-1)],b=Q[Math.min(Q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l,nz=(b[0]-a[0])/l,y=base(q[0],q[1]);const s=Math.sign(q[0]-BREACH[0])*Math.hypot(q[0]-BREACH[0],q[1]-BREACH[1]);pr.forEach(([o,h,k],j)=>{const X=q[0]+nx*o,Z=q[1]+nz*o;p.push(X,h<0?Math.min(height(X,Z),y)-1.2:y+HT*h,Z);const t=j===0||j===1?-.45:j>=4?.45:0,m=Math.hypot(1,t);n.push(nx*t/m,1/m,nz*t/m);K.push(k);B.push(s)});if(i)for(let j=0;j<5;j++){const c=(i-1)*6+j,d=i*6+j;I.push(c,c+1,d,c+1,d+1,d)}});
   const g=new THREE.BufferGeometry(),A=(k,v,s)=>g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(v),s));A('position',p,3);A('normal',n,3);A('aK',K,1);A('aB',B,1);g.setIndex(I);const q=new THREE.Mesh(g,m);q.receiveShadow=true;q.frustumCulled=false;q.userData.dike=1;return q}
-export const dikeAt=x=>{const i=clamp(Math.round((x-X0-60)/40),0,DIKE.length-1);return DIKE[i]};
+export const dikeAt=x=>{const u=clamp((x-X0-60)/40,0,DIKE.length-1.001),i=u|0,a=DIKE[i],b=DIKE[i+1];return[x,lerp(a[1],b[1],u-i)]};
 const WATER=`uniform sampler2D uWave,uNoise,uSdf;uniform float uTime,uIce,uFlood,uMud,uLev;varying vec3 vWp;varying float vDep,vAge;${HAZE}uniform vec3 uCam;
 vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}
 void main(){vec3 v=uCam-vWp;float l=length(v);v/=l;vec2 uv=(vWp.xz-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${O.H}.);vec3 s=(texture2D(uSdf,uv).rgb*255.-128.)*vec3(1.5,1.,.8);float d=min(s.r,min(s.g,s.b));vec2 e=min(uv,1.-uv);if(min(e.x,e.y)<0.)d=-60.;
