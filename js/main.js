@@ -12,8 +12,8 @@ let G=null;// a 3D rész, ha van
 const A={ch:0,m:'story',scr:false,playing:false,S:S1,rig:null};let ui;
 const small=()=>innerWidth<760,url=()=>{const u=new URL(location);u.searchParams.delete('ch');u.searchParams.delete('ev');if(A.m==='story'){if(A.ch)u.searchParams.set('ch',CH[A.ch].id)}else u.searchParams.set('ev',Math.round(toY(A.S)));history.replaceState(null,'',u)};
 let skyN=1,seq=null,rew=0,skyA=null,skyB=null,skyT=1,skySec=2,vfree=null;
-const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h]=CH[c].sh[i],[x,z]=G?G.where(k):[0,0];return{x:x+dx,z:z+dz,d,az,el,a,b,h}};
-function setSky(n,s,sec){const to={...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skyN=1;skySec=Math.max(.01,sec)}
+const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h]=CH[c].sh[i],[x,z]=G?G.where(k):[0,0];const o={x:x+dx,z:z+dz,d,az,el,a,b,h},m=small()&&CH[c].mob?.[i];if(m){[o.x,o.z,o.d,o.az,o.el]=[x+m[0],z+m[1],m[2],m[3],m[4]]}return o};
+function setSky(n,s,sec){const to={gold:.35,fall:0,leaf:1,...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skyN=1;skySec=Math.max(.01,sec)}
 const mixs=(a,b,u)=>{const o={};for(const k in b)o[k]=lerp(a[k],b[k],u);o.az=a.az+(((b.az-a.az+540)%360)-180)*u;return o};
 function run(c,i,sec){const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
 A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A.m='story';ui.setMode('story');ui.chapter(i);url();if(!G)return;const q=shot(i,0),dS=Math.abs(q.a-A.S),tok=A.tok={};layout();G.need(CH[i]);
@@ -24,26 +24,25 @@ A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A
 A.step=d=>{if(A.m==='free')return A.goto(clamp(chapterAt(A.S)+(d>0?1:0),1,CH.length-1));A.goto(A.ch+d)};
 A.play=()=>{A.playing=!A.playing;ui.setPlay(A.playing);if(A.playing&&A.m==='free')A.goto(chapterAt(A.S));A.pt=0};
 const stop=()=>{if(A.playing){A.playing=false;ui.setPlay(false)}};
-A.mode=m=>{if(m===A.m)return;if(m==='story')return A.goto(chapterAt(A.S));stop();A.m='free';seq=null;rew=0;ui.setMode('free');ui.vill.hidden=true;ui.free();layout();url();if(!G)return;setSky(freeSky(),{},2);const v=A.rig.v;if(v.d<900)A.rig.fly({x:v.x,z:v.z,d:small()?3600:2600,az:v.az,el:26},2.4)};
-const freeSky=()=>{A.fc=chapterAt(A.S);const c=CH[A.fc];return Object.assign(SKY[c.sky],{}),c.sky};
+A.mode=m=>{if(m===A.m)return;if(m==='story')return A.goto(chapterAt(A.S));stop();A.m='free';seq=null;rew=0;ui.setMode('free');ui.vill.hidden=true;ui.free();layout();url();if(!G)return;freeS(2);const v=A.rig.v;if(v.d<900)A.rig.fly({x:v.x,z:v.z,d:small()?3600:2600,az:v.az,el:26},2.4)};
 A.scrub=S=>{stop();A.scr=true;seq=null;rew=0;A.S=S;if(A.m==='story'){ui.now&&0}else freeS()};
-const freeS=()=>{const c=chapterAt(A.S);if(c!==A.fc){A.fc=c;setSky(CH[c].sky,CH[c].sea,1.2)}};
+const freeS=s=>{const c=chapterAt(A.S);if(s||c!==A.fc){A.fc=c;setSky(CH[c].sky,CH[c].sea,s||1.2)}};
 A.scrubEnd=S=>{A.scr=false;if(A.m==='story'){const c=chapterAt(S);if(c!==A.ch){A.ch=c;ui.chapter(c);url();if(G){setSky(CH[c].sky,CH[c].sea,1.5);const q=shot(c,0);run(c,0,3);seq.keep=1;A.rig.drift=0;void q}}}else url()};
 A.village=v=>{stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.free();ui.village(v);layout();url();if(!G)return;const[x,z]=G.site(v,toY(A.S));A.rig.fly({x,z,d:small()?1500:1050,az:196,el:27},3);A.rig.drift=.8;A.fc=-1;freeS()};
 A.when=(v,S)=>{A.village(v);if(!G){return}const s0=A.S;G.ahead(S-2,S+2);vfree={a:s0,b:clamp(S,S0,S1),t:0};const[x,z]=G.site(v,toY(S));A.rig.fly({x,z,d:small()?1300:900,az:200,el:25},3);A.rig.drift=.8};
 A.closeVillage=()=>{layout()};
 A.lang=async l=>{await setLang(l);try{localStorage.setItem('ot-falu-lang',l)}catch{}const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u);const v=ui.vv;ui.paint();if(v&&!ui.vill.hidden){ui.free();ui.village(v)}else if(A.m==='story')ui.chapter(A.ch);else ui.free();ui.setPlay(A.playing);if(ui.dlg.open)ui.dlg.close()};
 // a kép közepe a kártyától szabadon maradó rész közepére kerül
-function layout(){const r=A.rig;if(!r)return;const w=innerWidth,h=innerHeight,p=ui.vill.hidden?ui.card:ui.vill;if(small()){const c=clamp(p.offsetHeight||h*.36,60,h*.56);r.oy=-(c+30)/2/h*.92;r.ox=0;r.pk=clamp(1.0+(1.25-w/(h-c-110))*.75,1,1.75)}else{r.ox=Math.min(.17,(p.offsetWidth+18)/2/w);r.oy=-.025;r.pk=clamp(1.5/(w/h),1,1.5)}}
+function layout(){const r=A.rig;if(!r)return;const w=innerWidth,h=innerHeight,p=ui.vill.hidden?ui.card:ui.vill;if(small()){const c=clamp(p.offsetHeight||h*.36,60,h*.56);r.oy=-(c+30)/2/h*.92;r.ox=0;r.pk=clamp(.70*h/w,1,1.75)}else{r.ox=Math.min(.17,(p.offsetWidth+18)/2/w);r.oy=-.025;r.pk=clamp(1.5/(w/h),1,1.5)}}
 addEventListener('keydown',e=>{if(e.target.matches('input,select')||ui?.dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();A.step(1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();A.step(-1)}else if(k==='Home')A.goto(0);else if(k===' '&&!e.target.matches('button,summary,a')){e.preventDefault();A.play()}else if(k==='Escape'&&!ui.vill.hidden)ui.vill.querySelector('.x').click()});
 ui=new UI(A);ui.v3=new THREE.Vector3();ui.paint();ui.setPlay(false);
 const first=()=>{const c=CH.findIndex(c=>c.id===Q.get('ch')),y=parseFloat(Q.get('ev'));if(isFinite(y)){A.S=clamp(toS(y),S0,S1);A.goto(0,{now:1});A.S=clamp(toS(y),S0,S1);A.m='x';A.mode('free')}else A.goto(c>0?c:0,{now:1})};
-async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U},{Sky},LD,PL,{villages},{applyEra},{Scenes,landmarks,disasters},{Rig}]=await Promise.all(['geo','textures','materials','sky','land','plants','houses','era','scenes','rig'].map(m=>import(`./${m}.js`)));const{L,ground,SITE}=LD;
+async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U},{Sky},LD,PL,{villages},{applyEra,core,count:eraCount},{Scenes,landmarks,disasters},{Rig}]=await Promise.all(['geo','textures','materials','sky','land','plants','houses','era','scenes','rig'].map(m=>import(`./${m}.js`)));const{L,ground,SITE}=LD;
   const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});let pr=Math.min(devicePixelRatio,low?1.6:1.75);ren.setPixelRatio(pr);ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.3;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,60000);await loadGeo();await prog(18);const T=makeTextures(low);await prog(52);const M=makeMats(T);PL.setMats(M);const sky=new Sky(scene,low?1024:2048);scene.add(LD.terrain(low,T));await prog(66);const wat=LD.water(low);scene.add(wat);await prog(72);PL.initPlants(T,ren,low?.5:1);await prog(78);scene.add(PL.forest(low?.35:1));await prog(84);const vil=villages(M,low);scene.add(vil);await prog(90);
   const C={M,T,L,U,low,S:()=>A.S};scene.add(landmarks(C));const sc=new Scenes(C);scene.add(sc.g);const dis=disasters(C,vil.userData.list);scene.add(dis);await prog(95);
   const rig=A.rig=new Rig(cam,cv);rig.onUser=()=>{if(seq)seq.user=1;stop()};
-  G={where:k=>k==='c'?[0,0]:k==='zitf'?[3915,85]:sc.pos(k)||SITE[k],site:(v,y)=>v==='pat'&&y<1762?SITE.pat0:SITE[v],need:c=>{for(const s of c.sh)sc.pos(s[0])&&s[0]!=='zitf'&&s[0]!=='c'&&sc.has(s[0])&&sc.need(s[0])},ahead:(a,b)=>sc.ahead(a,b)};
+  G={where:k=>k==='c'?[0,0]:k==='zitf'?[3915,85]:sc.pos(k)||SITE[k],site:(v,y)=>{const k=v==='pat'&&y<1762?'pat0':v,c=core(k,eraCount(k,y));return c?[c[0],c[1]]:SITE[k]},need:c=>{for(const s of c.sh)sc.pos(s[0])&&s[0]!=='zitf'&&s[0]!=='c'&&sc.has(s[0])&&sc.need(s[0])},ahead:(a,b)=>sc.ahead(a,b)};
   const size=()=>{const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;layout();ui.paint();if(A.m==='story'&&ui.i!==w){ui.chapter(A.ch)}};let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,120)});ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;
   cv.addEventListener('click',()=>{});const v3=new THREE.Vector3();let time=0,idle=0,ms=16,nf=0;
   const wide=()=>rig.v.d*rig.k>430;

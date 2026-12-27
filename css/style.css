@@ -62,10 +62,10 @@ body.loading #top,body.loading #card,body.loading #bar,body.loading #pins{visibi
 @media (max-width:1060px){#brand{font-size:18px}.tb span{display:none}.tb{padding:0 11px}.rw{grid-template-columns:1fr}.cl,.sc{columns:1}}
 /* telefon: alsó lap, felette a kép */
 @media (max-width:759px){
- body{font-size:16.5px}#top{padding:8px 10px;gap:6px}#brand{display:none}#top nav{width:100%;gap:6px}.seg{flex:1;height:44px}.seg button{flex:1;padding:0 4px;font-size:15px}.tb{height:44px;padding:0 11px}.lang{padding-right:0}.lang select{position:absolute;inset:0;opacity:0;width:100%}
+ body{font-size:16.5px}#top{padding:8px 10px;gap:6px}#brand{display:none}#top nav{width:100%;gap:6px}.seg{flex:1;min-width:0;height:44px}.seg button{flex:1 1 auto;min-width:0;padding:0 5px;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}.tb{flex:none;width:44px;height:44px;padding:0;justify-content:center;gap:0}.lang{padding-right:0}.lang select{position:absolute;inset:0;opacity:0;width:100%}
  #card,#vill{left:0;right:0;width:auto;bottom:calc(var(--bar) + var(--sb));max-height:41dvh;border-radius:16px 16px 0 0;padding:14px 16px 8px;box-shadow:0 -4px 22px rgba(12,28,32,.28)}#card h2,#vill h2{font-size:24px;margin-bottom:5px}#card h1{font-size:31px}#card p{margin-bottom:7px}#card .y{font-size:15px}.vs{margin-bottom:4px}.vs button{padding:5px 10px}
  #vill{max-height:56dvh}
- #bar{left:0;right:0;bottom:0;height:calc(var(--bar) + var(--sb));padding:0 6px var(--sb);border-radius:0;box-shadow:0 -1px 0 var(--ln);gap:0}#tl{margin:0 14px}#dots button{display:none}.rb{width:44px;height:44px}#riv{top:28px}#time{top:18px}#dots i{top:26px}#now{top:2px;font-size:13.5px;padding:4px 7px}
+ #bar{left:0;right:0;bottom:0;height:calc(var(--bar) + var(--sb));padding:0 6px var(--sb);border-radius:0;box-shadow:0 -1px 0 var(--ln);gap:0}#tl{margin:0 14px}#dots{display:none}.rb{width:44px;height:44px}#riv{top:28px}#time{top:18px}#now{top:2px;font-size:13.5px;padding:4px 7px}
  .pin b{font-size:15.5px;padding:3px 8px 4px}.pin small{font-size:12px}.tag{font-size:13px;padding:3px 7px}
  dialog{padding:20px 16px 24px;width:100vw;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0}dialog h2{font-size:25px}.cl button{grid-template-columns:104px 1fr;padding:9px 4px}}
 @media (max-height:520px) and (min-width:760px){#card,#vill{max-height:calc(100vh - 150px)}}
