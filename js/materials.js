@@ -1,0 +1,74 @@
+// Közös anyagok: rétegezett textúra, légtávlat, és a házak ideje a csúcsponti árnyalóban.
+import * as THREE from 'three';
+import {LM} from './textures.js';
+const v3=()=>new THREE.Vector3(),C=()=>new THREE.Color();
+export const U={uTime:{value:0},uS:{value:0},uCam:{value:v3()},uNoise:{value:null},uWave:{value:null},uArr:{value:null},uGrass:{value:null},
+  uZen:{value:C()},uHor:{value:C()},uSunC:{value:C()},uSunD:{value:v3().set(0,1,0)},uGlow:{value:.5},uFog:{value:.00006},uSnow:{value:0},uWind:{value:1},uMag:{value:1},
+  uRect:{value:new THREE.Vector4(0,0,0,0)}};
+// légtávlat: távolabb és alacsonyabban párásabb, a Nap felé melegebb
+export const HAZE=`uniform vec3 uZen,uHor,uSunC,uSunD;uniform float uGlow,uFog;
+vec3 skyc(vec3 d){float h=max(d.y,0.);vec3 c=mix(uHor,uZen,1.-pow(1.-h,3.));float s=max(dot(d,uSunD),0.);c+=uSunC*(pow(s,7.)*.14*uGlow+pow(s,48.)*.2);return mix(c,uHor*1.05+uSunC*.1*uGlow*pow(s,3.),pow(1.-h,14.)*.75);}
+vec3 haze(vec3 c,vec3 p,vec3 cam){vec3 d=p-cam;float l=length(d);float k=1.-exp(-l*uFog*exp(-max(0.,(p.y+cam.y)*.5)/1500.));float s=max(dot(d/max(l,1e-3),uSunD),0.);return mix(c,uHor*.96+uSunC*.12*uGlow*pow(s,4.),clamp(k,0.,1.));}`;
+const LMG=`const float LM[${LM.length}]=float[${LM.length}](${LM.map(v=>v.toFixed(4)).join(',')});`;
+// a ház sorsa: aT = kezdet, vég, a vég módja (0 lebontva, 1 elhagyva, 2 tűz, 3 víz, 4 rengés), véletlen
+const LIFE=`
+  vChar=0.;vMud=0.;
+  #ifdef INST
+  {float sd=aT.w,g=clamp((uS-aT.x)/2.6,0.,1.),e=uS-aT.y;float k=smoothstep(aC.w*.8,aC.w*.8+.2,g);
+   vec3 p=transformed;p=mix(aC.xyz*vec3(1.,.6,1.),p,k);
+   if(e>0.){float roof=step(.42,aC.w),h1=fract(sin(dot(aC.xz+sd*7.,vec2(12.9,78.2)))*4375.5);
+     if(aT.z<.5){float q=1.-smoothstep(0.,1.2,e);p.y*=q;if(q<.01)p=vec3(0.);}
+     else if(aT.z<1.5){float q=smoothstep(0.,7.,e-h1*3.);p.y=mix(p.y,min(p.y,.35+.5*h1),roof>.5?smoothstep(0.,4.,e-h1*2.):q);float z=smoothstep(9.,15.,e);p.y=mix(p.y,-1.5,z);vMud=q*.6;}
+     else if(aT.z<2.5){float q=smoothstep(0.,.9,e-h1*.7);vChar=smoothstep(0.,.8,e);if(roof>.5)p.y=mix(p.y,.25+.3*h1,q);else p.y*=1.-.35*q*h1;float z=smoothstep(5.,8.,e);p.y=mix(p.y,-1.5,z);}
+     else if(aT.z<3.5){float q=smoothstep(0.,2.4,e-sd*2.);if(roof>.5){p.y-=q*(2.0+.3*sd);p.y+=q*(p.x*.13*(sd-.5)+p.z*.10*(sd-.4));p.y=max(p.y,.12+.3*h1);}else{p.y*=1.-.8*q;p.xz*=1.+.14*q*h1;}vMud=q;float z=smoothstep(11.,15.,e);p.y=mix(p.y,-1.5,z);}
+     else{float q=smoothstep(0.,.5,e-h1*.3);if(roof>.5){p.y-=q*(.9+sd);p.y+=q*(p.x*.22*(sd-.5));p.y=max(p.y,.2);}else p.y*=1.-.7*q*step(.35,h1);float z=smoothstep(4.,6.5,e);p.y=mix(p.y,-1.5,z);vMud=q*.3;}
+   }
+   if(uS<aT.x)p=vec3(0.);
+   vec3 ip=instanceMatrix[3].xyz;float dc=distance(uCam,ip);p*=1.+uMag*smoothstep(700.,5200.,dc);
+   transformed=p;}
+  #endif`;
+export function patch(m,{inst=false,layer=false,key='',vpars='',vert='',fpars='',frag='',post='',un={},leaf=0}={}){if(inst)m.defines={...m.defines,INST:1};
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,un);
+    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
+uniform float uTime,uS,uWind,uMag;uniform vec3 uCam;varying vec3 vWp;varying float vChar,vMud;
+${layer?'attribute vec2 aL;attribute vec4 aC;varying vec2 vU;varying float vPt;flat varying float vL;\n#ifdef INST\nattribute vec4 aT;attribute vec3 aP;varying vec3 vPc;\n#endif':''}
+${vpars}`).replace('#include <begin_vertex>',`#include <begin_vertex>
+${layer?`vU=uv;vL=aL.x;vPt=aL.y;${inst?'vPc=aP;':''}`:''}${layer?LIFE:'vChar=0.;vMud=0.;'}
+${vert}`).replace('#include <project_vertex>',`#include <project_vertex>
+{vec4 w=vec4(transformed,1.);
+#ifdef USE_INSTANCING
+w=instanceMatrix*w;
+#endif
+vWp=(modelMatrix*w).xyz;}`);
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+uniform float uTime,uS,uSnow;uniform vec3 uCam;uniform sampler2D uNoise;varying vec3 vWp;varying float vChar,vMud;
+${layer?`uniform highp sampler2DArray uArr;varying vec2 vU;varying float vPt;flat varying float vL;${LMG}\n#ifdef INST\nvarying vec3 vPc;\n#endif`:''}
+${HAZE}${fpars}`).replace('#include <map_fragment>',`#include <map_fragment>
+${layer?`{int L=int(vL+.5);vec4 t=texture(uArr,vec3(vU*LM[L],float(L)));diffuseColor.rgb*=t.rgb;
+#ifdef INST
+diffuseColor.rgb*=mix(vec3(1.),vPc,vPt);
+#endif
+}`:''}`).replace('#include <color_fragment>',`#include <color_fragment>
+${layer?`{float n=texture2D(uNoise,vWp.xz*.11+vWp.y*.07).r;diffuseColor.rgb*=.86+.28*n;
+float gr=smoothstep(.9,.0,vU.y)*0.;diffuseColor.rgb*=1.-gr;
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.028,.024,.022)*(.6+n),vChar*(.55+.45*smoothstep(.2,.6,n)));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.24,.19,.125)*(.6+.8*n),vMud*.62);}`:''}
+${frag}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+${layer?`{float dc=distance(vWp,uCam);if(dc<220.){int L=int(vL+.5);vec2 q=vU*LM[L];float h0=texture(uArr,vec3(q,float(L))).a;vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);float hx=dFdx(h0),hy=dFdy(h0);vec3 R1=cross(sy,normal),R2=cross(normal,sx);float det=dot(sx,R1);vec3 gd=sign(det)*(hx*R1+hy*R2)*.03*(1.-smoothstep(90.,220.,dc));normal=normalize(abs(det)*normal-gd);}}`:''}`)
+     .replace('#include <opaque_fragment>',`${layer||leaf===3?`{vec3 wn=inverseTransformDirection(normal,viewMatrix);float sn=uSnow*smoothstep(.45,.8,wn.y+.2*(texture2D(uNoise,vWp.xz*.23).g-.5));outgoingLight=mix(outgoingLight,(vec3(.80,.86,.95)*(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.02))),sn*.92);}`:''}
+${post}
+outgoingLight=haze(outgoingLight,vWp,uCam);
+#include <opaque_fragment>`);
+  };m.customProgramCacheKey=()=>'of-'+key+inst+layer+leaf;return m}
+// az árnyékhoz ugyanaz a mozgás kell
+export function depthMat({inst=false,layer=false,key='',vpars='',vert='',un={},map=null}={}){const m=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map,alphaTest:map?.4:0,side:THREE.DoubleSide});if(inst)m.defines={...m.defines,INST:1};
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,un);s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
+uniform float uTime,uS,uWind,uMag;uniform vec3 uCam;varying float vChar,vMud;
+${layer?'attribute vec4 aC;\n#ifdef INST\nattribute vec4 aT;\n#endif':''}${vpars}`).replace('#include <begin_vertex>',`#include <begin_vertex>
+${layer?LIFE:''}${vert}`)};m.customProgramCacheKey=()=>'ofd-'+key+inst+layer+!!map;return m}
+export function makeMats(T){U.uNoise.value=T.noise;U.uWave.value=T.wave;U.uArr.value=T.arr;U.uGrass.value=T.grass;const M={};
+  M.solid=patch(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),{layer:true,key:'solid'});M.solidD=depthMat({layer:true,key:'solid'});
+  M.house=patch(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),{layer:true,inst:true,key:'house'});M.houseD=depthMat({layer:true,inst:true,key:'house'});
+  // feltételezett tárgyak: áttetsző, krétarajzszerű
+  M.ghost=patch(new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:true}),{layer:true,key:'ghost',post:`{float f=1.-abs(dot(normalize(normal),normalize(vViewPosition)));outgoingLight=mix(outgoingLight*.7+vec3(.16,.19,.2),vec3(.92,.96,.95),.25+.45*pow(f,1.5));diffuseColor.a=.34+.5*pow(f,1.6);float hh=fract((vWp.x+vWp.y*1.7+vWp.z)*.7);diffuseColor.a*=.8+.35*smoothstep(.45,.5,abs(hh-.5));}`});
+  return M}

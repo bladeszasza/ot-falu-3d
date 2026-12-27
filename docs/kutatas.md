@@ -1,0 +1,332 @@
+# Öt falu a Duna mentén: mit tudunk róluk?
+
+Kutatási jegyzet az [ot-falu-3d](https://github.com/bladeszasza/ot-falu-3d) oldalhoz.
+Lezárva: 2026. december 27.
+
+A falvak: **Pat** (Páth, szlovákul Patince), **Izsa** (Iža), **Dunaradvány** (Radvaň nad Dunajom), **Virt** (Virt) és **Zsitvatő** (Žitava vagy Žitavská Tôň, ma Dunaradvány része). Mind a Komáromi járásban van, a Duna bal partján.
+
+---
+
+## Rövid válasz
+
+1. **Mióta élnek itt emberek falvakban?** Az újkőkor óta. A legrégebbi feltárt telepgödrök Pat és a Duna partján kerültek elő, a vonaldíszes kerámia idejéből (Kr. e. 6. évezred vége, 5. évezred eleje). Ez nem jelent folyamatos falut: a telepek többször megszűntek és újraindultak.
+2. **Melyik falut említik először?** Zsitvatőt, **1075-ben**: a garamszentbenedeki apátság kapott itt tizenegy halászt házastul. A többi név a 13. században tűnik fel: Virt 1256, Dunaradvány 1260, Izsa és Pat biztosan 1268.
+3. **Mi pusztított?** Háború (Radvány 1303, a török kor mind az öt helyen), földrengés (Izsa 1763, 1773, 1822), tűz (Zsitvatő 1847, Radvány 1885, Izsa 1899), jeges és nyári árvíz (Pat 1876-tól, Izsa 1899, Pat és Izsa 1965).
+4. **1965-ben** Paton 99, Izsán 273 (más forrás szerint 267) ház dőlt össze. **Dunaradványról, Virtről és Zsitvatőről nem találtam 1965-ös házveszteséget**, ezért az oldal sem mutat ilyet.
+5. **Melyik falu nőtt nagyra?** Izsa (1930: 2363 lakos) és Dunaradvány (1930: 1514). Pat és Virt mindig kicsi maradt. Zsitvatő a legrégebbi név az öt közül, mégsem lett belőle újra önálló falu.
+6. **Miből épültek a házak?** Föld, vessző, nád és fa volt az alap egészen a 20. századig. Izsán a házak alapja és vagy száz kút a római erőd köveiből készült. 1965 után új házak épültek szlovákiai és csehországi járások segítségével.
+
+---
+
+## Hogyan olvasd a jelöléseket
+
+| Jel | Jelentés |
+|---|---|
+| 🟩 **Feltárt / ma is látható** | ásatáson vagy a helyszínen megfigyelt dolog |
+| 🟦 **Írott forrás** | oklevél, összeírás, feldolgozás, falusi történet, sajtó |
+| 🟨 **A vidékre jellemző** | a tágabb környékről tudjuk, nem erről a faluról |
+| 🟥 **Feltevés, hagyomány** | vitatott vagy bizonyíték nélküli állítás |
+| ⬜ **Saját rekonstrukció** | a 3D képhez mi választottuk |
+
+Biztosság: **erős** (szakmai közlés vagy több független forrás), **közepes** (egy jó forrás), **gyenge** (egyetlen, forrás nélküli említés vagy hagyomány).
+
+---
+
+## 1. A táj
+
+| Állítás | Jel | Forrás | Biztosság |
+|---|---|---|---|
+| A Duna, a Vág, a Nyitra és a Zsitva között mocsaras síkság volt, benne kis homokhátakkal. A telepek ezekre és a Duna magas partjára kerültek | 🟦 | [Pat község][op_hist]; [Borovszky, természeti viszonyok][bk5] | erős |
+| Az izsai feltárás homokos, enyhén kiemelkedő helyen volt, kb. 110 m-en, „amelyet a múltban nyilván nem öntött el a víz" | 🟩 | [SlA 62/1, 2014][sla14] | erős |
+| A pati lelőhely 108,5–109 m magas homokos-löszös teraszon van, a Duna évről évre mossa el a partot | 🟩 | [Cheben, ŠZ 23][sz23] | erős |
+| 1606-ban a Zsitva egyik fő ága Zsitvatőnél ömlött a Dunába. Ennek a maradványa a mai virti tó | 🟦 | [Dobranský 2023][dobr] | közepes |
+| A Zsitvát a 20. században új mederbe terelték, ma Érsekújvár fölött, Nagysurány közelében ömlik a Nyitrába. **Az átterelés évét nem találtam meg** | 🟦 | [Dobranský 2023][dobr] (Harčár 1981 alapján) | közepes |
+| 1981–82-ben a régész még „a Zsitva szabályozott csatornájának" dunai torkolatát említi Pat és Zsitvatő között. A torkolat tehát nem tűnt el egyszerre: csatorna és szivattyútelep lett a helyén | 🟩 | [Cheben, ŠZ 23][sz23]; [OpenStreetMap][osm] | erős |
+| Az 1965-ös gátszakadás a 1752. folyamkilométernél volt, ott, ahol a töltés a feltöltődött régi Zsitva-torkolatot keresztezi | 🟦 | [Danišovič 1966][danis] | erős |
+
+**Nem tudjuk**, pontosan merre folyt a Duna és a Zsitva az egyes korokban. A 3D táj a mai Duna-medret, a virti tavat és a régi Zsitva-ág ma is látható nyomát használja. A mocsarak és a mellékágak kiterjedése ⬜ saját rekonstrukció.
+
+---
+
+## 2. Az első telepektől a rómaiakig
+
+| Hely | Állítás | Jel | Forrás | Biztosság |
+|---|---|---|---|---|
+| Pat, Duna-part, 1757. fkm | Két újkőkori telepgödör a fiatalabb vonaldíszes kerámiával, utána a zselízi csoport, a lengyeli, a badeni, a Kosihy–Čaka-, majd a Vekerzug-csoport nyomai | 🟩 | [Cheben, ŠZ 23][sz23] | erős |
+| Pat, a templom alatt | Lengyeli kultúrás cserepek egy kb. 20 cm-es fekete rétegben | 🟩 | [a pati templom kutatási jegyzete][patnote] | közepes |
+| Pat | Kora bronzkori hamvasztásos temető (észak-dunántúli kultúra), La Tène-leletek | 🟩 | [e-obce.sk][pat_eo] | közepes |
+| Pat, 1757. fkm | Késő La Tène-telep két épülettel. Az egyik (31. objektum) földbe mélyített, kétosztatú oszlopszerkezetű építmény, fa falburkolat nyomával. **Tűzhelye nem volt, a régész szerint inkább műhely vagy gazdasági épület lehetett** | 🟩 | [Cheben, ŠZ 23][sz23] | erős |
+| Izsa, Ďatelinová utca | Késő rézkori Makó–Kosihy–Čaka-telep gödrei (2008: nyolc, 2014: tíz objektum). Marha, juh vagy kecske, disznó, ló és kutya csontja, orsógomb, nehezék. **Egyik gödör sem volt lakóház, és Szlovákiából nem ismert ennek a kultúrának háza** | 🟩 | [SlA 62/1, 2014][sla14]; [AVANS 2008][av08] | erős |
+| Izsa | Zselízi és lengyeli telep, kora bronzkori hamvasztásos temető, La Tène–dák telep | 🟩 | [e-obce.sk][iza_eo] | közepes |
+| Dunaradvány | Bronzkori leletek | 🟩 | [e-obce.sk][rad_eo]; [Borovszky][bk7] | közepes |
+| Virt | Kőkori, bronzkori, La Tène-leletek | 🟩 | [e-obce.sk][virt_eo] | közepes |
+| Zsitvatő | Badeni (kanellált díszű) telepnyomok a zsitvatői és virti teraszon; „számos bronzkori lelet" | 🟩 | [Budinský-Krička 1956][sla56]; [Borovszky][bk7] | közepes |
+
+**A képen:** az újkőkori hosszú, cölöpvázas, sövényfalú ház 🟨 a zselízi és lengyeli falvak általános házformája. Ezen az öt helyen **nem tártak fel ilyen házat**, csak gödröket. Az oldal ezt a képen is kiírja. A késő rézkorhoz és a bronzkorhoz nem rajzolunk házat, csak gödröket, edényeket, tüzet.
+
+---
+
+## 3. A római kor
+
+| Állítás | Jel | Forrás | Biztosság |
+|---|---|---|---|
+| Izsa mellett, a leányvári dűlőben a Kr. u. 170-es években föld-fa tábor épült, majd kőerőd: 172 × 172 m, 20 torony, a 2. század végétől a 4. századig | 🟩 | [LDL-jelentés, 2021][ldl]; [Rajtár–Zábojník][rajzab] | erős |
+| A „Kelemantia" név ehhez az erődhöz **nem biztos** | 🟨 | [LDL-jelentés, 2021][ldl] | erős |
+| A Zsitva bal partján két ideiglenes római menettábor állt; a nagyobbik majdnem 40 hektáros volt, és a folyóval párhuzamosan feküdt. Dunaradványnál a markomann háborúk idejére (kb. 167–180) teszik őket | 🟩 | [Rajtár kutatásai: Žitava, 2025][zit25]; [LDL-jelentés][ldl] | erős |
+| Paton germán–római kori telepnyomok | 🟩 | [Cheben, ŠZ 23][sz23]; [e-obce.sk][pat_eo] | erős |
+| Paton az iskola helyén római őrtorony állt | 🟥 | [Pat község][op_hist] | gyenge |
+| Virt határában római erőd nyomai látszottak | 🟥 | [Borovszky][bk7] | gyenge |
+| Izsán a házak alapja és kb. száz kőkút a római erőd köveiből készült | 🟦 | [Borovszky][bk7] | erős |
+
+A Duna itt a birodalom határa volt. Az erőd a túlsó, „barbár" parton állt, Brigetio (ma Szőny) légiós táborával szemben. A részletes modell a [Kelemantia-oldalon](https://bladeszasza.github.io/kelemantia-3d/) van.
+
+---
+
+## 4. Avar kor és korai középkor
+
+| Hely | Állítás | Jel | Forrás | Biztosság |
+|---|---|---|---|---|
+| Zsitvatő (Žitava I) | Avar kori temető a mai temető mellett, a radványi úttól délre: összesen 83 feltárt sír, közülük 24 lovassír | 🟩 | [Budinský-Krička 1956][sla56]; [Čilinská 1963][sla63]; [Zábojník 2008][sla08] | erős |
+| Zsitvatő (Žitava II) | A temetőtől kb. 115 m-re egy földbe mélyített lakóház részlete, valószínűleg kőből rakott kemencével vagy tűzhellyel. A cserepek szerint a temetővel egykorú | 🟩 | [Zábojník 2008][sla08] | erős |
+| Virt, a tó melletti fürdő | 7–8. századi temető: 139 feltárt sír (15 gyerek, 124 felnőtt), négyben lovas a lovával. Az építkezés előtte több mint száz sírt elpusztított | 🟩 | [Čilinská 1970][sla70] | erős |
+| Pat | Szláv halomsír 9. századi temetkezéssel | 🟩 | [e-obce.sk][pat_eo] | közepes |
+| Izsa | 9. századi szláv temető; 10–11. századi tárológödrök a mai templommal szemben | 🟩 | [e-obce.sk][iza_eo]; [AVANS 2008][av08] | közepes / erős |
+
+**A képen:** a zsitvatői telepből egyetlen házrészletet ismerünk, ezért az oldal is csak egyet mutat, és kiírja, hogy a falu többi részét nem ismerjük.
+
+---
+
+## 5. Középkor
+
+### Pat: a legjobban ismert korai házak 🟩
+
+A Duna partján, a 1757. folyamkilométernél 1981–82-ben **hét, félig földbe mélyített lakóházat** tártak fel a 11–12. századból ([Cheben, ŠZ 23][sz23]). Ez a legjobb helyi adat arra, miben laktak itt az emberek.
+
+| Ház | Alaprajz | Padló mélysége | Tájolás |
+|---|---|---|---|
+| 6 | 3 × 3 m | 0,40 m | ÉNy–DK |
+| 7 | 2,9 × 3,55 m | 0,43 m | Ny–K |
+| 21 | 2,7 × 2,9 m | 0,57 m | ÉNy–DK |
+| 30 | 2,4 × 2,7 m | 0,33 m | ÉK–DNy |
+| 60 | 3 × 3,5 m | 0,45 m | ÉNy–DK |
+| 62 | 3,2 × 3,4 m | 0,47 m | ÉNy–DK |
+| 68 | 3 × 3,4 m | 0,25 m | ÉNy–DK |
+
+- Egyetlen helyiség, döngölt földpadló.
+- Két oszlop tartotta a nyeregtetőt, rendszerint a rövidebb oldalak közepén.
+- Öt házban a keleti sarokban állt a szárazon rakott **kőkemence**, tört kőből és folyami kavicsból.
+- A bejárat valószínűleg a délkeleti oldalon volt (ezt a régész feltételezi).
+- A telepen a Duna felé lejtő vízelvezető árkok húzódtak.
+- Paton **nem tudjuk bizonyítani**, hogy ez a telep azonos az oklevelek „Poth" falujával.
+
+A falak és a tető anyaga (vessző, sár, nád) 🟨 a korszakra jellemző, a feltárás ezt itt nem őrizte meg.
+
+### Első írott említések 🟦
+
+| Falu | Év | Név | Miről szól | Forrás | Biztosság |
+|---|---|---|---|---|---|
+| Zsitvatő | **1075** | Sitoutui | I. Géza tizenegy halászt ad házastul a garamszentbenedeki apátságnak | [Borovszky][bk7]; [hu.wiki][whu_zs] | erős |
+| Virt | **1256** | terra Werth | IV. Béla a banai vár földjének egy részét adományozza | [Borovszky][bk7]; [e-obce.sk][virt_eo] | erős |
+| Dunaradvány | **1260** | Rodvan, Radoan | királyi lovászok és kertészek faluja; 1267-ben Radowan | [Borovszky][bk7]; [e-obce.sk][rad_eo] | erős |
+| Izsa | **1268** | Ysa, Isa | (a szlovák közigazgatási portál 1172-es „Esu" szőlőket is említ) | [slovensko.sk][iza_sk]; [Borovszky][bk7] | erős (1172: gyenge) |
+| Pat | **1268** | terra Poth | egy komáromi várjobbágy birtoka (az e-obce 1260-at ír) | [Borovszky][bk7]; [e-obce.sk][pat_eo] | erős (1260: gyenge) |
+
+Zsitvatőn 1158-ban már vámot szedtek, 1373-ban révje volt („Portus de Sytwathew"). 15. századi gótikus templomának maradványait feltárták; romjai a 19. századig látszottak, köveit széthordták ([Borovszky][bk7]; [slovensko.sk][rad_sk]).
+
+### 1303: Dunaradvány pusztulása 🟦
+
+A falut 1303-ban felégették vagy lerombolták. A források nem egyeznek abban, ki: [Borovszky][bk7] szerint „Péter nádor fia, Csák mester", az [e-obce.sk][rad_eo] és a [hu.wiki][whu_rad] szerint Csák Máté. **Biztosság: közepes.** Más faluról nincs ilyen adat.
+
+---
+
+## 6. Török kor, 1530–1690
+
+| Falu | Mit tudunk | Forrás | Biztosság |
+|---|---|---|---|
+| Pat | 1532: felégették, adót nem fizet. 1549: 5 ház. 1556: 8. 1570: 26 ház. 1615: elhagyott | [hu.wiki][whu_pat] (Fekete 1943 és bécsi levéltári adat alapján); [Pat község][op_hist] | közepes |
+| Izsa | Nagyobb része elpusztult; az összeírók csak húsz lakható házat találtak. 1615: elhagyott | [Borovszky][bk7]; [hu.wiki][whu_iza] | közepes |
+| Dunaradvány | 1553: 3 ház, 23 évvel később 5 | [Borovszky][bk7] | közepes |
+| Virt | A falu elpusztult, 1615-ben elhagyott; utána puszta, majorokkal | [e-obce.sk][virt_eo]; [hu.wiki][whu_virt] | közepes |
+| Zsitvatő | A 16. század második felében elpusztult | [Borovszky][bk7]; [hu.wiki][whu_zs] | közepes |
+
+- Izsa határában, a Kormos-lapos dűlőben a hagyomány szerint a menekülők föld alatti üregekben 🟥 ([Borovszky][bk7]) vagy a nádasban 🟥 ([Neumann–Rajtár 2025][ah25]) rejtőztek.
+- Komárom és Izsa között 16–17. századi tüzérségi sáncokat és 572 ólomgolyót találtak. Az 1668-as támadással való kapcsolat csak feltevés 🟥 ([Neumann–Rajtár 2025][ah25]).
+- Az izsai templomot több helyi forrás szerint „1599-ben Bocskai hajdúi" égették fel. **Az évszám hibás lehet:** Bocskai felkelése 1604–1606-ban volt.
+- Az izsai „Török híd" török eredetét Gerő Győző 2004-ben elvetette ([slovensko.sk][iza_sk]).
+
+### 1606: a zsitvatoroki béke 🟦
+
+1606. november 11-én a Zsitva torkolatánál zárták le a tizenöt éves háborút a Habsburg és az Oszmán Birodalom között. Az irat szerint a tárgyalók „a Duna és a Zsitva közötti táborban" voltak ([hu.wiki][hu_beke]). A pontos hely vitatott: van, aki a Duna közepét, és van, aki a túlparti Almást említi a török iratok aláírásánál. A tölgyfa, amely alatt a béke született, helyi hagyomány 🟥 ([Borovszky][bk7]). Régészek feltevése szerint a török hajók a mai virti tó helyén, a Zsitva torkolatában horgonyozhattak 🟥 ([Žitava, 2025][zit25]). Emlékmű 2006 óta áll. A képen a táborsátrak ⬜ saját rekonstrukció.
+
+---
+
+## 7. Újratelepülés, 1690–1850
+
+| Falu | Mit tudunk | Forrás | Biztosság |
+|---|---|---|---|
+| Pat | 1698: 20 gazda, 1699: 34 ház; 1715: 8 háztartás; 1754: 109, 1761: 99 lakos. **1760 körül a Pálffyak 21 családot telepítettek ide, és a régi falutól kb. 1 km-re keletre új falut építettek.** 1787: 23 ház, 121 lakos; 1828: 17 ház, 125 lakos; 1840–51 körül: 38 ház, 237 lakos | [Pat község][op_hist]; [hu.wiki][whu_pat] | közepes |
+| Izsa | A török után kb. 20 ép ház. 1691: a telepesek a nagy terhek elől elmennek; a 18. században újra teljes falu | [e-obce.sk][iza_eo]; [slovensko.sk][iza_sk] | közepes |
+| Dunaradvány | 1691: a telepesek elmennek, később újratelepül. 1664-ben dunai malmokat írnak össze; hajómolnár-céh 1874-ig. 1851: 160 katolikus, 306 református, 14 zsidó | [slovensko.sk][rad_sk]; [hu.wiki][whu_rad] | közepes |
+| Virt | Puszta úrilakokkal; a Pyber-kastély kb. 1720 (más forrás szerint 17. századi kúria helyén). 1828: 29 ház, 158 lakos; 1851 körül: 257 lakos | [e-obce.sk][virt_eo]; [slovensko.sk][virt_sk]; [hu.wiki][whu_virt] | közepes |
+| Zsitvatő | Majorként éled újra. 1848: 12 zsellérház, 80 lakos, híd és fogadó. [Borovszky][bk7] szerint viszont „nem támadt fel többé": faluként valóban nem | [hu.wiki][whu_zs] (Fényes Elek alapján) | közepes |
+
+---
+
+## 8. Katasztrófák, faluról falura
+
+**Szabály:** amit csak egy falunál említ forrás, azt az oldal csak ott mutatja.
+
+| Év | Mi történt | Hol igazolt | Számok | Forrás | Biztosság |
+|---|---|---|---|---|---|
+| 1303 | pusztítás | Dunaradvány | nincs | [Borovszky][bk7] | közepes |
+| 1532 | felégetés | Pat | nincs | [hu.wiki][whu_pat] | közepes |
+| 1763. jún. 28. | földrengés (a Pannon-medence legnagyobbja ezer éve; M 5,7–6,5) | Izsa: VII. fok, a templom erősen megrongálódott | izsai házszám nincs | [en.wiki][quake]; [Borovszky][bk7] | erős |
+| 1773 | földrengés | Izsa: a templom boltozata beszakadt | | [Borovszky][bk7] | közepes |
+| 1822 | földrengés | Izsa: két templom sérült, **16 ház maradt épen** | | [Borovszky][bk7] | közepes |
+| 1847. aug. | tűz | Zsitvatő: **két ház maradt** | 12 házból | [hu.wiki][whu_zs] | közepes |
+| 1876 | jeges ár | Pat: házakat döntött le. Ditfurt Mór bérlő építőanyagot adott, és 1877–78-ban megépíttette az „öreg gátat" | nincs | [Pat község][op_hist] | közepes |
+| 1885. jún. 10. | tűz | Dunaradvány | nincs | [hu.wiki][whu_rad] | közepes |
+| 1888, 1897, 1899 | árvizek | Pat | nincs | [Pat község][op_hist] | közepes |
+| 1895 | árvíz | Izsa: vízjel a templomon | | [slovensko.sk][iza_sk] | közepes |
+| 1899. szept. | tűz, egy hét múlva árvíz | Izsa: **a falu majdnem fele leégett**, aztán elöntötte a Duna | | [Borovszky][bk7] | erős |
+| 1926. jún. 23. | gátszakadás | Pat | nincs | [Pat község][op_hist] | közepes |
+| 1942. febr. | jeges ár | Pat | nincs | [Pat község][op_hist] | közepes |
+| 1944. júl. 2. | bombázás, halottakkal | Dunaradvány | nincs | [hu.wiki][whu_rad] | közepes |
+| 1965. jún. 15. | gátszakadás a 1752. fkm-nél | Pat: **99 ház** dőlt össze, egy fiatal meghalt. Izsa: **273** (vagy 267) ház | lásd lent | több forrás | erős |
+
+**Járványok:** az öt falu egyikéről sem találtam megbízható, helyi járványadatot. Az oldal ezért nem ír róla.
+
+### 1965 részletesen
+
+- A gát június 15-én Patnál szakadt át, kb. 80 m hosszan ([TASR][tasr]). A falu néhány óra alatt víz alá került, délután a víz elérte Izsát.
+- Paton egyes házakban egy méter magasan állt a víz, és egy–másfél hónapig maradt ([Pat község][op_hist]; [visitdanube.eu][vd1]). A vályog- és vertfalak így áztak szét.
+- A [hu.wiki][whu_iza] szerint Pat és Zsitvatő között szakadt át a gát, és Izsa lakosságát két hétre kitelepítették.
+- Két nappal később Csicsónál is átszakadt a gát, az már a Csallóközt öntötte el.
+- Az összesített számok eltérnek: 3530 lerombolt ház ([Vízügyi Közlemények][viz]) vagy 3910 lerombolt és 6180 sérült ([TASR][tasr]); 53 700 vagy közel 60 000 kitelepített ember.
+- A [noviny.sk][noviny] szerint előbb Mocsnál szakadt át a gát. Más forrás ezt nem írja.
+- Újjáépítés: Patot a Senica, Hodonín és Praha-východ járás segítette, Izsát Uherské Hradiště, Trenčín és Šumperk ([emléktáblák][vd2]).
+- **Az elöntött terület pontos határát ezen a szakaszon nem találtam meg.** A 3D-ben a víz a mai domborzat mély részein terjed, a magasabb partokat (Virt, Dunaradvány, Zsitvatő magas része) szárazon hagyja. Ez ⬜ vázlat, nem mért térkép.
+
+---
+
+## 9. 1876–1948
+
+- Vágbalparti Ármentesítő Társulat: 1876-tól; töltés Pat és Izsa előtt 1897–1901; pati gőzszivattyú-telep 1897 (ma műszaki emlék) ([Pat község][op_hist]; [műemlékek][op_pam]).
+- **Izsa 1907-ben:** 2056 lakos; Borovszky ugyanabban a cikkben 367 és 369 házat is ír. A falu közepén húzódott végig a védőgát ([Borovszky][bk7]). A mai utcahálózat a gát megépülése után alakult ki, előtte csak a magasabb rész volt beépítve ([hu.wiki][whu_iza]).
+- **Dunaradvány 1907-ben:** 188 ház, 1268 lakos. 18 kerekes hajómalom 1944-ig, az utolsó 1953-ban tűnt el ([hu.wiki][whu_rad]).
+- 1918–1920 után a terület Csehszlovákiához került, 1938 novemberétől 1945-ig ismét Magyarországhoz tartozott, 1945 után újra Csehszlovákiához.
+- 1945 januárjában és márciusában harcok; szovjet flottilla szállt partra Zsitvatőnél.
+- 1946–1948: magyar lakosokat vittek kényszermunkára Csehországba, másokat a lakosságcsere keretében Magyarországra telepítettek. **Izsa:** 148 családot telepítettek át ([sk.wiki][wsk_iza]), helyükre Békéscsaba környéki szlovákok érkeztek. **Pat:** 17 családot jelöltek ki áttelepítésre, 24 családot vittek Csehországba, ők 1948 februárja után visszatérhettek ([Pat község][op_hist]).
+
+---
+
+## 10. Népesség és házak: az oldal adatai
+
+Az összehasonlító nézet és a házak száma ezekből az adatokból készül (`js/data.js`). Ami két adat közé esik, azt az oldal egyenletesen számolja, és becslésnek jelöli.
+
+| Év | Pat | Izsa | Dunaradvány | Virt | Zsitvatő |
+|---|---|---|---|---|---|
+| 1715 | 8 háztartás | | | | |
+| 1787 | 23 ház, 121 fő | | | | |
+| 1828 | 17 ház, 125 fő | | | 29 ház, 158 fő | |
+| 1848–51 | 38 ház, 237 fő | | 480 fő | 257 fő | 12 ház, 80 fő |
+| 1880 | | 1695 | 722 | | |
+| 1890 | | 1799 | 1109 | | |
+| 1900 | | 2056 | 1268 | | |
+| 1907 | | 367–369 ház | 188 ház | | |
+| 1910 | | 2136 | 1353 | | |
+| 1921 | | 2046 | 1315 | | |
+| 1930 | | **2363** | **1514** | | |
+| 1941 | | 2332 | 1277 | | |
+| 1970 | | 1901 | 1387 | | |
+| 1980 | | 1837 | 1284 | | |
+| 1991 | | 1642 | 766 | | |
+| 2001 | 490 | 1589 | 738 | 304 | Radvány része |
+| 2011 | 509 | 1643 | 725 | 285 | |
+| 2021 | 527 | 1781 | 711 | 309 | |
+
+Dunaradvány számai a 19. század közepétől 1990-ig Virtet is magukban foglalják, ezért esik vissza a szám 1991-re. Zsitvatő ma Dunaradványhoz tartozik, külön száma nincs.
+Források: [hu.wiki: Pat][whu_pat], [Izsa][whu_iza], [Dunaradvány][whu_rad], [Virt][whu_virt], [Zsitvatő][whu_zs]; [sk.wiki: Iža][wsk_iza]; [Borovszky][bk7]; [Szlovák Statisztikai Hivatal](https://slovak.statistics.sk/).
+
+---
+
+## 11. Miből épült a falu?
+
+| Kor | Építőanyag | Honnan tudjuk |
+|---|---|---|
+| Újkőkor | cölöpváz, sárral tapasztott vesszőfal, növényi tető | 🟨 a kultúra más lelőhelyeiről; itt csak gödrök |
+| 11–12. század | félig földbe mélyített ház, két oszlop, kőkemence | 🟩 Pat, hét ház |
+| 16–18. század | vessző, sár, nád; Komáromban 1770 körül sok vesszőház állt | 🟨 [Borovszky, néprajz][bk9] |
+| 18–19. század | vert fal, fecskerakás (villával rakott sárfal), vályog; nád- és szalmatető ágasfás-szelemenes szerkezettel; vesszőből font, sárral tapasztott kémény | 🟨 [Borovszky, néprajz][bk9], az udvardi járásra, ahová e falvak tartoztak |
+| 19. század, Izsa | sárfal kontyolt tetővel; **alapja római kő** | 🟦 [e-obce.sk][iza_eo]; [Borovszky][bk7] |
+| 19. század, Pat | a 13. számú ház: vert fal, tapasztva, meszelve, nyitott tornáccal, szoba–konyha beosztással, szabadkéménnyel | 🟩 [Pat község][op_hist] |
+| 1900 körül | egyre több tégla és cserép, falazott orom | 🟨 [Borovszky, néprajz][bk9] |
+| 1965 után | új, téglából és blokkból épült családi házak | 🟥 **A háztípusról helyi leírást nem találtam.** A képen a kor általános, közel négyzetes, sátortetős háza ⬜ saját választás |
+
+Szokások: a ház végével állt az utcára, egy-két ablakkal; szoba, konyha, kamra egymás mögött; az ablakok körül festett sáv ([Borovszky, néprajz][bk9]). A régi házakon nem volt tornác, az újabbakon igen.
+
+**Viselet** 🟨 ([Borovszky][bk9]; Izsára [e-obce.sk][iza_eo]): férfiak kék vagy fekete posztódolmány, Izsán nagy ezüstgombokkal, bő vászongatya, fekete kalap, csizma, dísztelen szűr; nők ráncos szoknya, pruszlik, kötény, fejkendő. A korábbi korok ruhái ⬜ a korszakra jellemző, egyszerűsített öltözetek.
+
+---
+
+## 12. Nyitott kérdések
+
+1. Melyik évben terelték át a Zsitvát, és mikor zárult le a dunai torkolat?
+2. Hol húzódott pontosan az 1965-ös elöntés határa Dunaradvány, Virt és Zsitvatő felé, és volt-e ott házveszteség?
+3. Milyen háztípusok épültek Paton és Izsán 1965–66-ban?
+4. Azonos-e a feltárt 11–12. századi pati telep az oklevelek „Poth" földjével?
+5. Mikor égették fel az izsai templomot (1599 vagy 1604–06), és kik?
+6. Ki pusztította el Radványt 1303-ban?
+7. Mikor volt az 1899-es izsai tűz: szeptember 11-én ([Borovszky][bk7]) vagy augusztus 11-én ([sk.wiki][wsk_iza])? A szeptember 20-i csicsói gátszakadás ([Danišovič][danis]) az előbbit erősíti.
+8. Voltak-e helyi járványok? Ehhez az egyházi anyakönyveket kellene átnézni.
+
+**Amit kihagytunk:** azt az állítást, hogy a vidék a 9. században lett a Magyar Királyság része. Ez téves, a királyság 1000 körül jött létre.
+
+---
+
+## 13. Az oldalhoz használt nyílt adatok
+
+- **OpenStreetMap** (folyók, tavak, utak, belterületek, folyamkilométerek): © OpenStreetMap közreműködői, [ODbL](https://www.openstreetmap.org/copyright).
+- **Terrain Tiles** (AWS Open Data, Mapzen/Tilezen): a magasság alapja, erősen simítva. Forrásadat: SRTM (NASA/USGS) és EU-DEM (az Európai Unió Copernicus-programja). [Részletek](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+- Múzeumi, levéltári vagy weboldali képet, térképet, alaprajzot nem vettünk át. Minden kép saját rajz vagy modell.
+
+[op_hist]: https://www.obecpatince.sk/obec-2/historia-1/
+[op_pam]: https://www.obecpatince.sk/obec-2/pamiatky/
+[pat_eo]: https://www.e-obce.sk/obec/patince/2-historia.html
+[iza_eo]: https://www.e-obce.sk/obec/iza/2-historia.html
+[iza_sk]: https://www.slovensko.sk/sk/institucie/o-institucii/informacie-o-obci/_42887f11-6c31-44d4-af46-566c32b9a728
+[rad_eo]: https://www.e-obce.sk/obec/radvannaddunajom/2-historia.html
+[rad_sk]: https://www.slovensko.sk/sk/lokality/_46c0045d-07ce-4618-9337-dcb4bc8566ea
+[virt_eo]: https://www.e-obce.sk/obec/virt/2-historia.html
+[virt_sk]: https://www.slovensko.sk/sk/lokality/_d9aeeddf-037a-4cdd-bfec-c7902343146f
+[bk5]: https://mek.oszk.hu/09500/09536/html/0012/5.html
+[bk7]: https://mek.oszk.hu/09500/09536/html/0012/7.html
+[bk9]: https://mek.oszk.hu/09500/09536/html/0012/9.html
+[sz23]: https://cevnad.sav.sk/aktivita_1_1/SZ_23.pdf
+[sla14]: https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_2014_1.pdf
+[av08]: https://cevnad.sav.sk/aktivita_1_1/AVANS_v_roku_2008.pdf
+[sla56]: https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_1956_1.pdf
+[sla63]: https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_1963_1.pdf
+[sla70]: https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_1970_1.pdf
+[sla08]: https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_2008_2.pdf
+[ah25]: https://doi.org/10.5817/AH2025-1-10
+[zit25]: https://archeol.sav.sk/files/2025_Zitava.pdf
+[rajzab]: https://archeol.sav.sk/files/01_Rajtar_Zabojnik.pdf
+[ldl]: https://www.donau-uni.ac.at/dam/jcr:84c9328b-0373-45ce-9952-03f61accd814/LDL_Identification%20Pilot%20Sites%20-%20Le%C3%A1nyv%C3%A1r-I%C5%BEa_SK.pdf
+[dobr]: https://www.limnology.ro/wrw2023/19_Dobransky.pdf
+[danis]: https://www.sav.sk/journals/uploads/01311032GEOG_1966_1_Danisovic.pdf
+[viz]: https://library.hungaricana.hu/hu/view/VizugyiKozlemenyek_1966_65_arviz/?pg=41
+[tasr]: https://www.teraz.sk/slovensko/komarno-dunajska-streda-kolarovo-a/474284-clanok.html
+[noviny]: https://www.noviny.sk/slovensko/1074193-60-rokov-od-katastrofalnej-povodne-na-slovensku-hradze-nevydrzali-evakuovali-desattisice
+[vd1]: https://visitdanube.eu/en/?p=1418
+[vd2]: https://visitdanube.eu/en/?p=1408
+[quake]: https://en.wikipedia.org/wiki/1763_Kom%C3%A1rom_earthquake
+[whu_pat]: https://hu.wikipedia.org/wiki/Pat_(Szlov%C3%A1kia)
+[whu_iza]: https://hu.wikipedia.org/wiki/Izsa
+[whu_rad]: https://hu.wikipedia.org/wiki/Dunaradv%C3%A1ny
+[whu_virt]: https://hu.wikipedia.org/wiki/Virt
+[whu_zs]: https://hu.wikipedia.org/wiki/Zsitvat%C5%91
+[wsk_iza]: https://sk.wikipedia.org/wiki/I%C5%BEa
+[hu_beke]: https://hu.wikipedia.org/wiki/Zsitvatoroki_b%C3%A9ke
+[patnote]: https://github.com/bladeszasza/patince-3d/blob/main/docs/kutatas.md
+[osm]: https://www.openstreetmap.org/copyright
