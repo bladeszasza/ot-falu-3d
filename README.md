@@ -22,9 +22,9 @@ Languages: Hungarian, Slovak, English, German, Spanish, Dutch, Italian.
 
 ## Using it
 
-- **Story:** 18 chapters. Step with the arrow keys, by swiping the text card, or with the buttons. The play button runs through them.
+- **Story:** 20 chapters. Step with the arrow keys, by swiping the text card, or with the buttons. The play button runs through them.
 - **Explore:** drag the time bar and click a village.
-- **Compare:** estimated house counts, disasters, building materials and first mentions of the five villages side by side.
+- **Compare:** estimated house counts, disasters, building materials and first mentions of the five villages side by side. A separate table shows which disaster struck which villages at the same time; click a year to see it in the landscape.
 
 ## What is evidence and what is reconstruction
 
@@ -34,12 +34,15 @@ Labels in the picture carry a mark for the kind of evidence, and every chapter h
 |---|---|
 | Excavated or still visible | Neolithic pits near Patince; the Roman fort at Iža (172 × 172 m) and the marching camps; Avar-period graves at Žitavská Tôň and Virt; the 11th to 12th century sunken houses near Patince; the church of Patince |
 | Written source | charters of 1075 to 1268; the destruction of Radvaň in 1303; tax lists of the 16th to 18th centuries; the earthquakes of 1763 and 1822 at Iža; the fires of 1847, 1885 and 1899; the floods of 1876, 1899 and 1965 |
+| Local memory | grazing cattle, the poultry and washing clothes at the Danube below Patince, told by local people and published without names |
 | Typical of the region | rammed-earth and mud-brick farmhouses, clothing, the shape of the houses built after 1965 |
 | Our reconstruction | the exact place of single houses, extent of marsh, forest and flood water, tents of the 1606 peace talks, number of houses where no count exists |
 
 Things drawn see-through were **not** excavated here; they are only known from other sites. House counts are marked as counted, calculated from the population, or chosen for the picture. No collapsed houses are shown for Radvaň, Virt or Žitava in 1965, because no source for that was found.
 
 The full research notes with every source, how certain each statement is, and the open questions: [docs/kutatas.md](docs/kutatas.md) (in Hungarian).
+
+Villages that no longer exist (Lándor, Örs, Jenő, Astanc, Halas, medieval Žitava) appear as dashed labels without houses, because nothing is known about their size.
 
 ## Main sources
 

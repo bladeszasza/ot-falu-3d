@@ -25,6 +25,7 @@ A falvak: **Pat** (Páth, szlovákul Patince), **Izsa** (Iža), **Dunaradvány**
 | 🟩 **Feltárt / ma is látható** | ásatáson vagy a helyszínen megfigyelt dolog |
 | 🟦 **Írott forrás** | oklevél, összeírás, feldolgozás, falusi történet, sajtó |
 | 🟨 **A vidékre jellemző** | a tágabb környékről tudjuk, nem erről a faluról |
+| 🟪 **Helyi visszaemlékezés** | itt élő emberek mesélték el; írott forrást nem találtunk hozzá |
 | 🟥 **Feltevés, hagyomány** | vitatott vagy bizonyíték nélküli állítás |
 | ⬜ **Saját rekonstrukció** | a 3D képhez mi választottuk |
 
@@ -168,6 +169,23 @@ Zsitvatőn 1158-ban már vámot szedtek, 1373-ban révje volt („Portus de Sytw
 
 1606. november 11-én a Zsitva torkolatánál zárták le a tizenöt éves háborút a Habsburg és az Oszmán Birodalom között. Az irat szerint a tárgyalók „a Duna és a Zsitva közötti táborban" voltak ([hu.wiki][hu_beke]). A pontos hely vitatott: van, aki a Duna közepét ([slovensko.sk][rad_sk]), és [Borovszky][bk7] a dunaalmási résznél azt írja, hogy a békét tulajdonképpen az ottani kolostor romjai között írták alá. A tölgyfa, amely alatt a béke született, helyi hagyomány 🟥 ([Borovszky][bk7]). Régészek feltevése szerint a török hajók a mai virti tó helyén, a Zsitva torkolatában horgonyozhattak 🟥 ([Žitava, 2025][zit25]). Emlékmű 2006 óta áll. A képen a táborsátrak ⬜ saját rekonstrukció.
 
+### Eltűnt falvak a környéken 🟦
+
+Az öt falu ma is él. Mellettük voltak mások, amelyeket a történelem elvitt. Házat egyiknek sem rajzoltunk: a méretükről nincs adat.
+
+| Falu | Mit tudunk | Hol volt | Mi lett vele | Forrás | Biztosság |
+|---|---|---|---|---|---|
+| Középkori Zsitvatő | 1075-től írnak róla; 1158 vám, 1291 birtok, 1373 rév | a mai Zsitvatő mellett; a templomromot a zsitvatői temető és a radványi felső malomrév között látták még a 19. században | a török háborúkban elpusztult, a köveit széthordták | [Borovszky][bk7]; [hu.wiki][whu_zs] | erős |
+| Lándor (Nándor) | 1250 körül említik; 1291-ben „duae villae Nandur", vagyis két falu; 1487-ben halászhely | a mai Lándorpuszta, Hetény határában | 1554–63 között elhagyott, a törökök pusztították el; pusztaként élt tovább | [Borovszky][bk7]; [goslovakia.sk][gosl] | erős |
+| Örs | 1247 után, 1256-ban IV. Béla adománya; 1305 „possessio Vrs" | Hetény és Izsa között, **a pontos hely ismeretlen** | a török háborúkban szűnt meg, a neve pusztaként maradt fenn | [Borovszky][bk7]; [goslovakia.sk][gosl] | közepes |
+| Halas | 1387-ben a komáromi vár tartozéka | talán a mai Harcsás helyén; Borovszky is csak valószínűsíti 🟥 | nem tudjuk | [Borovszky][bk7] | gyenge |
+| Jenő (Inő) | a tatárjárás előtti falu | a túlparton, Füzitő környékén, **a pontos hely ismeretlen** | a tatárjárásban pusztult el | [Borovszky][bk7] | közepes |
+| Astanc | 1234 és 1270 között említik | a túlparton, Füzitő környékén, **a pontos hely ismeretlen** | nem tudjuk | [Borovszky][bk7] | közepes |
+
+- Harcsás és Bokros ma is lakott, ezért nem tettük az eltűntek közé.
+- A „Path és Gyarmat" pusztákat 1485-ben említik; hogy melyik Gyarmatról van szó, nem biztos, ezért kihagytuk.
+- Az oldalon a birkák, a juhász és a fák a templomrom körül ⬜ saját rekonstrukció.
+
 ---
 
 ## 7. Újratelepülés, 1690–1850
@@ -203,6 +221,20 @@ Zsitvatőn 1158-ban már vámot szedtek, 1373-ban révje volt („Portus de Sytw
 | 1942. febr. | jeges ár | Pat | nincs | [Pat község][op_hist] | közepes |
 | 1944. júl. 2. | bombázás, halottakkal | Dunaradvány | nincs | [hu.wiki][whu_rad] | közepes |
 | 1965. jún. 15. | gátszakadás a 1752. fkm-nél | Pat: **99 ház** dőlt össze, egy fiatal meghalt. Izsa: **273** (vagy 267) ház | lásd lent | több forrás | erős |
+
+### Melyik csapás ért egyszerre több falut?
+
+Az oldal összehasonlító ablakában külön táblázat mutatja ezt. Csak az kapott jelet, amit forrás ír le az adott falunál. Az üres hely azt jelenti, hogy **nincs adat**, nem azt, hogy a falu megúszta.
+
+| Csapás | Izsa | Pat | Virt | Zsitvatő | Dunaradvány |
+|---|---|---|---|---|---|
+| Török háborúk, 1532–1615 | igen (év nélkül) | igen | igen | igen | igen |
+| 1691, telepesek elköltözése a terhek miatt | igen | nincs adat | nincs adat | nincs adat | igen |
+| 1899, árvíz | igen | igen (a hónapot a forrás nem írja) | nincs adat | nincs adat | nincs adat |
+| 1947, áttelepítés | igen | igen | nincs adat | nincs adat | nincs adat |
+| 1965, árvíz | igen | igen | nincs adat | nincs adat | nincs adat |
+
+A többi leírt csapás (1303, 1763, 1773, 1822, 1847, 1876, 1885, az 1899-es tűz, 1926, 1942, 1944) a forrásokban csak egy falunál szerepel. A földrengést a szomszéd falvakban is érezhették, de ezt helyi adat nem írja le.
 
 **Járványok:** az öt falu egyikéről sem találtam megbízható, helyi járványadatot. Az oldal ezért nem ír róla.
 
@@ -277,6 +309,28 @@ Szokások: a ház végével állt az utcára, egy-két ablakkal; szoba, konyha, 
 
 **Viselet** 🟨 ([Borovszky][bk9]; Izsára [e-obce.sk][iza_eo]): férfiak kék vagy fekete posztódolmány, Izsán nagy ezüstgombokkal, bő vászongatya, fekete kalap, csizma, dísztelen szűr; nők ráncos szoknya, pruszlik, kötény, fejkendő. A korábbi korok ruhái ⬜ a korszakra jellemző, egyszerűsített öltözetek.
 
+### Az izsai viselet 🟦
+
+Izsáról több leírás is van, a többi faluról nem találtunk ilyet, ezért az ünneplő ruhát csak Izsán mutatjuk, a 20. században.
+
+- **Lányok, asszonyok:** rövid, rakott szoknya brokátból, selyemből vagy plüssből, alatta csipkés szélű alsószoknyák; a szoknya aljáig érő díszes kötény; szoros felső (*liptyő*) ezüstgombokkal és aranycsipkével. A lányok haja leeresztve, fonva; az asszonyoké feltűzve, kendő alatt ([Új Nő][ujno1]; [hu.wiki][whu_iza]).
+- **Férfiak:** bő vászongatya, fekete posztókalap ([hu.wiki][whu_iza]), ezüstgombos mellény vagy kabát ([Netfolk][netf]).
+- A hétköznapi viselet eltűnt, az ünneplő maradt fenn ([Netfolk][netf]). Húsvétkor a középkorú asszonyok fekete selyemben, a fiatalabbak színesben jártak ([ma7.sk][ma7]).
+- A liptyő a vidéken az 1930-as évektől terjedt el; a lányok körtánca, a karikázó a vidékre jellemző 🟨 ([A Vág–Garam köze][tanc]).
+- ⬜ Pontos színleírást és izsai lábbelit nem találtunk: a ruhák színét, a virágmintát és a csizmát mi választottuk.
+
+### Élet a Duna partján, Pat 🟪
+
+Patról származó, név nélkül közölt visszaemlékezések szerint a teheneket a Dunához hajtották ki legelni, a baromfinak is volt külön helye, és az asszonyok a Dunára jártak mosni. **Leírt forrást ehhez nem találtunk.** Az oldal ezért külön jellel mutatja.
+
+- Az évtized bizonytalan. Az 1930-as évekhez tettük, de a mosás ennél jóval később is szokás lehetett.
+- A többi faluról nincs ilyen adatunk. Valószínű, hogy hasonló volt, de ezt nem állítjuk.
+- ⬜ Saját rekonstrukció: a palló, a sulykolás, a tehenek színe, az állatok száma és a hétköznapi ruha.
+
+### Hajók a Dunán 🟨
+
+A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA][sita]; [Wien Geschichte Wiki][ddsg]), és az út ezen a szakaszon vezet el. A hajók formája, a vontatott uszályok és a mai áruszállító és szállodahajó ⬜ vázlatos, nem egy-egy valódi hajó képe. Az évhatárok (gőzös 1832–1958, áruszállító 1968-tól, szállodahajó 1996-tól) a mi választásunk. A képen a távoli hajók nagyobbak a valóságosnál, hogy látszódjanak.
+
 ---
 
 ## 12. Nyitott kérdések
@@ -291,6 +345,8 @@ Szokások: a ház végével állt az utcára, egy-két ablakkal; szoba, konyha, 
 8. Melyik oklevélből való a Dunaradványra írt 1260-as „Rodvan" alak?
 9. Lakott volt-e Izsa 1615-ben?
 10. Voltak-e helyi járványok? Ehhez az egyházi anyakönyveket kellene átnézni.
+11. Hol állt pontosan Örs, Jenő és Astanc, és mi lett Astanc sorsa?
+12. Meddig jártak Patról a Dunához legeltetni és mosni? Van-e róla fénykép vagy leírás?
 
 **Amit kihagytunk:** azt az állítást, hogy a vidék a 9. században lett a Magyar Királyság része. Ez téves, a királyság 1000 körül jött létre.
 
@@ -343,4 +399,11 @@ Szokások: a ház végével állt az utcára, egy-két ablakkal; szoba, konyha, 
 [anj]: https://library.hungaricana.hu/hu/view/KozMagyOkmanytarak_anjou_uj_01/?pg=199&layout=s
 [csakp]: https://en.wikipedia.org/wiki/Peter_I_Cs%C3%A1k
 [patnote]: https://github.com/bladeszasza/patince-3d/blob/main/docs/kutatas.md
+[gosl]: https://goslovakia.sk/sk/mesta-a-obce/3187-obec-chotin
+[ujno1]: https://www.ujno.sk/hiressegek-izsarol
+[netf]: https://netfolk.blog.hu/2014/07/26/izsai_viselet
+[ma7]: https://ma7.sk/tajaink/multidezo-husvetvaras-a-hajdani-izsai-kantor-lanyaval
+[tanc]: https://tanc.elohagyomany.sk/vaggaramkoze.html
+[sita]: https://sita.sk/nasadoprava/na-trase-vieden-bratislava-budapest-zacala-pravidelna-lodna-doprava-pred-189-rokmi/
+[ddsg]: https://www.geschichtewiki.wien.gv.at/Donaudampfschifffahrtsgesellschaft
 [osm]: https://www.openstreetmap.org/copyright
