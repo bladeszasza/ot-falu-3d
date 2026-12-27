@@ -177,11 +177,12 @@ Az öt falu ma is él. Mellettük voltak mások, amelyeket a történelem elvitt
 |---|---|---|---|---|---|
 | Középkori Zsitvatő | 1075-től írnak róla; 1158 vám, 1291 birtok, 1373 rév | a mai Zsitvatő mellett; a templomromot a zsitvatői temető és a radványi felső malomrév között látták még a 19. században | a török háborúkban elpusztult, a köveit széthordták | [Borovszky][bk7]; [hu.wiki][whu_zs] | erős |
 | Lándor (Nándor) | 1250 körül említik; 1291-ben „duae villae Nandur", vagyis két falu; 1487-ben halászhely | a mai Lándorpuszta, Hetény határában | 1554–63 között elhagyott, a törökök pusztították el; pusztaként élt tovább | [Borovszky][bk7]; [goslovakia.sk][gosl] | erős |
-| Örs | 1247 után, 1256-ban IV. Béla adománya; 1305 „possessio Vrs" | Hetény és Izsa között, **a pontos hely ismeretlen** | a török háborúkban szűnt meg, a neve pusztaként maradt fenn | [Borovszky][bk7]; [goslovakia.sk][gosl] | közepes |
+| Örs | 1247 után „Vrs" ([goslovakia.sk][gosl]); 1305 „possessio Vrs", később az esztergomi káptalané ([Borovszky][bk7]) | Hetény közelében, **a pontos hely ismeretlen** | a török háborúkban szűnt meg ([goslovakia.sk][gosl]); a neve pusztaként maradt fenn ([Borovszky][bk7]) | külön jelölve | közepes |
 | Halas | 1387-ben a komáromi vár tartozéka | talán a mai Harcsás helyén; Borovszky is csak valószínűsíti 🟥 | nem tudjuk | [Borovszky][bk7] | gyenge |
 | Jenő (Inő) | a tatárjárás előtti falu | a túlparton, Füzitő környékén, **a pontos hely ismeretlen** | a tatárjárásban pusztult el | [Borovszky][bk7] | közepes |
 | Astanc | 1234 és 1270 között említik | a túlparton, Füzitő környékén, **a pontos hely ismeretlen** | nem tudjuk | [Borovszky][bk7] | közepes |
 
+- **Örsnél a források nem egyeznek.** Az 1256-os királyi adományt a goslovakia.sk a Hetény melletti Örsre érti, Borovszky viszont a „két Örsre" Dunaújfalunál (Alsó-Örs, illetve Dunaörs). Ezért az 1256-os adatot az oldalon nem használjuk.
 - Harcsás és Bokros ma is lakott, ezért nem tettük az eltűntek közé.
 - A „Path és Gyarmat" pusztákat 1485-ben említik; hogy melyik Gyarmatról van szó, nem biztos, ezért kihagytuk.
 - Az oldalon a birkák, a juhász és a fák a templomrom körül ⬜ saját rekonstrukció.
@@ -224,13 +225,13 @@ Az öt falu ma is él. Mellettük voltak mások, amelyeket a történelem elvitt
 
 ### Melyik csapás ért egyszerre több falut?
 
-Az oldal összehasonlító ablakában külön táblázat mutatja ezt. Csak az kapott jelet, amit forrás ír le az adott falunál. Az üres hely azt jelenti, hogy **nincs adat**, nem azt, hogy a falu megúszta.
+Az oldal összehasonlító ablakában külön táblázat mutatja ezt. Csak az kapott jelet, amit forrás ír le az adott falunál. Ahol az időpont bizonytalan, ott a jelnek csak kerete van. Az üres hely azt jelenti, hogy **nincs adat**, nem azt, hogy a falu megúszta.
 
 | Csapás | Izsa | Pat | Virt | Zsitvatő | Dunaradvány |
 |---|---|---|---|---|---|
 | Török háborúk, 1532–1615 | igen (év nélkül) | igen | igen | igen | igen |
 | 1691, telepesek elköltözése a terhek miatt | igen | nincs adat | nincs adat | nincs adat | igen |
-| 1899, árvíz | igen | igen (a hónapot a forrás nem írja) | nincs adat | nincs adat | nincs adat |
+| 1899, árvíz | igen, szeptemberben | igen, de a hónapot a forrás nem írja, ezért nem biztos, hogy ugyanaz az ár volt | nincs adat | nincs adat | nincs adat |
 | 1947, áttelepítés | igen | igen | nincs adat | nincs adat | nincs adat |
 | 1965, árvíz | igen | igen | nincs adat | nincs adat | nincs adat |
 
@@ -323,7 +324,7 @@ Izsáról több leírás is van, a többi faluról nem találtunk ilyet, ezért 
 
 Patról származó, név nélkül közölt visszaemlékezések szerint a teheneket a Dunához hajtották ki legelni, a baromfinak is volt külön helye, és az asszonyok a Dunára jártak mosni. **Leírt forrást ehhez nem találtunk.** Az oldal ezért külön jellel mutatja.
 
-- Az évtized bizonytalan. Az 1930-as évekhez tettük, de a mosás ennél jóval később is szokás lehetett.
+- Nem tudjuk, mettől meddig tartott. A mosásra ma élő emberek is emlékeznek, tehát jóval az 1930-as évek után is szokás volt. A képet a viselet miatt tettük az 1930-as évekhez.
 - A többi faluról nincs ilyen adatunk. Valószínű, hogy hasonló volt, de ezt nem állítjuk.
 - ⬜ Saját rekonstrukció: a palló, a sulykolás, a tehenek színe, az állatok száma és a hétköznapi ruha.
 

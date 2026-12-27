@@ -31,7 +31,7 @@ export const WE=['iza','pat','virt','zit','rad'];
 // Ami nincs itt, arról nincs adat: ez nem azt jelenti, hogy a falu megúszta.
 export const JOINT=[
  {y:'1303',k:'war',s:[147.6,154],h:{rad:'ev.r1303'}},
- {y:'1532–1615',k:'war',n:'jo.ott',s:[168,182.4],h:{pat:'ev.p1532',iza:'ev.i1590',rad:'ev.r1553',virt:'ev.v1615',zit:'ev.z1560'}},
+ {y:'1532–1615',k:'war',n:'jo.ott',s:[168,182.4],h:{pat:'ev.p1532',iza:'jo.iz',rad:'ev.r1553',virt:'ev.v1615',zit:'ev.z1560'},u:['iza']},
  {y:'1691',k:'move',n:'jo.tax',s:[202,203.4],h:{iza:'ev.r1691',rad:'ev.r1691'}},
  {y:'1763',k:'quake',s:[221.2,229],h:{iza:'ev.i1763'}},
  {y:'1822',k:'quake',s:[238.6,240.4],h:{iza:'ev.i1822'}},
@@ -39,7 +39,7 @@ export const JOINT=[
  {y:'1876',k:'flood',s:[267.4,274.5],h:{pat:'ev.p1876'}},
  {y:'1885',k:'fire',s:[280.7,284.4],h:{rad:'ev.r1885'}},
  {y:'1899',k:'fire',s:[293.8,295.6],h:{iza:'ev.i1899'}},
- {y:'1899',k:'flood',s:[295.7,303],h:{iza:'ev.i1899b',pat:'kind.flood'}},
+ {y:'1899',k:'flood',s:[295.7,303],h:{iza:'ev.i1899b',pat:'jo.pf'},u:['pat']},
  {y:'1926',k:'flood',s:[312.8,314],h:{pat:'ev.p1926'}},
  {y:'1942',k:'flood',s:[321,322.4],h:{pat:'ev.p1942'}},
  {y:'1944',k:'war',s:[322.8,324],h:{rad:'ev.r1944'}},

@@ -21,7 +21,7 @@ const SHIP={
  utas(B){P.hull(B,{L:104,W:11,h:2.3,sheer:.5,pow:8,m:'plain',t:[.93,.93,.92],inn:false});B.t([.97,.97,.95],()=>{B.box('plain',-46,2.2,-4.9,40,7.9,4.9,{bev:.15});B.box('plain',-20,7.9,-3.4,-8,8.3,3.4);B.box('plain',30,7.9,-2.4,36,10.2,2.4,{bev:.1})});B.t([.12,.19,.24],()=>{for(const y of[3.1,5.6])for(const s of[-1,1])for(let i=0;i<20;i++)B.box('dark',-44+i*4.15,y,s*4.91-.03,-40.5+i*4.15,y+1.55,s*4.91+.03);B.box('dark',35.98,8.7,-2,36.05,9.8,2)});B.t([.14,.30,.46],()=>{for(const s of[-1,1])B.box('plain',-50,1.55,s*5.32-.05,48,1.9,s*5.32+.05)})},
  ladik(B){P.ladik(B,6.8)}};
 // [fajta, mettől, meddig (év), távolság a bal parttól m, irány (1 lefelé, kelet felé), sebesség m/s, uszályok, merülés]
-const FLEET=[['gozos',1832,1958,205,-1,3.4,2,.5],['aru',1968,2030,225,-1,3.6,0,.6],['utas',1996,2030,160,1,4.6,0,.5],['ladik',1075,1880,46,1,1.0,0,.12,'hale'],['ladik',1080,1958,95,-1,.8,0,.12,'paras']];
+const FLEET=[['gozos',1832,1958,205,-1,3.4,2,.5],['aru',1968,2030,225,-1,3.6,0,.6],['utas',1996,2030,160,1,4.6,0,.5],['ladik',1075,1880,60,1,1.0,0,.12,'hale'],['ladik',1080,1958,125,-1,.8,0,.12,'paras']];
 const calmS=[[267,274.6],[343,364]];// jégzajlás, 1965-ös árvíz: ilyenkor nem jár hajó
 export class Life{constructor(C,houses,calm){this.g=new THREE.Group();this.v=[];const M=C.M,r=rng(77);
     const mk=k=>{const B=new Builder(10);SHIP[k](B);return B.geo()},G={};
@@ -31,10 +31,9 @@ export class Life{constructor(C,houses,calm){this.g=new THREE.Group();this.v=[];
     // madarak: sirályok a folyó fölött, gólyák a mocsárnál, galambok a falvaknál
     if(!calm){const L=[],W=[];for(const x of[-6900,-4300,-1500,300,2300,3900,6200]){const z=shoreZ(x)+60;W.push({x,y:16,z,r:46,n:C.low?4:7,s:.62,v:.16});W.push({x:x+260,y:26,z:z+90,r:90,n:C.low?3:5,s:.62,v:-.10})}for(const[x,z]of[[307,634],[-4700,-560],[6300,-160],[2470,-890],[3940,60]]){const y=ground(x,z);L.push({x,y:y+22,z,r:38,n:C.low?5:9,s:.42,v:.34,a0:r()*6});L.push({x:x+180,y:y+75,z:z-160,r:60,n:3,s:1.05,v:.09})}this.b=[birds(L),birds(W,[.80,.82,.84])];this.g.add(...this.b)}
     // füst a házak egy részénél, amíg a ház áll, az 1960-as évekig
-    const H=[],top={pit:2.5,mid:5.4,small:4.9,long:5.5,porch:5.6,reed:5.6,cube:6.6,neu:6.8},E=toS(1964);for(const h of houses){if(h.s>E||r()>(C.low?.05:.10))continue;const[x,z]=h.p,e=min(h.e,E+2);if(e-h.s<5)continue;H.push({x,y:ground(x,z)+(top[h.a]||5.4),z,r:.15,n:4,s0:.45,s1:3.6,up:8,life:12,wind:[5.5,-2],col:'#c3beb5',a:.30,S:[h.s+3,e-1]})}if(H.length)this.g.add(this.h=puffs(C.T,H))}
+    const H=[],top={pit:[0,2.5],mid:[0,5.4],small:[.9,5.4],long:[1.7,6],porch:[2.6,6.3],reed:[1.7,6]},E=toS(1964);for(const h of houses){if(h.s>E||r()>(C.low?.05:.10))continue;const T=top[h.a]||top.long,x=h.p[0]+cos(h.p[2]||0)*T[0],z=h.p[1]-sin(h.p[2]||0)*T[0],e=min(h.e,E+2);if(e-h.s<5)continue;H.push({x,y:ground(x,z)+T[1],z,r:.12,n:C.low?5:8,s0:.7,s1:5.2,up:10,life:13,wind:[8,-3],col:'#bdb9b2',a:.85,S:[h.s+3,e-1]})}if(H.length)this.g.add(this.h=puffs(C.T,H))}
   tick(dt,S,rig,calm){const v=rig.v,d=v.d*rig.k,R=cl(d*.95,240,9300),kt=cl(d/520,1,8),kz=cl(d/2600,1,3);const off=calmS.some(([a,b])=>S>a&&S<b);
     for(const o of this.v){const on=S>=o.s[0]&&S<=o.s[1]&&!off;o.g.visible=on;if(o.sm)o.sm.visible=on;if(!on){o.x=null;continue}
       if(o.x==null||abs(o.x-v.x)>R*1.5)o.x=v.x+(o.x==null||rig.f?(Math.random()*1.3-.8)*o.dir*R:-o.dir*R*1.4);if(!calm)o.x+=o.dir*o.v*kt*dt;o.x=o.x>9900?-9900:o.x<-9900?9900:o.x;
       const t=performance.now()/1000;for(const[h,dx]of o.parts){const x=o.x+dx*o.dir*kz,z=shoreZ(x)+o.off,z2=(shoreZ(x+60)-shoreZ(x-60))/120;h.position.set(x,-o.dr*kz+(o.k==='ladik'?.03*sin(t*1.3):0),z);h.rotation.y=(o.dir>0?0:PI)-Math.atan(z2);h.scale.setScalar(kz);h.visible=abs(x)<10000}
       if(o.sm){const p=o.parts[0][0].position;o.of.value.set(p.x-1.6*o.dir*kz,10.2*kz,p.z);o.ve.value.set(o.dir*o.v*kt,0,0)}}}}
-void cos;
