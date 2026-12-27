@@ -11,11 +11,11 @@ await setLang(guess());for(const e of document.querySelectorAll('#load [data-t]'
 let G=null;// a 3D rész, ha van
 const A={ch:0,m:'story',scr:false,playing:false,S:S1,rig:null};let ui;
 const small=()=>innerWidth<760,url=()=>{const u=new URL(location);u.searchParams.delete('ch');u.searchParams.delete('ev');if(A.m==='story'){if(A.ch)u.searchParams.set('ch',CH[A.ch].id)}else u.searchParams.set('ev',Math.round(toY(A.S)));history.replaceState(null,'',u)};
-let seq=null,rew=0,skyA=null,skyB=null,skyT=1,skySec=2,vfree=null;
+let skyN=1,seq=null,rew=0,skyA=null,skyB=null,skyT=1,skySec=2,vfree=null;
 const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h]=CH[c].sh[i],[x,z]=G?G.where(k):[0,0];return{x:x+dx,z:z+dz,d,az,el,a,b,h}};
-function setSky(n,s,sec){const to={...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skySec=Math.max(.01,sec)}
+function setSky(n,s,sec){const to={...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skyN=1;skySec=Math.max(.01,sec)}
 const mixs=(a,b,u)=>{const o={};for(const k in b)o[k]=lerp(a[k],b[k],u);o.az=a.az+(((b.az-a.az+540)%360)-180)*u;return o};
-function run(c,i,sec){const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};G.ahead(q.a,q.b)}
+function run(c,i,sec){const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
 A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A.m='story';ui.setMode('story');ui.chapter(i);url();if(!G)return;const q=shot(i,0),dS=Math.abs(q.a-A.S),tok=A.tok={};layout();G.need(CH[i]);
   if(o.now){A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);run(i,0,0);A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},0);return}
   if(was===0&&i===1&&wasM==='story'&&!calm){rew=1;setSky(CH[i].sky,CH[i].sea,6);run(i,0,6.5);return}
@@ -39,7 +39,7 @@ addEventListener('keydown',e=>{if(e.target.matches('input,select')||ui?.dlg.open
 ui=new UI(A);ui.v3=new THREE.Vector3();ui.paint();ui.setPlay(false);
 const first=()=>{const c=CH.findIndex(c=>c.id===Q.get('ch')),y=parseFloat(Q.get('ev'));if(isFinite(y)){A.S=clamp(toS(y),S0,S1);A.goto(0,{now:1});A.S=clamp(toS(y),S0,S1);A.m='x';A.mode('free')}else A.goto(c>0?c:0,{now:1})};
 async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U},{Sky},LD,PL,{villages},{applyEra},{Scenes,landmarks,disasters},{Rig}]=await Promise.all(['geo','textures','materials','sky','land','plants','houses','era','scenes','rig'].map(m=>import(`./${m}.js`)));const{L,ground,SITE}=LD;
-  const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});let pr=Math.min(devicePixelRatio,low?1.6:1.75);ren.setPixelRatio(pr);ren.toneMapping=THREE.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+  const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});let pr=Math.min(devicePixelRatio,low?1.6:1.75);ren.setPixelRatio(pr);ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.3;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,60000);await loadGeo();await prog(18);const T=makeTextures(low);await prog(52);const M=makeMats(T);PL.setMats(M);const sky=new Sky(scene,low?1024:2048);scene.add(LD.terrain(low,T));await prog(66);const wat=LD.water(low);scene.add(wat);await prog(72);PL.initPlants(T,ren,low?.5:1);await prog(78);scene.add(PL.forest(low?.35:1));await prog(84);const vil=villages(M,low);scene.add(vil);await prog(90);
   const C={M,T,L,U,low,S:()=>A.S};scene.add(landmarks(C));const sc=new Scenes(C);scene.add(sc.g);const dis=disasters(C,vil.userData.list);scene.add(dis);await prog(95);
   const rig=A.rig=new Rig(cam,cv);rig.onUser=()=>{if(seq)seq.user=1;stop()};
@@ -52,10 +52,12 @@ async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U
       if(A.playing&&e>0){A.pt=(A.pt||0)+dt;const need=8+CH[s.c].sh.slice(0,-1).reduce((a,h)=>a+h[8]*0,0);if(s.i===CH[s.c].sh.length-1&&A.pt>need){A.pt=0;if(A.ch<CH.length-1)A.goto(A.ch+1);else stop()}}}
     if(vfree){vfree.t+=dt/2.6;A.S=lerp(vfree.a,vfree.b,clamp(vfree.t));if(vfree.t>=1){vfree=null;url()}freeS()}
     const S=A.S,Y=toY(S);U.uS.value=S;applyEra(S,Y);if(rew){L.uFl.value.set(-1,-1,-1);L.uIce.value=0}dis.visible=!rew;
-    if(skyT<1||!upd.k){skyT=Math.min(1,skyT+dt/skySec);const m=mixs(skyA,skyB,skyT);sky.apply(m);L.uGold.value=m.gold;L.uFall.value=m.fall;PL.PU.uLeaf.value=m.leaf>.5?1:0;upd.k=1}
+    if(skyT<1||skyN){skyN=0;skyT=Math.min(1,skyT+dt/skySec);const m=mixs(skyA,skyB,skyT);sky.apply(m);L.uGold.value=m.gold;L.uFall.value=m.fall;PL.PU.uLeaf.value=m.leaf>.5?1:0}
     rig.tick(dt,calm);U.uCam.value.copy(cam.position);sky.follow(v3.set(rig.v.x,rig.v.y,rig.v.z),rig.v.d*rig.k);PL.syncPlants(sky);wat.userData.tick();vil.userData.tick(cam.position,S);sc.tick(rew?0:dt,S,cam.position);if(rew)sc.g.visible=false;else sc.g.visible=true;cam.updateMatrixWorld();
     if(!s&&!rew&&(idle+=dt)>.4){idle=0;sc.ahead(S-1,S+3)}}
-  const draw=()=>{ren.render(scene,cam);ui.tick(A.S,toY(A.S),cam,v=>{const[x,z]=G.site(v,toY(A.S));return[x,z,ground(x,z)+12]},rew?[]:sc.tags,A.m==='story'?(CH[A.ch].v.length<5?CH[A.ch].v:[]):[],wide())};
+  const draw=()=>{ren.render(scene,cam);ui.tick(A.S,toY(A.S),cam,v=>{const[x,z]=G.site(v,toY(A.S));return[x,z,ground(x,z)+12]},rew?[]:flood(sc.tags),A.m==='story'?(CH[A.ch].v.length<5?CH[A.ch].v:[]):[],wide())};
+  // nagy vízfelületnél jelöljük, hogy a kiterjedése vázlat
+  const flood=l=>{const f=L.uFl.value,k=f.x>.5?0:f.y>.5?1:f.z>.5?2:-1;if(k<0||rig.v.d<430)return l;const v=rig.v,a=v.az*Math.PI/180,s=v.d*(k?.2:-.05),x=v.x+Math.sin(a)*s+Math.cos(a)*s*.35,z=v.z-Math.cos(a)*s+Math.sin(a)*s*.35;return[...l,{key:'flood',c:'r',p:[x,14,z]}]};
   let last=0;const loop=now=>{const raw=(now-last)/1000;last=now;upd(Math.min(.06,raw));draw();if(raw<.25){ms=ms*.95+raw*50;if(++nf>70){nf=0;if(ms>34&&pr>.85){pr*=.84;ren.setPixelRatio(pr);ren.setSize(innerWidth,innerHeight,false)}else if(ms>46&&sky.sun.shadow.mapSize.x>512&&low){sky.sun.shadow.mapSize.set(512,512);sky.sun.shadow.map?.dispose();sky.sun.shadow.map=null}}}};
   first();upd(.016);ren.compile(scene,cam);await prog(100);draw();document.body.classList.remove('loading');layout();$('#load').classList.add('off');setTimeout(()=>$('#load').remove(),900);ren.setAnimationLoop(loop);
   window.__v={A,L,U,rig,sky,ren,scene,cam,sc,vil,ground,WHERE:G.where,get pr(){return pr},get ms(){return ms},step(sec,dt=.05){for(let k=0;k<sec/dt;k++)upd(dt);draw()},ch(id,sec=0){const i=typeof id==='number'?id:CH.findIndex(c=>c.id===id);A.goto(i,{now:1});this.step(Math.max(.1,sec))}}}

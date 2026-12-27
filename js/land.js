@@ -48,11 +48,10 @@ vec3 gcol(vec2 p,vec3 N,float y){vec2 uv=(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${
   vec3 mead=mix(vec3(.150,.200,.062),vec3(.235,.235,.090),clamp(n1.r*.7+n0.g*.6-.15,0.,1.));mead=mix(mead,vec3(.36,.30,.14),clamp(uGold*.55+(n1.g-.5)*.5,0.,1.)*.75);mead=mix(mead,vec3(.26,.21,.115),uFall*.6);
   vec3 c=mead;gBare=0.;
   float Cl=uClear.z>1.?smoothstep(uClear.z*.9,uClear.z*1.05,distance(p,uClear.xy)+(n1.g-.5)*60.):1.;float F=1.-smoothstep(uF-.05,uF+.05,rk.g+(n1.g-.5)*.16);F*=Cl;vec4 cp=mix(texture2D(uCanopy,p*.0062),texture2D(uCanopy,vec2(p.x*.77-p.y*.64,p.x*.64+p.y*.77)*.0071+.4),smoothstep(.45,.55,n1.b));vec3 fc=mix(vec3(.060,.092,.028),vec3(.150,.175,.055),n1.b*.35+cp.b*.65);fc=mix(fc,mix(vec3(.30,.17,.045),vec3(.23,.19,.06),cp.b),uFall*.8);fc*=.22+1.15*cp.a;gCan=0.;
-  float A=1.-smoothstep(uA-.03,uA+.03,rk.b+(n1.r-.5)*.07);A*=Cl;c=mix(c,fc,F*(1.-A));gCan=F*(1.-A);if(A>.01)c=mix(c,fields(p,n1)*(.86+.28*n2.r),A);
+  float A=1.-smoothstep(uA-.03,uA+.03,rk.b+(n1.r-.5)*.07);A*=Cl;float V=0.;for(int i=0;i<7;i++){float d=distance(p,uV[i].xy);V=max(V,1.-smoothstep(uV[i].z*.72,uV[i].z*1.12+1.,d+(n1.r-.5)*uV[i].z*.6));}A*=1.-smoothstep(.35,.55,V+(n2.g-.5)*.25);c=mix(c,fc,F*(1.-A));gCan=F*(1.-A);if(A>.01)c=mix(c,fields(p,n1)*(.86+.28*n2.r),A);
   float M=1.-smoothstep(uM-.05,uM+.05,rk.r+(n1.g-.5)*.22);M*=Cl;vec3 mc=mix(vec3(.155,.165,.062),vec3(.26,.235,.115),n1.r*.6+n2.g*.4);mc=mix(mc,vec3(.30,.235,.125),uFall*.6+uGold*.2);c=mix(c,mc,M);
   gPool=M*smoothstep(.66,.70,n1.b*.75+n0.r*.18+(n2.r-.5)*.06+(uM-rk.r)*.55-.04)*(1.-A);
   c=mix(c,fc*1.05,mk.b*uWood);gCan=max(gCan*(1.-M),mk.b*uWood);gN=(cp.rg-.5)*2.;
-  float V=0.;for(int i=0;i<7;i++){float d=distance(p,uV[i].xy);V=max(V,1.-smoothstep(uV[i].z*.72,uV[i].z*1.12+1.,d+(n1.r-.5)*uV[i].z*.6));}
   float tw=max(V*smoothstep(.2,.5,mk.g),smoothstep(.2,.5,mk.g)*uTown);float pg=smoothstep(.505,.54,mk.g),ph=clamp((mk.g-.55)/.43,0.,1.);vec3 gr=mix(vec3(.145,.195,.062),vec3(.21,.225,.085),n2.g);vec3 yard=mix(mix(gr,vec3(.33,.27,.175),smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.8),mix(gr,mix(mix(mix(vec3(.105,.165,.05),vec3(.20,.145,.09),smoothstep(.28,.36,ph)),vec3(.175,.225,.075),smoothstep(.5,.58,ph)),vec3(.27,.25,.115),smoothstep(.76,.84,ph)),.75),pg);yard*=mix(1.,.86+.28*step(.5,fract(dot(p,vec2(.61,.35)))),pg*(1.-smoothstep(.45,.55,ph))*(1.-smoothstep(100.,300.,dc)));c=mix(c,yard,tw*.9);gCan*=1.-tw;gPool*=1.-tw;
   float rd=smoothstep(.12,.5,mk.r)*uRoad;vec3 rc=mix(vec3(.40,.325,.215),vec3(.20,.20,.20),smoothstep(.6,1.,uTown)*smoothstep(.2,.8,mk.r));c=mix(c,rc*(.86+.3*n2.r),clamp(rd*(1.-F*.5*(1.-A)),0.,1.));gBare=max(rd,tw*.4);
   c=mix(c,vec3(.05,.085,.085),smoothstep(.2,.7,mk.a)*uCan);gPool=max(gPool,smoothstep(.45,.8,mk.a)*uCan);
@@ -60,7 +59,7 @@ vec3 gcol(vec2 p,vec3 N,float y){vec2 uv=(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${
   float sand=(1.-smoothstep(5.,22.,s0+(n1.r-.5)*26.))*smoothstep(-.4,.1,.75-abs(hy-.35));vec3 sc=mix(vec3(.42,.36,.245),vec3(.33,.27,.175),n2.r);c=mix(c,sc,clamp(sand,0.,1.));
   c=mix(c,vec3(.135,.110,.070),(1.-smoothstep(.02,.40,hy))*(1.-smoothstep(30.,90.,s)));gBare=max(gBare,sand);
   float st=smoothstep(.955,.80,N.y+(n2.g-.5)*.10);c=mix(c,mix(vec3(.46,.37,.225),vec3(.33,.25,.15),n2.r),st*(1.-smoothstep(16.,34.,y))*.9);gBare=max(gBare,st);
-  if(vK>.5){c=mix(mix(vec3(.155,.205,.065),vec3(.27,.255,.105),uGold*.6+n1.r*.4),vec3(.38,.32,.22),step(1.5,vK)*.7);gPool=0.;gBare=step(1.5,vK)*.6;}
+  if(vK>.5){c=mix(mix(vec3(.155,.205,.065),vec3(.27,.255,.105),uGold*.6+n1.r*.4),vec3(.38,.32,.22),step(1.5,vK)*.7);gPool=0.;gCan=0.;gBare=step(1.5,vK)*.6;}
   c*=.80+.40*n2.b*.5+.20*n1.g;
   if(dc<420.){float k=1.-smoothstep(60.,420.,dc);vec3 g1=texture2D(uGrass,p*.42).rgb,g2=texture2D(uGrass,p*.137+.3).rgb;vec3 n5=texture2D(uNoise,p*.112+.21).rgb;float gg=(g1.g*.65+g2.g*.35)*1.9;c*=mix(1.,mix(gg,.75+.5*n3.b+.15*n3.r,gBare),k*.9);float cl=smoothstep(.30,.72,n3.g*.5+n5.g*.5);c*=mix(vec3(1.),mix(vec3(.66,.72,.62),vec3(1.28,1.20,1.02),cl),k*(1.-gBare*.6));c=mix(c,vec3(.30,.255,.13),k*(1.-gBare)*.35*smoothstep(.60,.80,n5.r*.6+n3.b*.4));}
   return c;}`;
@@ -87,6 +86,9 @@ export function terrain(low,T){const g=new THREE.Group();L.uRank.value=ranks();L
   // távoli dombok a kidolgozott rész körül
   {const p=[],n=[],I=[],W=121,Hh=89,s=400,ox=-24000,oz=-17600,y=(x,z)=>{const e=Math.max(Math.abs(x)/(O.W/2),Math.abs(z)/(O.H/2));return farH(x,z)-(e<1?6:0)};for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){const x=ox+i*s,z=oz+j*s;p.push(x,y(x,z),z);const a=farH(x-s,z)-farH(x+s,z),b=farH(x,z-s)-farH(x,z+s),l=Math.hypot(a,2*s,b);n.push(a/l,2*s/l,b/l)}
     for(let j=0;j<Hh-1;j++)for(let i=0;i<W-1;i++){const x=ox+i*s,z=oz+j*s;if(x>=X0+s&&x+s<=-X0-s&&z>=Z0+s&&z+s<=-Z0-s)continue;const k=j*W+i;I.push(k,k+W,k+1,k+1,k+W,k+W+1)}
+    const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));q.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n),3));q.setIndex(I);const f=new THREE.Mesh(q,m);f.frustumCulled=false;g.add(f)}
+  // a látóhatárig tartó síkság: a kép ne érjen véget egy sarokban
+  {const p=[],n=[],I=[],N=128,X=24000,Z=17600;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,c=Math.cos(a),s=Math.sin(a),r=Math.min(X/Math.max(1e-6,Math.abs(c)),Z/Math.max(1e-6,Math.abs(s))),h=farH(c*r*.999,s*r*.999);[[r*.985,h-3],[r*1.5,h*.8+20],[r*2.2,h*.5+45],[95000,30]].forEach(([q,y])=>{p.push(c*q,y,s*q);n.push(0,1,0)});if(i)for(let j=0;j<3;j++){const k=(i-1)*4+j,l=i*4+j;I.push(k,l,k+1,k+1,l,l+1)}}
     const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));q.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n),3));q.setIndex(I);const f=new THREE.Mesh(q,m);f.frustumCulled=false;g.add(f)}
   g.add(dike(m));return g}
 export const BREACH=xz(47.7396,18.3208);

@@ -7,7 +7,7 @@ export const U={uTime:{value:0},uS:{value:0},uCam:{value:v3()},uNoise:{value:nul
   uRect:{value:new THREE.Vector4(0,0,0,0)}};
 // légtávlat: távolabb és alacsonyabban párásabb, a Nap felé melegebb
 export const HAZE=`uniform vec3 uZen,uHor,uSunC,uSunD;uniform float uGlow,uFog;
-vec3 skyc(vec3 d){float h=max(d.y,0.);vec3 c=mix(uHor,uZen,1.-pow(1.-h,3.));float s=max(dot(d,uSunD),0.);c+=uSunC*(pow(s,7.)*.14*uGlow+pow(s,48.)*.2);return mix(c,uHor*1.05+uSunC*.1*uGlow*pow(s,3.),pow(1.-h,14.)*.75);}
+vec3 skyc(vec3 d){float h=max(d.y,0.);vec3 c=mix(uHor,uZen,1.-pow(1.-h,4.6));float s=max(dot(d,uSunD),0.);c+=uSunC*(pow(s,7.)*.14*uGlow+pow(s,48.)*.2);return mix(c,uHor*1.05+uSunC*.1*uGlow*pow(s,3.),pow(1.-h,30.)*.7);}
 vec3 haze(vec3 c,vec3 p,vec3 cam){vec3 d=p-cam;float l=length(d);float k=1.-exp(-l*uFog*exp(-max(0.,(p.y+cam.y)*.5)/1500.));float s=max(dot(d/max(l,1e-3),uSunD),0.);return mix(c,uHor*.96+uSunC*.12*uGlow*pow(s,4.),clamp(k,0.,1.));}`;
 const LMG=`const float LM[${LM.length}]=float[${LM.length}](${LM.map(v=>v.toFixed(4)).join(',')});`;
 // a ház sorsa: aT = kezdet, vég, a vég módja (0 lebontva, 1 elhagyva, 2 tűz, 3 víz, 4 rengés), véletlen
@@ -21,6 +21,7 @@ const LIFE=`
      else if(aT.z<1.5){float q=smoothstep(0.,7.,e-h1*3.);p.y=mix(p.y,min(p.y,.35+.5*h1),roof>.5?smoothstep(0.,4.,e-h1*2.):q);float z=smoothstep(9.,15.,e);p.y=mix(p.y,-1.5,z);vMud=q*.6;}
      else if(aT.z<2.5){float q=smoothstep(0.,.9,e-h1*.7);vChar=smoothstep(0.,.8,e);if(roof>.5)p.y=mix(p.y,.25+.3*h1,q);else p.y*=1.-.35*q*h1;float z=smoothstep(5.,8.,e);p.y=mix(p.y,-1.5,z);}
      else if(aT.z<3.5){float q=smoothstep(0.,2.4,e-sd*2.);if(roof>.5){p.y-=q*(2.0+.3*sd);p.y+=q*(p.x*.13*(sd-.5)+p.z*.10*(sd-.4));p.y=max(p.y,.12+.3*h1);}else{p.y*=1.-.8*q;p.xz*=1.+.14*q*h1;}vMud=q;float z=smoothstep(11.,15.,e);p.y=mix(p.y,-1.5,z);}
+     else if(aC.x<-9.05||(aC.x>-8.7&&aC.x<-8.5)){float q=smoothstep(0.,.5,e);if(aC.y>6.8&&distance(aC.xyz,transformed)>.002)p=mix(p,vec3(-10.85,4.,0.),q);else if(p.y>6.)p.y=mix(p.y,6.5+2.1*fract(sin(dot(floor(p.xz*2.+.5),vec2(12.9,78.2)))*4375.5),q);float z=smoothstep(4.,6.5,e);p.y=mix(p.y,-1.5,z);}
      else{float q=smoothstep(0.,.5,e-h1*.3);if(roof>.5){p.y-=q*(.9+sd);p.y+=q*(p.x*.22*(sd-.5));p.y=max(p.y,.2);}else p.y*=1.-.7*q*step(.35,h1);float z=smoothstep(4.,6.5,e);p.y=mix(p.y,-1.5,z);vMud=q*.3;}
    }
    if(uS<aT.x)p=vec3(0.);

@@ -2,6 +2,9 @@
 import {L,SITE} from './land.js';
 import {track,toS} from './time.js';
 import {V} from './data.js';
+import {plots} from './plots.js';
+// a lakott rész közepe és sugara az első n telek alapján
+const MC={};const core=(v,n)=>{n=Math.max(1,Math.round(n));const m=MC[v]||(MC[v]=new Map());if(m.has(n))return m.get(n);const p=plots(v).slice(0,n);let r;if(!p.length)r=null;else{let x=0,z=0;for(const q of p){x+=q[0];z+=q[1]}x/=p.length;z/=p.length;const d=p.map(q=>Math.hypot(q[0]-x,q[1]-z)).sort((a,b)=>a-b);r=[x,z,(d[Math.floor(d.length*.9)]||0)+58]}m.set(n,r);return r};
 import {at} from './data.js';
 const T={uM:track([[-7000,.40],[1000,.38],[1700,.36],[1875,.32],[1900,.22],[1930,.10],[1966,.05],[2026,.04]]),
   uF:track([[-7000,.66],[-5200,.64],[-2000,.58],[170,.50],[1000,.50],[1500,.36],[1650,.46],[1760,.32],[1850,.22],[1900,.14],[1960,.06],[2026,.04]]),
@@ -14,4 +17,4 @@ const FE=[1966.7,1881,1904].map(toS),B0=[1965.45,1876,1899.62].map(toS);
 const names=['pat','pat0','patK','iza','rad','virt','zit'];
 export const count=(v,y)=>v==='patK'?(y>1000&&y<1240?7:0):(at(v==='pat0'?V.pat.old:V[v].houses,y)||{v:0}).v;
 export function applyEra(S,Y){for(const k in T)L[k].value=T[k](S);const f=L.uFl.value,l=L.uFlv.value;['x','y','z'].forEach((k,i)=>{f[k]=S<B0[i]||S>FE[i]?-1:FL[i](S);l[k]=FV[i](S)});
-  names.forEach((n,i)=>{const c=count(n,Y),s=SITE[n];L.uV.value[i].set(s[0],s[1],c>.5?26+17*Math.sqrt(c):0)})}
+  names.forEach((n,i)=>{const c=count(n,Y),s=c>.5&&core(n,c)||[...SITE[n],c>.5?26+17*Math.sqrt(c):0];L.uV.value[i].set(s[0],s[1],s[2])})}
