@@ -88,7 +88,10 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.052,.045,.040)*(.5+1.1*n),vChar*(.50
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.24,.19,.125)*(.6+.8*n),vMud*.62);}`:''}
 ${frag}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 ${nrm}
-${layer?`{float dc=distance(vWp,uCam);if(dc<220.){int L=int(vL+.5);vec2 q=vU*LM[L];float h0=texture(uArr,vec3(q,float(L))).a;vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);float hx=dFdx(h0),hy=dFdy(h0);vec3 R1=cross(sy,normal),R2=cross(normal,sx);float det=dot(sx,R1);vec3 gd=sign(det)*(hx*R1+hy*R2)*.03*(1.-smoothstep(90.,220.,dc));normal=normalize(abs(det)*normal-gd);}}`:''}`)
+${layer?`{float dc=distance(vWp,uCam);if(dc<220.){int L=int(vL+.5);vec2 q=vU*LM[L],qx=dFdx(q),qy=dFdy(q);float h0=texture(uArr,vec3(q,float(L))).a;vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);float hx=dFdx(h0),hy=dFdy(h0);
+// közelről képpontonként mérjük a lejtést, különben a finom erezet kockásan, pontsorosan jelenne meg
+if(dc<36.){hx=textureGrad(uArr,vec3(q+qx,float(L)),qx,qy).a-h0;hy=textureGrad(uArr,vec3(q+qy,float(L)),qx,qy).a-h0;}
+vec3 R1=cross(sy,normal),R2=cross(normal,sx);float det=dot(sx,R1);vec3 gd=sign(det)*(hx*R1+hy*R2)*.03*(1.-smoothstep(90.,220.,dc));normal=normalize(abs(det)*normal-gd);}}`:''}`)
      .replace('#include <opaque_fragment>',`${layer||leaf===3?`if(uSnow>.01){vec3 wn=inverseTransformDirection(normal,viewMatrix);float sn=uSnow*smoothstep(.45,.8,wn.y+.2*(texture2D(uNoise,vWp.xz*.23).g-.5));outgoingLight=mix(outgoingLight,(vec3(.80,.86,.95)*(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.02))),sn*.92);}`:''}
 ${layer?`if(abs(vL-${LID.glass}.)<.5&&vChar<.5){vec3 V=normalize(uCam-vWp),N=inverseTransformDirection(normal,viewMatrix),R=reflect(-V,N);float f=.08+.66*pow(1.-clamp(dot(N,V),0.,1.),3.);vec3 sk=skyc(normalize(vec3(R.x,abs(R.y)*.7+.04,R.z)));sk=mix(vec3(dot(sk,vec3(.3,.6,.1))),sk,.42);outgoingLight=mix(outgoingLight,sk*(.62+.36*texture2D(uNoise,vWp.xy*.4+vWp.z*.3).r)+uSunC*2.*pow(max(dot(R,uSunD),0.),180.)*gSh,f);}`:''}
 ${post}

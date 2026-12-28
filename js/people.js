@@ -2,6 +2,7 @@
 // A mozgást a csúcsponti árnyaló végzi (csípő, térd, váll, könyök, fej, köpeny); az arc, a redők és a szövet a képpont-árnyalóban készül.
 // Az öltözetek a korra jellemzőek, de elképzeltek; az arcok senkit sem ábrázolnak.
 import * as THREE from 'three';
+import {skin,TOOLS} from './work.js';
 const {sin,cos,abs,max,min,PI,hypot,pow,sign,sqrt}=Math,clamp=(x,a=0,b=1)=>max(a,min(b,x)),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 // anyagok (aS.x): 0 szövet, 1 bőr, 2 haj, 3 fém, 4 láncing, 5 bőráru és fa, 6 az egyed saját színe, 7 arc, 8 pettyes kendő, 10 gyapjú, toll, szőr
 export const MAT={cloth:0,skin:1,hair:2,metal:3,mail:4,leather:5,tint:6,face:7,dots:8};
@@ -12,7 +13,7 @@ const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub=(a,b)=>[a[0]-b[0]
 // simított táblázat: sorok [kulcs, érték, érték...], növekvő kulccsal
 const tab=(T,y)=>{let i=0;const n=T.length;while(i<n-2&&T[i+1][0]<y)i++;const A=T[i?i-1:0],B=T[i],C=T[i+1],D=T[i<n-2?i+2:n-1],h=C[0]-B[0],q=(y-B[0])/h,t=q<0?0:q>1?1:q,t2=t*t,t3=t2*t,b=2*t3-3*t2+1,e=t3-2*t2+t,f=t3-t2,N=B.length,o=new Array(N-1);for(let k=1;k<N;k++){const d=C[k]-B[k],m0=i?(C[k]-A[k])/(C[0]-A[0])*h:d,m1=i<n-2?(D[k]-B[k])/(D[0]-B[0])*h:d;o[k-1]=B[k]*b+m0*e+C[k]*(1-b)+m1*f}return o};
 const lin=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
-class Sculpt{constructor(q,met=0){this.q=q;this.met=met;this.hi=q>.6;this.p=[];this.n=[];this.c=[];this.m=[];this.a=[];this.w=[];this.z=[];this.t=[];this.f=[];this.u=[];this.i=[];this.part=0;this.piv=0;this.xf=null;this.still=false;this.k=0}
+class Sculpt{constructor(q,met=0){this.q=q;this.met=met;this.hi=q>.6;this.p=[];this.n=[];this.c=[];this.m=[];this.a=[];this.w=[];this.z=[];this.t=[];this.f=[];this.u=[];this.i=[];this.part=0;this.piv=0;this.xf=null;this.still=false;this.rig=null;this.k=0}
   seg(n){return max(4,Math.round(n*this.q))}
   // paraméteres felület: f(u,v)->[x,y,z]; nu, nv: osztás 0..1 között, vagy a paraméterek listája; col: szín | f(u,v,p)->[szín, anyag?, árnyalat?]
   // uv: [szélesség, hossz] méterben vagy f(u,v); fo: redő (szám vagy f(u,v)); w: ízületi súlyok f(u,v)->[csípő/váll/fej, térd/könyök]; in: belső pont a kifelé néző oldalhoz
@@ -37,7 +38,7 @@ class Sculpt{constructor(q,met=0){this.q=q;this.met=met;this.hi=q>.6;this.p=[];t
   // tömör tárolás: szín gyök alatt (0..2), irányok 8 biten
   geo(){const g=new THREE.BufferGeometry(),n=this.m.length,N=new Int8Array(n*4),T=new Int8Array(n*4),C=new Uint8Array(n*4),S=new Uint8Array(n*4),b=x=>Math.round(clamp(x,-1,1)*127);
     for(let i=0;i<n;i++){for(let k=0;k<3;k++){N[i*4+k]=b(this.n[i*3+k]);T[i*4+k]=b(this.t[i*3+k]);C[i*4+k]=Math.round(sqrt(clamp(this.c[i*3+k]/2))*255)}T[i*4+3]=b(this.f[i]);S[i*4]=this.m[i];S[i*4+1]=this.a[i];S[i*4+2]=Math.round(clamp(this.w[i*2])*255);S[i*4+3]=Math.round(clamp(this.w[i*2+1])*255)}
-    const A=(k,a,s,z=false)=>g.setAttribute(k,new THREE.BufferAttribute(a,s,z));A('position',new Float32Array(this.p),3);A('normal',N,4,true);A('aTg',T,4,true);A('aC',C,4,true);A('aS',S,4);A('aUv',new Float32Array(this.u),2);A('aPz',new Float32Array(this.z),1);g.setIndex(this.i);return g}}
+    const A=(k,a,s,z=false)=>g.setAttribute(k,new THREE.BufferAttribute(a,s,z));A('position',new Float32Array(this.p),3);A('normal',N,4,true);A('aTg',T,4,true);A('aC',C,4,true);A('aS',S,4);A('aUv',new Float32Array(this.u),2);A('aPz',new Float32Array(this.z),1);if(this.rig){const B=new Uint8Array(n*4);for(let i=0;i<n;i++){const r=this.rig(this.a[i],this.w[i*2],this.w[i*2+1],this.p[i*3],this.p[i*3+1]);B.set([r[0],r[1],r[2],0],i*4);S[i*4+2]=Math.round(clamp(r[3])*255);S[i*4+3]=Math.round(clamp(r[4])*255)}A('aB',B,4)}g.setIndex(this.i);return g}}
 // --- fej: [magasság, oldal, elöl (orr nélkül), hátul]
 const HEAD=[[1.500,.026,.077,.058],[1.508,.0385,.0930,.064],[1.516,.0460,.0970,.067],[1.526,.0520,.0960,.072],[1.534,.0560,.0935,.076],[1.546,.0610,.0945,.082],[1.5625,.0655,.0940,.088],[1.583,.0702,.0918,.094],[1.602,.0737,.0903,.098],[1.6195,.0757,.0905,.100],[1.635,.0766,.0950,.101],[1.648,.0769,.0955,.101],[1.668,.0757,.0920,.099],[1.688,.0710,.0835,.092],[1.706,.0605,.0690,.079],[1.720,.0435,.0490,.057],[1.730,.0230,.0260,.030],[1.7335,.0010,.0010,.001]];
 // orr: [magasság, kiugrás, félszélesség, élesség]
@@ -100,12 +101,15 @@ const POSE={all:[[.172,1.395,-.006],[.207,1.27,-.016],[.221,1.135,-.018],[.232,1
   heg:[[.172,1.400,0],[.222,1.29,.10],[.230,1.225,.20],[.225,1.31,.33],[.195,1.415,.45]],
   vono:[[.172,1.400,0],[.246,1.31,.05],[.273,1.25,.12],[.22,1.33,.24],[.13,1.43,.32]]};
 // kéz: [a tenyér iránya, behajlítás ujjanként vagy egyformán, ujjak szétnyitása]
-const HAND={all:[[-1,0,.15],.34,.6],ima:[[-.12,.12,-1],.46,.15],bot:[[-1,0,0],.98,0],fog:[[-.12,.12,-1],.46,.15],fog2:[[-.1,.25,-1],.26,.2],farag:[[-.4,-1,0],.95,0],csip:[[-.8,-.1,-.6],.22,.7],tol:[[0,-1,0],.55,.4],as:[[-.5,-.5,-.6],.95,0],evez:[[-.3,-1,0],.95,0],mutat:[[0,-1,0],[.03,.80,.95,1],0],lanc:[[0,-.3,-1],.45,.3],vall:[[-1,.2,0],.30,.8],fel:[[0,0,1],.16,.8],huz:[[0,-1,0],.98,0],jaj:[[0,.2,1],[.30,.55,.62,.5],.4],heg:[[.6,.5,-.4],.75,.3],vono:[[-.4,-1,.2],.70,.4],kos:[[-1,.15,0],.30,.5]};
+const HAND={all:[[-1,0,.15],.34,.6],ima:[[-.12,.12,-1],.46,.15],bot:[[-1,0,0],.98,0],fog:[[-.12,.12,-1],.46,.15],fog2:[[-.1,.25,-1],.26,.2],farag:[[-.4,-1,0],.95,0],csip:[[-.8,-.1,-.6],.22,.7],tol:[[0,-1,0],.55,.4],as:[[-.5,-.5,-.6],.95,0],evez:[[-.3,-1,0],.95,0],mutat:[[0,-1,0],[.03,.80,.95,1],0],lanc:[[0,-.3,-1],.45,.3],vall:[[-1,.2,0],.30,.8],fel:[[0,0,1],.16,.8],huz:[[0,-1,0],.98,0],jaj:[[0,.2,1],[.30,.55,.62,.5],.4],heg:[[.6,.5,-.4],.75,.3],vono:[[-.4,-1,.2],.70,.4],kos:[[-1,.15,0],.30,.5],
+  // munkához: marok, nyitott tenyér, félig zárt kéz
+  mark:[[-1,0,0],.95,0],lap:[[-1,0,0],.10,.35],tart:[[-1,0,0],.55,.3]};
 /* Ember. o: { skin, hair, beard, gown: hosszú ruha, hem: a felsőruha alja, sleeve, pant, shoe, boot, belt, veret, over: mise|karing|stola|koto|melleny|kopeny|szur|dzseki|lorica, oc: felső réteg színe, ti: szegély,
    hat: kendo|fatyol|szalma|kalap|sisak|csuklya|konty|turban|suveg|romai, hc: fejfedő színe, pose, poseL, kneel, ride, lean, slim, kid } */
 export function human(q,o={}){const S=new Sculpt(q),hi=S.hi,T='#ffffff',sk=o.skin||'#c9977a',kn=!!o.kneel,D=kn?.44:0,gown=!!o.gown,mod=!!o.mod,fem=!!o.fem,kid=!!o.kid,pant=o.pant||'#5c4f3f',shoe=o.shoe||'#46301f',k=o.slim&&!kid?.93:1,bareF=shoe===pant&&!mod;
   const X=[];if(kid)X.push(p=>{const y=p[1],h=1+.24*sm(1.43,1.50,y),w=1-.11*sm(.95,1.2,y)*(1-sm(1.42,1.49,y));return[p[0]*w*h,(y>1.46?1.46+(y-1.46)*(1+.24*sm(1.46,1.51,y)):y)+.013*sm(1.47,1.505,y)*(1-sm(1.525,1.61,y)),p[2]*w*h]});
   if(o.lean){X.push(p=>[p[0],p[1],p[2]-o.lean*max(0,p[1]-.08)]);S.still=true} // hátradőlő, húzó alak: a talpa a helyén marad, a feje nem forog külön
+  if(o.work)S.rig=(pt,a,b,x,y)=>skin(pt,a,b,x,y+D,kn,gown);
   if(D)X.push(p=>[p[0],p[1]-D,p[2]]);if(X.length)S.xf=X.length>1?p=>X.reduce((a,f)=>f(a),p):X[0];
   const HP=()=>{S.part=9;S.piv=-D},BP=(p=0)=>{S.part=p;S.piv=0};
   const BT=fem?BF:BM,torso=(a,y,off=0)=>{const[rx,f,b]=tab(BT,clamp(y,.8,1.498)),s=sin(a);return[cos(a)*(rx*k+off),y-.016*s*sm(1.41,1.49,y),s*((s>0?f:b)*k+off)]};
@@ -114,7 +118,7 @@ export function human(q,o={}){const S=new Sculpt(q),hi=S.hi,T='#ffffff',sk=o.ski
   const ANG=n=>lin(0,2*PI,S.seg(n)),half=a=>hi?a:a.filter((_,i)=>i%2===0||i===a.length-1);
   // --- lábak: egyetlen cső a csípőtől a bokáig, a térd folyamatosan hajlik
   const foot=(s,x)=>{const F=(y,z)=>[x+s*.014*sm(.02,.15,z),y,.006+z],c=bareF?sk:shoe,m=bareF?MAT.skin:MAT.leather;S.tube([F(.050,-.082),F(.046,-.070),F(.054,-.040),F(.058,.005),F(.047,.050),F(.035,.098),F(.028,.145),F(.024,.176),F(.022,.186)],[[.006,.012],[.030,.040],[.037,.050],[.037,.054],[.040,.043],[.044,.033],[.040,.026],[.026,.019],[.004,.008]],10,(a,v)=>[mod&&sin(a)<-.45?'#eae6de':c,m,sin(a)<-.5?.7:1],m,{ref:[0,1,0]})};
-  if(kn){for(const s of[-1,1]){BP();if(!gown)S.tube([[s*.085,.95,0],[s*.095,.75,.02],[s*.100,.53,.05]],[[.086,.096],[.078,.086],[.064,.068]],12,pant,MAT.cloth,{sub:2,fo:RA(.8)});S.tube([[s*.100,.52,.08],[s*.100,.505,-.02],[s*.100,.50,-.2],[s*.100,.485,-.36]],[[.05,.05],[.062,.062],[.055,.055],[.042,.042]],10,bareF?sk:pant,bareF?MAT.skin:MAT.cloth,{ref:[0,1,0],sub:2});S.tube([[s*.100,.50,-.36],[s*.100,.48,-.42],[s*.100,.455,-.45]],[[.042,.04],[.045,.06],[.03,.03]],8,bareF?sk:shoe,bareF?MAT.skin:MAT.leather,{ref:[0,1,0]})}}
+  if(kn){for(const s of[-1,1]){BP(o.work?22:0);if(!gown)S.tube([[s*.085,.95,0],[s*.095,.75,.02],[s*.100,.53,.05]],[[.086,.096],[.078,.086],[.064,.068]],12,pant,MAT.cloth,{sub:2,fo:RA(.8)});S.tube([[s*.100,.52,.08],[s*.100,.505,-.02],[s*.100,.50,-.2],[s*.100,.485,-.36]],[[.05,.05],[.062,.062],[.055,.055],[.042,.042]],10,bareF?sk:pant,bareF?MAT.skin:MAT.cloth,{ref:[0,1,0],sub:2});S.tube([[s*.100,.50,-.36],[s*.100,.48,-.42],[s*.100,.455,-.45]],[[.042,.04],[.045,.06],[.03,.03]],8,bareF?sk:shoe,bareF?MAT.skin:MAT.leather,{ref:[0,1,0]})}}
   else if(o.ride)for(const s of[-1,1]){BP();S.tube([[s*.085,.97,0],[s*.13,.945,.06],[s*.20,.89,.14],[s*.27,.825,.23],[s*.302,.775,.268],[s*.314,.715,.262],[s*.322,.62,.236],[s*.325,.50,.212],[s*.325,.36,.20]],[[.088,.098],[.088,.096],[.081,.088],[.070,.074],[.064,.068],[.061,.064],[.060,.063],[.050,.054],[.043,.047]],12,(a,v)=>o.boot&&v>.62?[shoe,MAT.leather]:[pant,MAT.cloth],MAT.cloth,{sub:hi?2:1,nrm:[s,0,0],fo:(a,v)=>o.boot&&v>.62?RA(.25):RA(.9)});S.tube([[s*.325,.365,.135],[s*.325,.355,.18],[s*.325,.352,.24],[s*.330,.342,.31],[s*.335,.336,.355],[s*.336,.335,.372]],[[.008,.012],[.036,.043],[.041,.038],[.042,.026],[.026,.018],[.004,.006]],10,shoe,MAT.leather,{ref:[0,1,0]})}
   else for(const s of[-1,1]){const xh=s*.082,xk=s*.092,xa=s*.097,sh=y=>1-.22*sm(.55,.75,y);
     if(o.gatya){BP(s<0?1:2);const n=hi?36:16,Y=hi?[.97,.92,.84,.74,.62,.5,.40,o.gatya+.012,o.gatya]:[.95,.8,.6,.42,o.gatya];S.patch((a,y)=>{const v=(.97-y)/(.97-o.gatya),f=1+.085*sm(.1,1,v)*sin(a*9+.6)+.03*v*sin(a*5+s),r=y===o.gatya?.93:1;return[xh+s*.056*v+cos(a)*mix(.066,.152,pow(v,.60))*f*r,y,.004+sin(a)*mix(.080,.150,pow(v,.60))*f*r]},lin(0,2*PI,n),Y,(a,y)=>['#f1ecdf',MAT.cloth,(.90+.14*sin(a*9+.6)*sm(.95,.4,y))*(1-.2*max(0,-s*cos(a)))],MAT.cloth,{wrap:true,uv:(a,y)=>[a*.135+s,y],fo:(a,y)=>DR(.35+.65*sm(.95,.5,y)),ctr:()=>[xh+s*.03,.6,0]})}
@@ -125,10 +129,10 @@ export function human(q,o={}){const S=new Sculpt(q),hi=S.hi,T='#ffffff',sk=o.ski
     const lc=!mod&&!o.boot&&!bareF;
     S.patch((a,y)=>row(a,y),n,YL,(a,y)=>[bareF?sk:lc&&y<.12?shoe:pant,bareF?MAT.skin:lc&&y<.12?MAT.leather:MAT.cloth,sh(y)*(1-.16*max(0,-s*cos(a))*sm(.3,.6,y))],MAT.cloth,{wrap:true,uv:(a,y)=>[a*.07+s*.3,y],fo:(a,y)=>bareF?0:RA(.24+.34*sm(.12,.02,abs(y-.52))+(mod?.4*sm(.3,.1,y):0)),w:wt,ctr:()=>[s*.09,.5,0]});
     if(o.boot)S.patch((a,y)=>row(a,y,y>.45?.0075:.0045+.002*sm(.35,.44,y)),n,hi?[.462,.452,.42,.36,.29,.22,.165,.12,.085,.055]:[.462,.40,.28,.16,.055],(a,y)=>[shoe,MAT.leather,y>.45?.75:1],MAT.leather,{wrap:true,uv:(a,y)=>[a*.07,y],fo:(a,y)=>RA(.10+.55*sm(.085,.0,abs(y-.135))),w:wt,ctr:()=>[s*.095,.3,0]});
-    foot(s,xa)}
+    if(o.work)BP(s<0?19:20);foot(s,xa)}
   // --- szoknya, illetve a felsőruha alja: t = 0 a deréknál, 1 a szegélynél
   let skirtP=null;const hem=o.ride?.80:gown?(o.hem||.07):(o.hem||.56),kot=o.over==='koto'&&fem;
-  if(!mod||gown){BP(kn?0:11);const lo=kn?.445:hem,Y0=1.004,pt=o.pett,W=pt?.385:gown?(fem?.325:.265):.228,e=pt?.55:kot?.50:gown?.64:.60,[r0,f0,b0]=tab(BT,1.0),d=gown?.095:.07,zs=kn?-.10:0,bd=o.band,g2=o.skirt||o.shirt||T,mt=o.skirt||o.shirt?MAT.cloth:MAT.tint,NP=28;
+  if(!mod||gown){BP(kn&&!o.work?0:11);const lo=kn?.445:hem,Y0=1.004,pt=o.pett,W=pt?.385:gown?(fem?.325:.265):.228,e=pt?.55:kot?.50:gown?.64:.60,[r0,f0,b0]=tab(BT,1.0),d=gown?.095:.07,zs=kn?-.10:0,bd=o.band,g2=o.skirt||o.shirt||T,mt=o.skirt||o.shirt?MAT.cloth:MAT.tint,NP=28;
     const fk=kot&&!hi?a=>1-.86*sm(.30,.62,sin(a)):()=>1,fd=pt?(a,t)=>min(1,t*2.2)*.020*cos(a*NP)+.020*sin(a*5+1)*t:(a,t)=>fk(a)*(t*t*(d*sin(a*9+1)+d*.62*sin(a*5+.4)*(kot?.6:1))+.010*sin(a*13+2)*min(1,t*5));
     const t0=.026/(Y0-lo),Q=(a,t,off=0)=>{const g=pow(clamp((t-t0)/(1-t0),0,1),e),s=sin(a),f=1+fd(a,min(1,t)),w=t>1?.945:1;return[cos(a)*((mix(r0*k+.005,W,g))*f*w+off),t>1?lo+.006:Y0-(Y0-lo)*t,s*(mix((s>0?f0:b0)*k+.005,W*(kn?1.14:.90),g)*f*w+off)+zs*pow(clamp(t),1.3)]};
     skirtP=(a,y,off=0)=>Q(a,(Y0-y)/(Y0-lo),off);
@@ -151,7 +155,7 @@ export function human(q,o={}){const S=new Sculpt(q),hi=S.hi,T='#ffffff',sk=o.ski
     for(let i=0;i<4;i++){const c=Array.isArray(cu)?cu[i]:cu*(1+.05*i),l=[.95,1.05,.97,.79][i],w=[.0092,.0095,.0090,.0080][i]*z,x=(1.5-i)*.10*sp*(1-c*.6);let p=at(.087-.0035*abs(i-1.2),.0285-.0187*i,.001),f=.08+c*1.30;const P=[p],D=[.043*l*z,.027*l*z,.0205*l*z];for(let j=0;j<3;j++){p=add(p,dir(f,x),D[j]);P.push(p);f+=c*(j?1.0:1.62)}P.splice(3,0,mx(P[2],P[3],.68));S.tube(P,[[w*1.04,w],[w,w*.95],[w*.92,w*.88],[w*.78,w*.76],[w*.18,w*.18]],5,(a,v)=>[sk,MAT.skin,v<.1?.80:v>.9?1.05:1],MAT.skin,{nrm:th})}
     const tc=Array.isArray(cu)?.7:cu,t0=at(.018,.018,.004),t1=add(t0,norm(add(add(d.map(x=>x*.66),th,.62),n,.30+.25*tc)),.036*z),t2=add(t1,norm(add(add(d.map(x=>x*.86),th,.34-.5*tc),n,.24+.75*tc)),.031*z),t3=add(t2,norm(add(add(d.map(x=>x*.92),th,.10-.8*tc),n,.22+.8*tc)),.026*z);S.tube([t0,t1,t2,mx(t2,t3,.7),t3],[[.0150,.0130],[.0118,.0108],[.0102,.0092],[.0085,.0076],[.002,.002]].map(r=>r.map(x=>x*z)),6,sk,MAT.skin,{nrm:norm(cross(sub(t1,t0),n))});return at(.080,0,.026)};
   // --- karok: egyetlen cső a válltól a csuklóig, a könyök folyamatosan hajlik
-  const wide=o.wide,slc=o.sleeve||(o.over==='dzseki'?o.oc:0),arm=(s,name)=>{const lay=(name==='fog'||name==='ima')&&!(o.poseL&&o.poseL!==name)?(s>0?.018:-.020):0,P=POSE[name].map((p,i)=>[p[0]*s*(fem?.94:1),p[1]+(i>3?lay*.5:0),p[2]+lay*max(0,i-2)*.5]),mv=name==='all'&&!kn,rt=name==='fel'&&s>0?(o.pose==='farag'?14:o.pose==='sulyok'?15:0):0,sc=slc||tp||T,m=slc||tp?MAT.cloth:MAT.tint,bare=o.bare,z=(fem?.87:kid?.92:1)*(o.lip?.94:o.over==='dzseki'?1.07:1);BP(mv?(s<0?7:8):rt);if(rt)S.piv=.2;
+  const wide=o.wide,slc=o.sleeve||(o.over==='dzseki'?o.oc:0),arm=(s,name)=>{const lay=(name==='fog'||name==='ima')&&!(o.poseL&&o.poseL!==name)?(s>0?.018:-.020):0,P=POSE[name].map((p,i)=>[p[0]*s*(fem?.94:1),p[1]+(i>3?lay*.5:0),p[2]+lay*max(0,i-2)*.5]),mv=name==='all'&&(!kn||!!o.work),rt=name==='fel'&&s>0?(o.pose==='farag'?14:0):0,sc=slc||tp||T,m=slc||tp?MAT.cloth:MAT.tint,bare=o.bare,z=(fem?.87:kid?.92:1)*(o.lip?.94:o.over==='dzseki'?1.07:1);BP(mv?(s<0?7:8):rt);if(rt)S.piv=.2;
     const[A,B,E,F,W]=P,U=(()=>{const c=cross(sub(E,A),sub(W,E));return hypot(...c)<.012?[-s,0,0]:norm(c)})();
     const pts=[[A[0]*.50,A[1]-.010,A[2]-.006],[A[0]*.78,A[1]-.008,A[2]-.003],[A[0]*.96,A[1]-.016,A[2]-.001],add(mx(A,B,.24),[s*.010,-.006,0]),add(mx(A,B,.60),[s*.008,0,0]),B,mx(B,E,.60),E,mx(E,F,.30),mx(E,F,.78),mx(F,W,.48),W],
       rad=[[.026,.040],[.0385,.054],[.0470,.0585],[.0510,.0580],[.0520,.0565],[.0510,.0550],[.0485,.0520],[.0470,.0505],[.0475,.0490],[.0460,.0475],[.0415,.0430],[.0355,.0375]];if(wide)for(const[i,r]of[[8,[.052,.055]],[9,[.058,.064]],[10,[.067,.080]],[11,[.075,.094]]])rad[i]=r;
@@ -161,10 +165,9 @@ export function human(q,o={}){const S=new Sculpt(q),hi=S.hi,T='#ffffff',sk=o.ski
     const d=norm(sub(W,F));if(bare){const q=hi?[7,8,9,10,11]:[7,9,11],rr={7:[.040,.042],8:[.0425,.0445],9:[.0400,.0420],10:[.0320,.0345],11:[.0245,.0262]};S.tube(q.map(i=>pts[i]),q.map(i=>rr[i].map(x=>x*z)),10,sk,MAT.skin,{nrm:U,w:v=>wt[q[Math.round(v*(q.length-1))]].map((x,j)=>rt&&!j?1:x)})}
     // a törzshöz közeli oldal árnyékosabb
     S.ao(i0,(p,n)=>1-.30*max(0,-n[0]*s)*sm(.34,.22,abs(p[0]))*sm(.95,1.08,p[1]+D)*(1-sm(1.34,1.40,p[1]+D)));
-    const e=(t,x=0,y=0,zz=0)=>[W[0]+d[0]*t+x,W[1]+d[1]*t+y,W[2]+d[2]*t+zz];const G=hand(e(-.004),d,s,name==='fel'&&rt?'farag':name==='mutat'&&o.tool?'vono':lay<0?'fog2':name);
+    const e=(t,x=0,y=0,zz=0)=>[W[0]+d[0]*t+x,W[1]+d[1]*t+y,W[2]+d[2]*t+zz];if(o.work)BP(s<0?17:18);const G=hand(e(-.004),d,s,o.work?(o.hand||['mark','mark'])[s<0?0:1]:name==='fel'&&rt?'farag':name==='mutat'&&o.tool?'vono':lay<0?'fog2':name);
     if(o.cuff)S.tube([e(-.056),e(-.050),e(-.004),e(.001)],[[.040,.042],[.0435,.0455],[.0445,.0465],[.040,.042]],12,(a,v)=>[o.cuff,MAT.cloth,v<=0||v>=1?.6:1],MAT.cloth,{nrm:U});return{H:W,G,d,e}};
-  const pr=o.tool==='kosar'&&o.pose==='fog'?'kos':o.pose||'all',L=arm(-1,o.poseL||(pr==='sulyok'?'as':pr==='bot'||pr==='ald'||pr==='fel'||pr==='mutat'||pr==='vall'?'all':pr)),R=arm(1,pr==='farag'||pr==='sulyok'?'fel':pr);BP();
-  if(pr==='sulyok'){S.part=15;S.piv=.2;S.tube([R.e(.03),R.e(.20)],[[.013,.013],[.014,.014]],7,'#a58157',MAT.leather);S.tube([R.e(.19),R.e(.23),R.e(.50),R.e(.53)],[[.02,.012],[.055,.013],[.06,.012],[.045,.008]],10,'#c0a078',MAT.leather)}
+  const pr=o.tool==='kosar'&&o.pose==='fog'?'kos':o.pose||'all',L=arm(-1,o.poseL||(pr==='bot'||pr==='ald'||pr==='fel'||pr==='mutat'||pr==='vall'?'all':pr)),R=arm(1,pr==='farag'?'fel':pr);BP();
   // eszközök
   S.part=0;S.piv=0;if(pr==='bot'){const[x,,z]=R.G;S.tube([[x,.02,z],[x,.5,z],[x,1.3,z],[x,o.crook?1.55:1.75,z]],[[.012,.012],[.013,.013],[.013,.013],[.012,.012]],8,'#6d4c2e',MAT.leather);if(o.crook){const pt=[];for(let i=0;i<=12;i++){const a=i/12*4.4;pt.push([x,1.62+sin(a)*.06*(1-i*.02)-.0,z+.062-cos(a)*.062*(1-i*.03)])}S.tube([[x,1.52,z],...pt],[[.012,.012],...pt.map((_,i)=>[.012-i*.0004,.012-i*.0004])],7,'#6d4c2e',MAT.leather)}}
   if(o.tool){const g=pr==='bot'?R.G:null,W='#6f5233';if(o.tool==='landzsa'&&g){S.tube([[g[0],.02,g[2]],[g[0],2.05,g[2]]],[[.014,.014],[.012,.012]],7,W,MAT.leather);S.tube([[g[0],2.02,g[2]],[g[0],2.10,g[2]],[g[0],2.32,g[2]]],[[.012,.012],[.03,.008],[.001,.001]],8,'#9aa0a4',MAT.metal)}
@@ -178,7 +181,7 @@ export function human(q,o={}){const S=new Sculpt(q),hi=S.hi,T='#ffffff',sk=o.ski
     if(o.tool==='evezo'){const h=R.H;S.tube([[h[0]-.05,h[1]+.25,h[2]-.18],[h[0]+.1,h[1]-.9,h[2]+.75]],[[.018,.018],[.016,.016]],7,W,MAT.leather);S.tube([[h[0]+.1,h[1]-.9,h[2]+.75],[h[0]+.13,h[1]-1.1,h[2]+.92],[h[0]+.17,h[1]-1.38,h[2]+1.15]],[[.018,.018],[.075,.012],[.05,.008]],8,'#8a6a45',MAT.leather)}
     if(o.tool==='kalasz'){const h=R.H;S.tube([[h[0]-.05,h[1]-.25,h[2]+.02],[h[0],h[1]+.05,h[2]+.03],[h[0]+.05,h[1]+.35,h[2]+.05]],[[.09,.07],[.035,.035],[.13,.11]],12,'#d2ad5a',MAT.cloth,{sub:2})}}
   if(pr==='farag'){const h=L.e(.05,0,0,.02);S.tube([[h[0],h[1]-.02,h[2]-.03],[h[0]+.01,h[1]+.015,h[2]+.17]],[[.009,.009],[.006,.006]],8,'#8d9094',MAT.metal);S.part=14;S.piv=.2;const g=R.e(.06);S.tube([[g[0],g[1]-.02,g[2]-.12],[g[0]-.02,g[1]+.02,g[2]+.16]],[[.012,.012],[.013,.013]],8,'#8a6540',MAT.leather);S.tube([[g[0]-.09,g[1]+.02,g[2]+.16],[g[0]+.05,g[1]+.02,g[2]+.16]],[[.036,.04],[.036,.04]],10,'#6b5138',MAT.leather);S.ball([g[0]-.09,g[1]+.02,g[2]+.16],[.006,.036,.04],'#5b4530',MAT.leather,8);S.ball([g[0]+.05,g[1]+.02,g[2]+.16],[.006,.036,.04],'#5b4530',MAT.leather,8)}
-  BP();
+  if(TOOLS[o.work]){const x=S.xf;S.xf=null;TOOLS[o.work](S,o);S.xf=x}BP();
   // --- felső rétegek
   const oc=o.oc||'#7b2e22',ti=o.ti===0?0:o.ti||'#d8b25a',cuts=(n,...e)=>{const E=e.flatMap(x=>[PI/2-x,PI/2+x]);return hi?[...lin(0,2*PI,n).filter(a=>E.every(x=>abs(a-x)>.05)),...E].sort((a,b)=>a-b):lin(0,2*PI,Math.round(n*.55))},fr=a=>{const d=abs(a-PI/2);return min(d,2*PI-d)};
   if(kot||o.over==='koto'){const z=fem?.995:1.30,y1=o.apron||(fem?.34:.46),off=o.pett?.024:.0135,Y=hi?[...(fem?[.995]:[1.30,1.22,1.12,1.02]),.975,.93,.86,.78,.70,.62,.54,.46,.38,.30].filter(y=>y>y1+.03):lin(z,y1,4).slice(0,-1);Y.push(y1+.006,y1);BP(kn?0:12);
@@ -286,8 +289,7 @@ export const ANIM=(kind=0,lit=false)=>{const h=kind===1,m=kind===0,H=h?'1.02':'.
   else if(pt>4.5&&pt<6.5){float s=pt<5.5?1.:-1.${m?',rl=idle*step(0.,s*sg)':''};RX(${K},aPz,(-am*${h?'1.5':'1.35'}*max(0.,cs*s)${m?'-.17*rl':''})*wt.y)RX(${H},aPz,(sw*s${m?'+.10*rl':''})*wt.x)}
   ${m?`else if(pt>6.5&&pt<8.5){float s=pt<7.5?-1.:1.;RX(1.14,0.,(am*.45+max(0.,sw*s)*.7+idle*(.05+.24*r2))*wt.y)RX(1.40,0.,(sw*s*.75+idle*(.10*r3-.06+.012*sin(uTime*.5+aPh.x*3.+s)))*wt.x)}
   else if(pt>10.5&&pt<12.5){float k=max(0.,.95-q.y),l=smoothstep(.13,-.13,q.x);q.z+=sw*(l*2.-1.)*k*.62;q.z-=am*(max(0.,cs)*l+max(0.,-cs)*(1.-l))*max(0.,.60-q.y)*smoothstep(.06,-.16,q.z);}
-  else if(pt>13.5&&pt<14.5){float w=fract(uTime*.95+aPh.x);float an=(w<.72?smoothstep(0.,.72,w):1.-smoothstep(.72,.82,w))*.62-.5;RX(1.45,aPz,an*wt.y)}
-  else if(pt>14.5&&pt<15.5){float w=fract(uTime*.62+aPh.x);float an=w<.55?mix(-1.75,.12,smoothstep(0.,.55,w)):w<.70?mix(.12,-1.75,pow((w-.55)/.15,2.)):-1.75+.10*sin((w-.70)*21.)*(1.-w);RX(1.01,aPz,an*wt.y)}`:''}
+  else if(pt>13.5&&pt<14.5){float w=fract(uTime*.95+aPh.x);float an=(w<.72?smoothstep(0.,.72,w):1.-smoothstep(.72,.82,w))*.62-.5;RX(1.45,aPz,an*wt.y)}`:''}
   ${h?'if(aPh.w>.01&&q.z>.5&&(pt<.5||pt>8.5&&pt<9.5)){float g=smoothstep(-.55,-.05,sin(uTime*.11+aPh.x*5.))*aPh.w;RX(1.02,.50,-g*(1.42+.05*sin(uTime*2.1+aPh.x*9.))*smoothstep(.5,.98,q.z))}':''}
   if(pt>8.5&&pt<9.5){${h?'RX(1.55,.75,-(.10*sin(uTime*.5+aPh.x*3.)*idle+.06*sin(ph*2.)*am))':kind===2?'float py=aPz>1.?floor(aPz)*.01:.66,pz=aPz>1.?fract(aPz)-.5:.34;float g=smoothstep(-.25,.35,sin(uTime*.16+aPh.x*5.))*aPh.w;RX(py,pz,-(g*(aPz>1.?1.75+.22*sin(uTime*7.+aPh.x*9.):1.02+.05*sin(uTime*3.+aPh.x*9.))+.06*sin(uTime*.7+aPh.x)))':`
     float t=uTime*.23+aPh.x*2.7,p0=1.5+aPz;RX(p0,0.,-(aPh.w*.44+(r2-.55)*.10*idle+.015*sin(uTime*.8+aPh.x*5.))*wt.x)RZ(p0,((r1-.5)*.15*idle)*wt.x)
@@ -307,6 +309,14 @@ export const VP='attribute vec4 aPh,aS;attribute float aPz;',VPL=VP+`attribute v
 // egyéni bőr- és hajszín
 export const TONE=`{float h1=fract(sin(aPh.x*91.7)*437.5),h2=fract(sin(aPh.x*37.3)*911.3);vMat=aS.x;vFo=aTg.w;vU2=aUv;vRn=fract(sin(aPh.x*71.3)*523.7);vec3 b=aC.rgb*aC.rgb*2.,hk=mix(vec3(.6),vec3(1.9,1.7,1.4),h2*h2);
   if(aS.x>5.5&&aS.x<6.5)b*=aTint;else if((aS.x>.5&&aS.x<1.5)||(aS.x>6.5&&aS.x<7.5)){b*=mix(vec3(.82,.77,.74),vec3(1.12,1.10,1.08),h1);if(aS.x>6.5)vT*=hk;}else if(aS.x>1.5&&aS.x<2.5)b*=hk;vCol=b;}`;
+// munkamozdulat: a csontok helye az adatképből, két képkocka között átmenettel. aPh: (egyéni szám, első sor, sorok száma, eltolás)
+export const WVP='attribute vec4 aB;uniform highp sampler2D uClip;';
+export const WORK=lit=>`{float f_=mod(uTime*30.+aPh.w*aPh.z,aPh.z);int n_=int(aPh.z+.5),y_=int(aPh.y+.5),r_=min(int(f_),n_-1),ya=y_+r_,yb=r_+1<n_?ya+1:y_;float k_=clamp(f_-float(r_),0.,1.);vec2 wt=aS.zw/255.;vec4 a0=vec4(0.),a1=a0,a2=a0;
+  #define ROW(x) mix(texelFetch(uClip,ivec2(x,ya),0),texelFetch(uClip,ivec2(x,yb),0),k_)
+  #define BONE(b,w) {float w_=w;if(w_>.002){int x_=int(b+.5)*3;a0+=w_*ROW(x_);a1+=w_*ROW(x_+1);a2+=w_*ROW(x_+2);}}
+  BONE(aB.x,(1.-wt.x)*(1.-wt.y)) BONE(aB.y,wt.x*(1.-wt.y)) BONE(aB.z,wt.y)
+  vec4 p_=vec4(transformed,1.);transformed=vec3(dot(a0,p_),dot(a1,p_),dot(a2,p_));
+  ${lit?`{mat3 im=mat3(instanceMatrix);vec3 nq=vec3(dot(a0.xyz,objectNormal),dot(a1.xyz,objectNormal),dot(a2.xyz,objectNormal)),tq=vec3(dot(a0.xyz,aTg.xyz),dot(a1.xyz,aTg.xyz),dot(a2.xyz,aTg.xyz));vNormal=normalize(normalMatrix*(im*nq)+vec3(1e-5));vT=aS.x>6.5&&aS.x<7.5?aTg.xyz*aTg.xyz:normalize(normalMatrix*(im*tq)+vec3(1e-5));}`:''}}`;
 // --- képpontok: redők, szövet, arc, haj
 export const FP=`varying vec3 vCol,vT;varying vec2 vU2;varying float vFo;flat varying float vRn,vMat;vec2 gG=vec2(0.);float gNr=1.;vec3 gHi=vec3(0.);
 float rg(float x){return abs(x*2.-1.);}

@@ -330,6 +330,22 @@ Szokások: a ház végével állt az utcára, egy-két ablakkal; szoba, konyha, 
 
 **Viselet** 🟨 ([Borovszky][bk9]; Izsára [e-obce.sk][iza_eo]): férfiak kék vagy fekete posztódolmány, Izsán nagy ezüstgombokkal, bő vászongatya, fekete kalap, csizma, dísztelen szűr; nők ráncos szoknya, pruszlik, kötény, fejkendő. A korábbi korok ruhái ⬜ a korszakra jellemző, egyszerűsített öltözetek.
 
+### Hogyan építkeztek és hogyan mostak? 🟨
+
+A képen látható munkák menetét általános néprajzi leírásokból vettük. Az öt faluból ilyen leírást nem találtunk. Magukat a mozdulatokat mi szerkesztettük meg ⬜.
+
+| Munka a képen | Mit ír a forrás | Honnan tudjuk |
+|---|---|---|
+| Vert fal | a földet két deszka közé rakják, és külön erre készült döngölővel keményre verik; ezt ismétlik, amíg a fal el nem éri a magasságát | 🟨 [Balassa–Ortutay][bofal] |
+| Sártaposás | a sárba pelyvát, szalmát kevernek; van, ahol lóval tapostatják, máshol férfiak tapossák mezítláb | 🟨 [Balassa–Ortutay][bofal] |
+| Tapasztás | az egyenetlen falat pelyvás, törekes sárral simítják el; sok helyen tapasztóasszony végezte | 🟨 [tapasztás][mnlt], [tapasztóasszony][mnlta] |
+| Mosás | a kilúgozott vásznat folyóban vagy tóban mártogatják és sulykolják, amíg szürke levet ereszt; a legtöbb helyen négylábú mosószéken | 🟨 [mosás][mnlm], [mosószék][mnlsz] |
+| Mosósulyok | nagyjából két arasznyi, téglalap alakú, nyeles keményfa lapát | 🟨 [mosósulyok][mnls] |
+| Tégla feldobása az állásra, homok rostálása, 1967 | 🟥 nem találtunk róla leírást | ⬜ a korszakra jellemzőnek tartjuk |
+
+- A vert falú ház képén egyszerre látszik a sártaposás, a döngölés, a tetőfedés és a tapasztás. A valóságban ezek nem egyszerre történtek.
+- A lúgozást (szapulást), amely a mosás előtt otthon történt, nem mutatjuk.
+
 ### Az izsai viselet 🟦
 
 Izsáról több leírás is van, a többi faluról nem találtunk ilyet, ezért az ünneplő ruhát csak Izsán mutatjuk, a 20. században.
@@ -346,7 +362,8 @@ Patról származó, név nélkül közölt visszaemlékezések szerint a tehenek
 
 - Nem tudjuk, mettől meddig tartott. A mosásra ma élő emberek is emlékeznek, tehát jóval az 1930-as évek után is szokás volt. A képet a viselet miatt tettük az 1930-as évekhez.
 - A többi faluról nincs ilyen adatunk. Valószínű, hogy hasonló volt, de ezt nem állítjuk.
-- ⬜ Saját rekonstrukció: a palló, a sulykolás, a tehenek színe, az állatok száma és a hétköznapi ruha.
+- A mosás menetét és eszközeit 🟨 a Magyar Néprajzi Lexikon írja le, nem helyi forrás: a táblázat a [Hogyan építkeztek és hogyan mostak?](#hogyan-építkeztek-és-hogyan-mostak-) részben van.
+- ⬜ Saját rekonstrukció: a palló, a mozdulatok, a tehenek színe, az állatok száma és a hétköznapi ruha.
 
 ### Viselet és szokás a korábbi korokból
 
@@ -580,4 +597,10 @@ Az oldalon mind a 27 látnivalónak saját lapja van: a falu lapján a „Látni
 [retes]: https://www.ujno.sk/az-izsai-retesfesztivalrol-es-toledoi-csipkerol
 [sita]: https://sita.sk/nasadoprava/na-trase-vieden-bratislava-budapest-zacala-pravidelna-lodna-doprava-pred-189-rokmi/
 [ddsg]: https://www.geschichtewiki.wien.gv.at/Donaudampfschifffahrtsgesellschaft
+[bofal]: https://vmek.oszk.hu/02700/02790/html/41.html
+[mnlt]: https://mek.oszk.hu/02100/02115/html/5-410.html
+[mnlta]: https://mek.oszk.hu/02100/02115/html/5-411.html
+[mnlm]: https://mek.oszk.hu/02100/02115/html/3-1898.html
+[mnls]: https://mek.oszk.hu/02100/02115/html/3-1903.html
+[mnlsz]: https://mek.oszk.hu/02100/02115/html/3-1904.html
 [osm]: https://www.openstreetmap.org/copyright

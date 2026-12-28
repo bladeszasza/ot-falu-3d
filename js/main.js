@@ -13,12 +13,12 @@ let G=null;// a 3D rész, ha van
 const A={ch:0,m:'story',scr:false,playing:false,S:S1,rig:null};let ui;
 const small=()=>innerWidth<760,url=()=>{const u=new URL(location);u.searchParams.delete('ch');u.searchParams.delete('ev');u.searchParams.delete('hely');if(A.m==='story'){if(A.ch)u.searchParams.set('ch',CH[A.ch].id)}else{u.searchParams.set('ev',Math.round(toY(A.S)));if(ui.sk)u.searchParams.set('hely',ui.sk)}history.replaceState(null,'',u)};
 let skyO=null,skyP='title',skyN=1,seq=null,rew=0,skyA=null,skyB=null,skyT=1,skySec=2,vfree=null;
-const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h,,,y]=CH[c].sh[i],[x,z,q=0]=G?G.where(k):[0,0],at=(o,u,v,d,az,el)=>Object.assign(o,{x:x+u*Math.cos(q)+v*Math.sin(q),z:z+v*Math.cos(q)-u*Math.sin(q),d,az:(az+q*57.2958+360)%360,el});const o=at({a,b,h,y},dx,dz,d,az,el),m=small()&&CH[c].mob?.[i];if(m)at(o,...m);else if(small()&&d<130)o.d=d*.84;return o};
+const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h,,,y]=CH[c].sh[i],[x,z,q=0]=G?G.where(k):[0,0],at=(o,u,v,d,az,el,up)=>{Object.assign(o,{x:x+u*Math.cos(q)+v*Math.sin(q),z:z+v*Math.cos(q)-u*Math.sin(q),d,az:(az+q*57.2958+360)%360,el});if(up&&G)o.y=G.y(o.x,o.z)+up;return o};const o=at({a,b,h,y},dx,dz,d,az,el),m=small()&&CH[c].mob?.[i];if(m)at(o,...m);else if(small()&&d<130)o.d=d*.84;return o};
 function setSky(n,s,sec){const to={gold:.35,fall:0,leaf:1,...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skyN=1;skySec=Math.max(.01,sec);skyP=n;if(skyO)skyO.clouds(n,sec>0?Math.max(sec,1.2):0)}
 const mixs=(a,b,u)=>{const o={};for(const k in b)o[k]=lerp(a[k],b[k],u);o.az=a.az+(((b.az-a.az+540)%360)-180)*u;return o};
 function run(c,i,sec){const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,y:q.y,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sh[i][10]||CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
 A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A.m='story';ui.setMode('story');ui.chapter(i);url();if(!G)return;const q=shot(i,0),dS=Math.abs(q.a-A.S),tok=A.tok={};layout();G.need(CH[i]);
-  if(o.now){A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);run(i,0,0);A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},0);return}
+  if(o.now){A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);run(i,0,0);return}
   if(was===0&&i===1&&wasM==='story'&&!calm){rew=1;setSky(CH[i].sky,CH[i].sea,6);run(i,0,6.5);return}
   if(dS>44||calm){$('#veil').classList.add('on');await new Promise(r=>setTimeout(r,400));if(A.tok!==tok)return;A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1)*1.5,az:q.az-16,el:q.el+7},0);run(i,0,calm?0:2.6);setTimeout(()=>$('#veil').classList.remove('on'),120);return}
   setSky(CH[i].sky,CH[i].sea,3.2);const L=Math.hypot(q.x-A.rig.v.x,q.z-A.rig.v.z);run(i,0,clamp(2.4+L/2600,2.6,5.2))};
