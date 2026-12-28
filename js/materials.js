@@ -82,7 +82,7 @@ ${layer?`{float n=texture2D(uNoise,vWp.xz*.11+vWp.y*.07).r;diffuseColor.rgb*=.86
 if(vPt>.5){float dn=texture2D(uNoise,vec2(vWp.x+vWp.z,vWp.y*.35)*.33).g,st=texture2D(uNoise,vec2((vWp.x+vWp.z)*.9,vWp.y*.05)).b;diffuseColor.rgb*=mix(vec3(1.),vec3(.60,.52,.42),clamp(smoothstep(.95,.05,vHy+(dn-.5)*1.1)*.62+(st-.45)*.16,0.,.7));}
 #endif
 
-diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.028,.024,.022)*(.6+n),vChar*(.55+.45*smoothstep(.2,.6,n)));
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.052,.045,.040)*(.5+1.1*n),vChar*(.50+.42*smoothstep(.2,.6,n)));
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.24,.19,.125)*(.6+.8*n),vMud*.62);}`:''}
 ${frag}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 ${nrm}

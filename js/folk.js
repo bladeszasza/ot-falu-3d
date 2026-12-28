@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import {human,sheep,dog,horse,cow,tarka,goose,hen,ANIM,TONE} from './people.js';
 import {patch,depthMat,CAST} from './materials.js';
 import {ground} from './land.js';
+import {Ring} from './util.js';
+const PM=new THREE.Matrix4(),PV=new THREE.Vector3(),PS=new THREE.Vector3(),PQ=new THREE.Quaternion(),MOVED=new Set();
 const LEN='#d8c9a8';
 export const K={
   // őskor: vászon és bőr
@@ -64,7 +66,7 @@ export class Folk{
         else this.put(m,i,p[1]+X,o.Y??ground(p[1]+X,p[2]+Z)+(o.y||0),p[2]+Z,p[3],s,o.lift||0)});
       g.setAttribute('aPh',new THREE.InstancedBufferAttribute(ph,4));g.setAttribute('aTint',new THREE.InstancedBufferAttribute(tn,3));m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=mt.d;CAST.near.add(m);this.g.add(m)}
     this.tick(0)}
-  put(m,i,x,y,z,ry,s){m.setMatrixAt(i,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,ry),new THREE.Vector3(s,s,s)))}
+  put(m,i,x,y,z,ry,s){PM.compose(PV.set(x,y,z),PQ.setFromAxisAngle(UP,ry),PS.set(s,s,s)).toArray(m.userData.ri?.d||m.instanceMatrix.array,i*16)}
   tick(dt){for(const w of this.w){const a=w.m.geometry.attributes.aPh;if(w.wait>0){w.wait-=dt;if(w.wait<=0){w.d*=-1;a.setZ(w.i,w.am);a.setY(w.i,w.sp);a.needsUpdate=true}else continue}w.s+=w.d*w.v*dt;if(w.loop&&w.s>w.L)w.s-=w.L;else if(w.s>w.L||w.s<0){w.s=Math.max(0,Math.min(w.L,w.s));w.wait=4+w.L*.06;a.setZ(w.i,0);a.setY(w.i,0);a.needsUpdate=true}
-      let j=1;while(j<w.l.length-1&&w.l[j]<w.s)j++;const t=(w.s-w.l[j-1])/(w.l[j]-w.l[j-1]),A=w.P[j-1],B=w.P[j],q=w.lat/Math.hypot(B[0]-A[0],B[1]-A[1]),x=A[0]+(B[0]-A[0])*t+(B[1]-A[1])*q,z=A[1]+(B[1]-A[1])*t-(B[0]-A[0])*q;const ry=Math.atan2((B[0]-A[0])*w.d,(B[1]-A[1])*w.d)+w.ro;let d=ry-w.ry;d=Math.atan2(Math.sin(d),Math.cos(d));w.ry+=d*(dt?Math.min(1,dt*4):1);this.put(w.m,w.i,x,(w.Y??ground(x,z)+.02)+w.y,z,w.ry,w.sc);w.m.instanceMatrix.needsUpdate=true}}}
+      let j=1;while(j<w.l.length-1&&w.l[j]<w.s)j++;const t=(w.s-w.l[j-1])/(w.l[j]-w.l[j-1]),A=w.P[j-1],B=w.P[j],q=w.lat/Math.hypot(B[0]-A[0],B[1]-A[1]),x=A[0]+(B[0]-A[0])*t+(B[1]-A[1])*q,z=A[1]+(B[1]-A[1])*t-(B[0]-A[0])*q;const ry=Math.atan2((B[0]-A[0])*w.d,(B[1]-A[1])*w.d)+w.ro;let d=ry-w.ry;d=Math.atan2(Math.sin(d),Math.cos(d));w.ry+=d*(dt?Math.min(1,dt*4):1);this.put(w.m,w.i,x,(w.Y??ground(x,z)+.02)+w.y,z,w.ry,w.sc);MOVED.add(w.m)}for(const m of MOVED)m.instanceMatrix=(m.userData.ri||=new Ring(m.instanceMatrix)).next();MOVED.clear()}}
 void LEN;

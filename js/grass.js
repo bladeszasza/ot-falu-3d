@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {U,patch} from './materials.js';
 import {L,GA,coverMat} from './land.js';
-import {clamp} from './util.js';
+import {clamp,Ring} from './util.js';
 const CH=14;
 // szintek: [szálköz m, belső és külső távolság m, szálszélesség m]; távolabb ritkább és szélesebb szálak
 const LVH=[[.095,0,13,.012],[.112,10.5,27,.0165],[.19,22,52,.029],[.35,43,98,.054],[.70,82,172,.10]],
@@ -39,7 +39,7 @@ export class Grass{static dirty=true;
     const un={uCv:{value:rt.textures[0]},uCh:{value:rt.textures[1]},uCb:{value:new THREE.Vector3()},uLv4:{value:[0,1,2,3,4].map(i=>new THREE.Vector4(...(LV[i]||[1,0,0,0])))},uGold:L.uGold,uFl:{value:1},uGk:{value:1}};this.un=un;
     const mt=new THREE.MeshLambertMaterial({side:THREE.DoubleSide});patch(mt,{key:'blade',leaf:1,un,vpars:'attribute vec4 aS;attribute vec3 aI;uniform sampler2D uCv,uCh,uNoise;uniform vec3 uCb;uniform vec4 uLv4[5];uniform float uGold,uFl,uGk,uSnow;varying vec3 vB,vGn;varying float vT;',vert:VERT,fpars:'varying vec3 vB,vGn;varying float vT;',frag:'diffuseColor.rgb=vB;',nrm:'normal=normalize((viewMatrix*vec4(vGn,0.)).xyz);',
       post:'{vec3 Ld=directionalLights[0].direction,V=normalize(vViewPosition);float nl=dot(normal,Ld),b=pow(clamp(dot(-V,Ld),0.,1.),3.);vec3 am=mix(hemisphereLights[0].groundColor,hemisphereLights[0].skyColor,dot(normal,hemisphereLights[0].direction)*.5+.5);outgoingLight=.3183*diffuseColor.rgb*(directionalLights[0].color*gSh*(clamp(nl,0.,1.)*mix(.62,1.12,vT)+vec3(1.25,1.2,.6)*b*vT*.75)+am*mix(.40,1.08,vT));}'});
-    this.m=[BLADE(false),BLADE(true)].map(g=>{g.setAttribute('aI',new THREE.InstancedBufferAttribute(new Float32Array(3*2600),3).setUsage(THREE.DynamicDrawUsage));const m=new THREE.Mesh(g,mt);m.frustumCulled=false;m.receiveShadow=true;m.visible=false;this.g.add(m);return m});this.fr=new THREE.Frustum();this.pm=new THREE.Matrix4();this.sp=new THREE.Sphere();
+    this.m=[BLADE(false),BLADE(true)].map(g=>{g.setAttribute('aI',new THREE.InstancedBufferAttribute(new Float32Array(3*2600),3).setUsage(THREE.DynamicDrawUsage));const m=new THREE.Mesh(g,mt);m.frustumCulled=false;m.receiveShadow=true;m.visible=false;this.g.add(m);return m});this.ri=this.m.map(m=>new Ring(m.geometry.attributes.aI));this.fr=new THREE.Frustum();this.pm=new THREE.Matrix4();this.sp=new THREE.Sphere();
     // próba: jó magasságot ad-e a felülnézeti kép; ha nem, a hívó a régi fűcsomókat használja
     this.shoot({x:307,z:634},392,0);const gl=ren.getContext(),h=new Float32Array(4),p=ren.getRenderTarget();ren.setRenderTarget(rt);const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.readBuffer(gl.COLOR_ATTACHMENT1);gl.readPixels(N>>1,N>>1,1,1,gl.RGBA,gl.FLOAT,h);gl.readBuffer(gl.COLOR_ATTACHMENT0);ren.setRenderTarget(p);while(gl.getError());if(!ok||!(Math.abs(h[0]-ground(this.c.x,this.c.y))<1.5))throw Error('fű próba '+ok+' '+h[0]);Grass.dirty=true}
   // a talaj újrafényképezése, ha a néző messzebb ment, vagy változott az idő, az évszak
@@ -50,8 +50,8 @@ export class Grass{static dirty=true;
       const sc=o.parent;for(const c of sc.children)if(c.type==='Group')for(const b of c.children)if(b.isMesh&&!b.isInstancedMesh&&!b.material.transparent){let q=b.userData.gc;if(!q){q=b.userData.gc=new THREE.Mesh(b.geometry,this.om);q.frustumCulled=false;q.matrixAutoUpdate=false}q.matrix.copy(b.matrixWorld);this.ms.add(q)}}
     if(any)r.render(this.ms,this.cam);r.setRenderTarget(p);r.autoClear=a;r.shadowMap.autoUpdate=sh;this.un.uCb.value.set(this.c.x-E,this.c.y-E,1/(E*2))}
   tick(cam,S,now,calm){const LV=this.LV,p=cam.position,H=p.y-20;if(p.y>165||Math.abs(p.x)>1e4||Math.abs(p.z)>5e3){for(const m of this.m)m.visible=false;GA.value=0;return}GA.value=1;this.un.uGk.value=1-clamp((p.y-110)/50);this.un.uFl.value=L.uFall.value>.4?0:1;this.shoot(p,S,now);
-    cam.updateMatrixWorld();this.fr.setFromProjectionMatrix(this.pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));const A=this.m.map(m=>m.geometry.attributes.aI),n=[0,0],gy=this.gy(p),dy=Math.max(0,p.y-gy-1);
-    LV.forEach(([c,r0,r1],l)=>{if(dy>r1||l&&l===LV.length-1&&this.cut<.6)return;const s=c*CH,R=Math.sqrt(r1*r1-dy*dy),i0=Math.floor((p.x-R)/s),i1=Math.floor((p.x+R)/s),j0=Math.floor((p.z-R)/s),j1=Math.floor((p.z+R)/s),k=l<3?0:1,a=A[k],rd=s*.71;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=(i+.5)*s,z=(j+.5)*s,d=Math.hypot(x-p.x,z-p.z,dy);if(d>r1+rd||d<r0*.92-rd)continue;this.sp.center.set(x,gy+.2,z);this.sp.radius=rd+1.2;if(!this.fr.intersectsSphere(this.sp)||n[k]>=2600)continue;a.setXYZ(n[k]++,i*CH,j*CH,l)}});
-    this.m.forEach((m,k)=>{m.geometry.instanceCount=n[k];m.visible=n[k]>0;A[k].needsUpdate=true});void H;void calm}
+    cam.updateMatrixWorld();this.fr.setFromProjectionMatrix(this.pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));const A=this.ri.map(r=>r.d),n=[0,0],gy=this.gy(p),dy=Math.max(0,p.y-gy-1);
+    LV.forEach(([c,r0,r1],l)=>{if(dy>r1||l&&l===LV.length-1&&this.cut<.6)return;const s=c*CH,R=Math.sqrt(r1*r1-dy*dy),i0=Math.floor((p.x-R)/s),i1=Math.floor((p.x+R)/s),j0=Math.floor((p.z-R)/s),j1=Math.floor((p.z+R)/s),k=l<3?0:1,a=A[k],rd=s*.71;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=(i+.5)*s,z=(j+.5)*s,d=Math.hypot(x-p.x,z-p.z,dy);if(d>r1+rd||d<r0*.92-rd)continue;this.sp.center.set(x,gy+.2,z);this.sp.radius=rd+1.2;if(!this.fr.intersectsSphere(this.sp)||n[k]>=2600)continue;{const o=n[k]++*3;a[o]=i*CH;a[o+1]=j*CH;a[o+2]=l}}});
+    this.m.forEach((m,k)=>{m.geometry.instanceCount=n[k];m.visible=n[k]>0;if(n[k])m.geometry.setAttribute('aI',this.ri[k].next(n[k]))});void H;void calm}
   gy(p){return this.ground?this.ground(p.x,p.z):0}
 }
