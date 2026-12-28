@@ -1,6 +1,6 @@
 // Égbolt, Nap, fény. Fejezetenként más napszak és időjárás.
 import * as THREE from 'three';
-import {U,HAZE} from './materials.js';
+import {U,HAZE,CAST} from './materials.js';
 import {clamp,lerp,smooth} from './util.js';
 const C=h=>new THREE.Color(h);
 // magasság (fok) szerinti kulcsok
@@ -22,15 +22,27 @@ export class Sky{constructor(scene,shadow){this.u={cover:{value:.4},cloud:{value
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`}));this.dome.frustumCulled=false;this.dome.renderOrder=-10;scene.add(this.dome);
-    this.sun=new THREE.DirectionalLight('#fff',3);this.sun.castShadow=shadow>0;const S=this.sun.shadow;S.mapSize.set(shadow||16,shadow||16);S.radius=2;scene.add(this.sun,this.sun.target);this.hemi=new THREE.HemisphereLight('#fff','#887',1.5);scene.add(this.hemi);this.cur={alt:35,az:200,cover:.35,haze:.9,snow:0,dim:1,warm:0};this.apply(this.cur)}
+    this.sun=new THREE.DirectionalLight('#fff',3);this.sun.castShadow=shadow>0;const S=this.sun.shadow;S.mapSize.set(shadow||16,shadow||16);S.radius=2;scene.add(this.sun,this.sun.target);
+    // második, nagy területű árnyéktérkép: ritkán frissül, a távoli fák és házak árnyékát adja
+    if(shadow>1024){this.far=new THREE.DirectionalLight('#000',1);this.far.castShadow=true;const F=this.far.shadow;F.mapSize.set(2048,2048);F.radius=1.6;F.autoUpdate=false;scene.add(this.far,this.far.target);this.fk=[0,0,0,0,0,0,0,-1e9]}this.hemi=new THREE.HemisphereLight('#fff','#887',1.5);scene.add(this.hemi);this.cur={alt:35,az:200,cover:.35,haze:.9,snow:0,dim:1,warm:0};this.apply(this.cur)}
   // alt, az: a Nap magassága és iránya (fok, az: 0 É, 90 K, 180 D); cover: felhő; haze: pára
   apply(w){const{alt,az}=w;let i=0;while(i<KEY.length-2&&alt>KEY[i+1].a)i++;const a=KEY[i],b=KEY[i+1],t=clamp((alt-a.a)/(b.a-a.a)),m=(k,o)=>o.copy(a[k]).lerp(b[k],t),A=alt*Math.PI/180,Z=az*Math.PI/180,g=clamp(w.cover*1.25-.35);
     U.uSunD.value.set(Math.sin(Z)*Math.cos(A),Math.sin(A),-Math.cos(Z)*Math.cos(A)).normalize();m('zen',U.uZen.value);m('hor',U.uHor.value);m('sun',U.uSunC.value);U.uGlow.value=lerp(a.glow,b.glow,t)*(1-g*.8);
     const gr=C('#8e9aa2').multiplyScalar(lerp(.35,1,smooth(-4,20,alt)));U.uZen.value.lerp(gr.clone().multiplyScalar(.8),g*.85);U.uHor.value.lerp(gr.clone().multiplyScalar(1.12),g*.8);U.uSunC.value.multiplyScalar(1-g*.75);
     this.u.cover.value=w.cover;const L=smooth(-6,16,alt);this.u.cloud.value.copy(U.uSunC.value).lerp(C('#ffffff'),.55).multiplyScalar(lerp(.3,1.05,L)*(1-g*.35));this.u.cloudD.value.copy(U.uHor.value).lerp(U.uZen.value,.45).multiplyScalar(lerp(.6,.92,L)*(1-g*.25));this.u.stars.value=smooth(-4,-10,alt);
-    this.sun.color.copy(U.uSunC.value).lerp(C('#ffffff'),.15);this.sunI=lerp(.1,3.9,smooth(-4,14,alt))*(1-g*.78)*w.dim;this.sun.intensity=this.sunI;m('hs',this.hemi.color);m('hg',this.hemi.groundColor);this.hemi.intensity=lerp(a.hi,b.hi,t)*(1+g*.25)*w.dim;U.uFog.value=.000052*w.haze;U.uSnow.value=w.snow}
+    this.sun.color.copy(U.uSunC.value).lerp(C('#ffffff'),.15);this.sunI=lerp(.1,5.4,smooth(-4,13,alt))*(1-g*.80)*w.dim;this.sun.intensity=this.sunI;m('hs',this.hemi.color);m('hg',this.hemi.groundColor);this.hemi.intensity=lerp(a.hi,b.hi,t)*lerp(.88,1.14,g)*w.dim;U.uFog.value=.000033*w.haze;U.uSnow.value=w.snow;
+    // hangulat és völgyi pára; a felhők árnyéka csak szakadozott felhőzetnél látszik
+    U.uTone.value.set(w.con??1,w.sat??1,w.warm??0,1);U.uMs.value.set((w.mist||0)*.0011,w.mh||13,0,0);U.uCs.value.z=.62*smooth(-2,12,alt)*(1-smooth(.55,.80,w.cover))*smooth(.10,.26,w.cover);U.uCs.value.w=lerp(.66,.44,w.cover)}
   mix(a,b,t){const o={};for(const k in a)o[k]=lerp(a[k],b[k]??a[k],t);let d=((b.az-a.az+540)%360)-180;o.az=a.az+d*t;this.cur=o;this.apply(o)}
   // az árnyék mindig a nézett hely köré kerül
-  follow(t,dist){const on=dist<2600,r=clamp(dist*.75,14,1500),S=this.sun.shadow,c=S.camera,d=U.uSunD.value;this.sun.castShadow=on&&S.mapSize.x>16;if(!on)return;const D=r*2.2+120,st=r*2/S.mapSize.x*4;const q=t.clone();q.x=Math.round(q.x/st)*st;q.z=Math.round(q.z/st)*st;q.y=Math.round(q.y/st)*st;
+  follow(t,dist){this.farShadow(t,dist);const on=dist<2600,r=clamp(dist*(this.far?.62:.75),13,1500),S=this.sun.shadow,c=S.camera,d=U.uSunD.value;S.autoUpdate=on&&!this.fNow;if(!on){if(this.r0!==-1){this.r0=-1;this.sun.position.set(0,9e4,0);this.sun.target.position.set(0,8e4,0);this.sun.target.updateMatrixWorld();S.needsUpdate=true}this.sunDir(d);return}const D=r*2.2+120,st=r*2/S.mapSize.x*4;const q=t.clone();q.x=Math.round(q.x/st)*st;q.z=Math.round(q.z/st)*st;q.y=Math.round(q.y/st)*st;
     const v=d.clone();if(v.y<.12)v.y=.12;v.normalize();this.sun.position.copy(q).addScaledVector(v,D);this.sun.target.position.copy(q);this.sun.target.updateMatrixWorld();if(Math.abs(this.r0-r)>r*.04||!this.r0){this.r0=r;c.left=c.bottom=-r;c.right=c.top=r;c.near=1;c.far=D*2.2;c.updateProjectionMatrix();S.bias=-.0004;S.normalBias=.02+r*.0022}}
+  // ha a nagy térkép nem kell, a fény iránya akkor is a Napé maradjon
+  sunDir(d){this.sun.position.copy(this.sun.target.position).addScaledVector(d,1e4)}
+  // a nagy térkép csak akkor készül újra, ha a nézet, a Nap vagy az idő eléggé elmozdult
+  farShadow(t,dist){this.fNow=false;if(!this.far)return;const r=clamp(dist*(dist>2600?1.05:3.4),150,9800),d=U.uSunD.value,k=this.fk,S=U.uS.value,T=performance.now();const mv=Math.hypot(t.x-k[0],t.z-k[1])>r*.09||Math.abs(r-k[2])>r*.12,sn=Math.hypot(d.x-k[3],d.y-k[4],d.z-k[5])>.004,ch=Math.abs(S-k[6])>.25;if(!(mv||sn||ch)||T-k[7]<45)return;this.fk=[t.x,t.z,r,d.x,d.y,d.z,S,T];this.fNow=true;
+    const F=this.far.shadow,c=F.camera,v=d.clone();if(v.y<.10)v.y=.10;v.normalize();const D=r*1.7+500,st=r*2/F.mapSize.x*2;this.far.target.position.set(Math.round(t.x/st)*st,0,Math.round(t.z/st)*st);this.far.position.copy(this.far.target.position).addScaledVector(v,D);this.far.target.updateMatrixWorld();c.left=c.bottom=-r;c.right=c.top=r;c.near=1;c.far=D*2;c.updateProjectionMatrix();F.bias=-.0006;F.normalBias=Math.min(1.4,.05+r*2/F.mapSize.x*1.1);F.needsUpdate=true}
+  // a rajzolás köré: melyik tárgy melyik térképbe kerül
+  before(){if(this.fNow){for(const m of CAST.near){m.userData.cs=m.castShadow;m.castShadow=false}for(const m of CAST.far)m.castShadow=true}}
+  after(){if(this.fNow){for(const m of CAST.near)m.castShadow=m.userData.cs;for(const m of CAST.far)m.castShadow=false;this.fNow=false}}
 }

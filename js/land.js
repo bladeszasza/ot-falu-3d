@@ -6,7 +6,7 @@ import {U,patch,HAZE} from './materials.js';
 import {clamp,lerp,smooth,noise2,rng} from './util.js';
 const X0=-O.W/2,Z0=-O.H/2;
 // a táj állapota: mocsár, erdő, szántó kiterjedése (0..1), nagytáblák aránya; utak, beépített terület, mai erdők, csatornák; évszak: aratás, ősz
-export const L={uM:{value:.4},uF:{value:.7},uA:{value:0},uBig:{value:0},uRoad:{value:0},uTown:{value:0},uWood:{value:0},uCan:{value:0},uGold:{value:.3},uFall:{value:0},uDike:{value:0},uBreach:{value:0},uMask:{value:null},uCanopy:{value:null},uRank:{value:null},uSdf:{value:null},uV:{value:Array.from({length:7},()=>new THREE.Vector3(0,0,1))},uHole:{value:new THREE.Vector4(0,0,0,0)},uHoleR:{value:0},uIce:{value:0},uLev:{value:0},uFl:{value:new THREE.Vector3(-1,-1,-1)},uFlv:{value:new THREE.Vector3(8.4,8.2,8.6)},uMist:{value:0},uClear:{value:new THREE.Vector3(0,0,0)}};
+export const L={uM:{value:.4},uF:{value:.7},uA:{value:0},uBig:{value:0},uRoad:{value:0},uTown:{value:0},uWood:{value:0},uCan:{value:0},uGold:{value:.3},uFall:{value:0},uDike:{value:0},uBreach:{value:0},uMask:{value:null},uCanopy:{value:null},uRank:{value:null},uSdf:{value:null},uV:{value:Array.from({length:7},()=>new THREE.Vector3(0,0,1))},uHole:{value:new THREE.Vector4(0,0,0,0)},uHoleR:{value:0},uIce:{value:0},uLev:{value:0},uFl:{value:new THREE.Vector3(-1,-1,-1)},uFlv:{value:new THREE.Vector3(8.4,8.2,8.6)},uClear:{value:new THREE.Vector3(0,0,0)}};
 // a falvak helye: régi mag és mai
 export{SITE,SPOTS};
 let RK=null;
@@ -30,7 +30,7 @@ function masks(low){const w=low?2048:4096,h=w/2,k=w/O.W,mk=()=>{const c=document
   const St=Object.values(M.streets).flat();A.strokeStyle='#777';A.lineWidth=low?11:7;for(const p of[...M.minor,...St]){P(A,p);A.stroke()}A.strokeStyle='#fff';A.lineWidth=low?13:9;for(const p of M.main){P(A,p);A.stroke()}
   const D=mk();D.strokeStyle='#fff';D.lineWidth=low?12:9;for(const p of M.canal){P(D,p);D.stroke()}
   const o=new Uint8Array(w*h*4);[A,C,B,D].forEach((c,n)=>{const d=c.getImageData(0,0,w,h).data;for(let i=0;i<w*h;i++)o[i*4+n]=d[i*4]});
-  const t=new THREE.DataTexture(o,w,h);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=8;t.needsUpdate=true;return t}
+  const t=new THREE.DataTexture(o,w,h);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=2;t.needsUpdate=true;return t}
 const DATA=`uniform vec3 uClear;uniform float uM,uF,uA,uBig,uRoad,uTown,uWood,uCan,uGold,uFall,uWindT;uniform sampler2D uMask,uRank,uSdf,uGrass,uWave;uniform vec3 uV[7];uniform vec4 uHole;uniform float uHoleR;varying float vK,vY;varying vec3 vNw;
 float hs(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
 float gPool,gBare,gCan;vec2 gN;uniform sampler2D uCanopy;

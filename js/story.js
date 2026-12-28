@@ -1,11 +1,12 @@
 // A bemutató fejezetei. Szöveg nincs itt: az a js/lang mappában van, ugyanezzel a sorszámmal.
 // Beállítás: [jelenet vagy hely, dx, dz, távolság, irány (fok, 180 = délről nézve), magasság (fok), S eleje, S vége, tartás mp]
-const day={alt:36,az:215,cover:.35,haze:1,snow:0,dim:1};
-export const SKY={morn:{alt:24,az:118,cover:.32,haze:.75,snow:0,dim:1},day,noon:{alt:50,az:190,cover:.30,haze:.9,snow:0,dim:1},late:{alt:23,az:244,cover:.34,haze:1,snow:0,dim:1},eve:{alt:8,az:262,cover:.48,haze:1.7,snow:0,dim:1},mist:{alt:19,az:112,cover:.30,haze:1.9,snow:0,dim:1},grey:{alt:26,az:200,cover:.82,haze:1.5,snow:0,dim:.95},storm:{alt:28,az:205,cover:.92,haze:1.25,snow:0,dim:.86},winter:{alt:19,az:200,cover:.66,haze:1.5,snow:.9,dim:1},dusk:{alt:6,az:266,cover:.55,haze:1.5,snow:0,dim:.95}};
+// ég és hangulat: a Nap magassága és iránya, felhő, pára, völgyi köd (mist), kontraszt, telítettség, meleg-hideg (warm)
+const B={cover:.35,haze:1,snow:0,dim:1,mist:0,mh:13,con:1.04,sat:1.06,warm:.1};
+export const SKY={title:{...B,alt:17,az:281,cover:.36,haze:1.15,mist:.5,mh:16,warm:.1,sat:1.02,con:1.05},morn:{...B,alt:21,az:122,cover:.34,haze:.85,mist:.22,warm:.35},day:{...B,alt:38,az:232},noon:{...B,alt:46,az:222,cover:.36,haze:.9},late:{...B,alt:22,az:248,cover:.36,warm:.35},eve:{...B,alt:8,az:262,cover:.48,haze:1.5,mist:.35,warm:.45},mist:{...B,alt:17,az:112,cover:.30,haze:1.4,mist:1,mh:18,warm:.3},grey:{...B,alt:26,az:200,cover:.82,haze:1.5,dim:.95,sat:.92,warm:-.25},storm:{...B,alt:28,az:205,cover:.92,haze:1.25,dim:.86,sat:.86,warm:-.5},winter:{...B,alt:17,az:222,cover:.58,haze:1.4,snow:.9,mist:.3,sat:.92,warm:-.2},dusk:{...B,alt:6,az:266,cover:.55,haze:1.4,mist:.3,dim:.95,warm:.4}};
 // évszak: aratás (gold), ősz (fall), lomb (leaf)
 const SUM={gold:.35,fall:0,leaf:1},SPR={gold:.05,fall:0,leaf:1},AUT={gold:.25,fall:.75,leaf:1},WIN={gold:.1,fall:.5,leaf:0},HAR={gold:.8,fall:.05,leaf:1};
 export const CH=[
- {id:'title',s:[391,392],v:['pat','iza','rad','virt','zit'],sky:'noon',sea:SUM,sh:[['c',3300,150,8900,111,18,392,392,99]],mob:{0:[1500,-200,9800,97,30]}},
+ {id:'title',s:[391,392],v:['pat','iza','rad','virt','zit'],sky:'title',sea:SUM,sh:[['c',3300,150,8900,111,18,392,392,99]],mob:{0:[1500,-200,9800,97,30]}},
  {id:'water',s:[0,11],v:[],sky:'mist',sea:SPR,sh:[['zit',-900,-300,5200,196,17,.5,1.5,10],['zit',-1500,-150,1500,200,11,1.500,3,99]],src:['op_hist','bk5','sz23','dobr']},
  {id:'neo',s:[11,33],v:['pat'],sky:'morn',sea:SUM,sh:[['neo',2,2,24,196,13,14.6,15.5,8],['neo',-3,-7,54,166,19,15.500,16.500,99]],src:['sz23','patnote','pat_eo'],ins:'longhouse'},
  {id:'rez',s:[33,58],v:['iza','pat'],sky:'late',sea:HAR,sh:[['rez',1,2,24,196,15,39.500,40,8],['rez',10,-3,30,238,17,43,43.500,99]],src:['sla14','av08','iza_eo','pat_eo','sla56']},

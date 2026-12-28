@@ -1,7 +1,7 @@
 // Az egyes jelenetek emberei és állatai. Egyikük sem ismert személy; a ruhák a korra jellemző, egyszerűsített öltözetek.
 import * as THREE from 'three';
 import {human,sheep,dog,horse,cow,tarka,goose,hen,ANIM,TONE} from './people.js';
-import {patch,depthMat} from './materials.js';
+import {patch,depthMat,CAST} from './materials.js';
 import {ground} from './land.js';
 const LEN='#d8c9a8';
 export const K={
@@ -62,7 +62,7 @@ export class Folk{
       A.forEach((p,i)=>{const o=p[6]||{};c.set(p[5]||'#ffffff');c.offsetHSL(0,-.06,.02);const s=p[4]||1;ph.set([(++n*1.73)%6.28,o.path?(o.v||1)*4.9/s:0,o.path?(o.am??.42):0,o.w||0],i*4);tn.set([c.r,c.g,c.b],i*3);
         if(o.path){const P=o.path.map(a=>[a[0]+X,a[1]+Z]),l=[0];for(let j=1;j<P.length;j++)l.push(l[j-1]+Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));const L=l[l.length-1];this.w.push({m,i,P,l,L,s:L*(o.t??((n*.37)%1)),v:o.v||1,d:1,sc:s,ph,sp:ph[i*4+1],am:o.am??.42,ry:0,y:o.y||0,loop:o.loop,lift:o.lift||0,Y:o.Y,ro:o.ro||0,lat:o.lat||0})}
         else this.put(m,i,p[1]+X,o.Y??ground(p[1]+X,p[2]+Z)+(o.y||0),p[2]+Z,p[3],s,o.lift||0)});
-      g.setAttribute('aPh',new THREE.InstancedBufferAttribute(ph,4));g.setAttribute('aTint',new THREE.InstancedBufferAttribute(tn,3));m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=mt.d;this.g.add(m)}
+      g.setAttribute('aPh',new THREE.InstancedBufferAttribute(ph,4));g.setAttribute('aTint',new THREE.InstancedBufferAttribute(tn,3));m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=mt.d;CAST.near.add(m);this.g.add(m)}
     this.tick(0)}
   put(m,i,x,y,z,ry,s){m.setMatrixAt(i,new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(UP,ry),new THREE.Vector3(s,s,s)))}
   tick(dt){for(const w of this.w){const a=w.m.geometry.attributes.aPh;if(w.wait>0){w.wait-=dt;if(w.wait<=0){w.d*=-1;a.setZ(w.i,w.am);a.setY(w.i,w.sp);a.needsUpdate=true}else continue}w.s+=w.d*w.v*dt;if(w.loop&&w.s>w.L)w.s-=w.L;else if(w.s>w.L||w.s<0){w.s=Math.max(0,Math.min(w.L,w.s));w.wait=4+w.L*.06;a.setZ(w.i,0);a.setY(w.i,0);a.needsUpdate=true}

@@ -1,14 +1,39 @@
 // Közös anyagok: rétegezett textúra, légtávlat, és a házak ideje a csúcsponti árnyalóban.
 import * as THREE from 'three';
 import {LM} from './textures.js';
+import {LU,HAZE,CLOUDSH} from './look.js';
+export{HAZE,CLOUDSH};
 const v3=()=>new THREE.Vector3(),C=()=>new THREE.Color();
 export const U={uTime:{value:0},uS:{value:0},uCam:{value:v3()},uNoise:{value:null},uWave:{value:null},uArr:{value:null},uGrass:{value:null},
   uZen:{value:C()},uHor:{value:C()},uSunC:{value:C()},uSunD:{value:v3().set(0,1,0)},uGlow:{value:.5},uFog:{value:.00006},uSnow:{value:0},uWind:{value:1},uMag:{value:1},
-  uRect:{value:new THREE.Vector4(0,0,0,0)}};
-// légtávlat: távolabb és alacsonyabban párásabb, a Nap felé melegebb
-export const HAZE=`uniform vec3 uZen,uHor,uSunC,uSunD;uniform float uGlow,uFog;
-vec3 skyc(vec3 d){float h=max(d.y,0.);vec3 c=mix(uHor,uZen,1.-pow(1.-h,4.6));float s=max(dot(d,uSunD),0.);c+=uSunC*(pow(s,7.)*.14*uGlow+pow(s,48.)*.2);return mix(c,uHor*1.05+uSunC*.1*uGlow*pow(s,3.),pow(1.-h,30.)*.7);}
-vec3 haze(vec3 c,vec3 p,vec3 cam){vec3 d=p-cam;float l=length(d);float k=1.-exp(-l*uFog*exp(-max(0.,(p.y+cam.y)*.5)/1500.));float s=max(dot(d/max(l,1e-3),uSunD),0.);return mix(c,uHor*.96+uSunC*.12*uGlow*pow(s,4.),clamp(k,0.,1.));}`;
+  uRect:{value:new THREE.Vector4(0,0,0,0)},...LU};
+// csak a közeli, illetve csak a távoli árnyéktérképbe rajzolt tárgyak
+export const CAST={near:new Set(),far:new Set()};
+// fények: egy Nap két árnyéktérképpel (közel éles, távol nagy területű), felhőárnyék, égbolt. gSh: mennyi napfény éri a pontot
+const LIGHTS=`vec3 geometryPosition=-vViewPosition,geometryNormal=normal,geometryViewDir=normalize(vViewPosition),geometryClearcoatNormal=vec3(0.);
+IncidentLight directLight;
+#if NUM_DIR_LIGHTS>0
+{directLight.direction=directionalLights[0].direction;directLight.color=directionalLights[0].color;directLight.visible=true;gSh=cloudSh(vWp);
+#if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS>0
+if(receiveShadow)gSh*=sunShadow();
+#endif
+directLight.color*=gSh;RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
+#endif
+vec3 iblIrradiance=vec3(0.),irradiance=getAmbientLightIrradiance(ambientLightColor);
+#if NUM_HEMI_LIGHTS>0
+irradiance+=getHemisphereLightIrradiance(hemisphereLights[0],geometryNormal);
+#endif`,
+SUNSH=`#include <shadowmap_pars_fragment>
+#if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS>0
+float sunShadow(){vec3 a=vDirectionalShadowCoord[0].xyz;float e=max(max(abs(a.x-.5),abs(a.y-.5))*2.,step(1.,a.z)),w=smoothstep(.82,.98,e),s=1.;
+if(w<1.)s=getShadow(directionalShadowMap[0],directionalLightShadows[0].shadowMapSize,1.,directionalLightShadows[0].shadowBias,directionalLightShadows[0].shadowRadius,vDirectionalShadowCoord[0]);
+#if NUM_DIR_LIGHT_SHADOWS>1
+if(w>0.){vec3 b=vDirectionalShadowCoord[1].xyz;float g=1.;if(max(abs(b.x-.5),abs(b.y-.5))<.5)g=getShadow(directionalShadowMap[1],directionalLightShadows[1].shadowMapSize,1.,directionalLightShadows[1].shadowBias,directionalLightShadows[1].shadowRadius,vDirectionalShadowCoord[1]);s=mix(s,g,w);}
+#else
+s=mix(s,1.,w);
+#endif
+return s;}
+#endif`;
 const LMG=`const float LM[${LM.length}]=float[${LM.length}](${LM.map(v=>v.toFixed(4)).join(',')});`;
 // a ház sorsa: aT = kezdet, vég, a vég módja (0 lebontva, 1 elhagyva, 2 tűz, 3 víz, 4 rengés), véletlen
 const LIFE=`
@@ -42,9 +67,9 @@ w=instanceMatrix*w;
 #endif
 vWp=(modelMatrix*w).xyz;}`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-uniform float uTime,uS,uSnow;uniform vec3 uCam;uniform sampler2D uNoise;varying vec3 vWp;varying float vChar,vMud;
+uniform float uTime,uS,uSnow;uniform vec3 uCam;uniform sampler2D uNoise;varying vec3 vWp;varying float vChar,vMud;float gSh=1.;
 ${layer?`uniform highp sampler2DArray uArr;varying vec2 vU;varying float vPt;flat varying float vL;${LMG}\n#ifdef INST\nvarying vec3 vPc;\n#endif`:''}
-${HAZE}${fpars}`).replace('#include <map_fragment>',`#include <map_fragment>
+${HAZE}${CLOUDSH}${fpars}`).replace('#include <lights_fragment_begin>',LIGHTS).replace('#include <shadowmap_pars_fragment>',SUNSH).replace('#include <map_fragment>',`#include <map_fragment>
 ${layer?`{int L=int(vL+.5);vec4 t=texture(uArr,vec3(vU*LM[L],float(L)));diffuseColor.rgb*=t.rgb;
 #ifdef INST
 diffuseColor.rgb*=mix(vec3(1.),vPc,vPt);
