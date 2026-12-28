@@ -82,7 +82,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.24,.19,.125)*(.6+.8*n),vMud*.62);}`:
 ${frag}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 ${nrm}
 ${layer?`{float dc=distance(vWp,uCam);if(dc<220.){int L=int(vL+.5);vec2 q=vU*LM[L];float h0=texture(uArr,vec3(q,float(L))).a;vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);float hx=dFdx(h0),hy=dFdy(h0);vec3 R1=cross(sy,normal),R2=cross(normal,sx);float det=dot(sx,R1);vec3 gd=sign(det)*(hx*R1+hy*R2)*.03*(1.-smoothstep(90.,220.,dc));normal=normalize(abs(det)*normal-gd);}}`:''}`)
-     .replace('#include <opaque_fragment>',`${layer||leaf===3?`{vec3 wn=inverseTransformDirection(normal,viewMatrix);float sn=uSnow*smoothstep(.45,.8,wn.y+.2*(texture2D(uNoise,vWp.xz*.23).g-.5));outgoingLight=mix(outgoingLight,(vec3(.80,.86,.95)*(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.02))),sn*.92);}`:''}
+     .replace('#include <opaque_fragment>',`${layer||leaf===3?`if(uSnow>.01){vec3 wn=inverseTransformDirection(normal,viewMatrix);float sn=uSnow*smoothstep(.45,.8,wn.y+.2*(texture2D(uNoise,vWp.xz*.23).g-.5));outgoingLight=mix(outgoingLight,(vec3(.80,.86,.95)*(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.02))),sn*.92);}`:''}
 ${post}
 outgoingLight=haze(outgoingLight,vWp,uCam);
 #include <opaque_fragment>`);
