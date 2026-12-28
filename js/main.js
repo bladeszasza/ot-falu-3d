@@ -57,7 +57,7 @@ async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U
       if(A.playing&&e>0){A.pt=(A.pt||0)+dt;const need=8+CH[s.c].sh.slice(0,-1).reduce((a,h)=>a+h[8]*0,0);if(s.i===CH[s.c].sh.length-1&&A.pt>need){A.pt=0;if(A.ch<CH.length-1)A.goto(A.ch+1);else stop()}}}
     if(vfree){vfree.t+=dt/(vfree.sec||2.6);A.S=lerp(vfree.a,vfree.b,clamp(vfree.t));if(vfree.t>=1){vfree=null;url()}freeS()}
     const S=A.S,Y=toY(S);U.uS.value=S;applyEra(S,Y);if(rew){L.uFl.value.set(-1,-1,-1);L.uIce.value=0}dis.visible=life.g.visible=!rew;
-    if(skyT<1||skyN){skyN=0;skyT=Math.min(1,skyT+dt/skySec);const m=mixs(skyA,skyB,skyT);sky.apply(m);L.uGold.value=m.gold;L.uFall.value=m.fall;PL.PU.uLeaf.value=m.leaf>.5?1:0}
+    if(skyT<1||skyN){skyN=0;skyT=Math.min(1,skyT+dt/skySec);const m=mixs(skyA,skyB,skyT);sky.apply(m);L.uGold.value=m.gold;L.uFall.value=m.fall;PL.PU.uLeaf.value=m.leaf>.5?1:0;LD.LEAFW.value=m.leaf}
     rig.tick(dt,calm);life.tick(dt,S,rig,calm);U.uCam.value.copy(cam.position);sky.follow(v3.set(rig.v.x,rig.v.y,rig.v.z),rig.v.d*rig.k);sky.tick(dt,time);PL.syncPlants(sky);near.userData.tick(cam.position,S);ter.userData.tick(cam.position);wat.userData.tick();vil.userData.tick(cam,S,rig.v,rig.v.d*rig.k<2600?Math.max(14,rig.v.d*rig.k*.75):9e9);sc.tick(rew?0:dt,S,cam.position);if(rew)sc.g.visible=false;else sc.g.visible=true;cam.updateMatrixWorld();grass?.tick(cam,S,time,calm);
     if(!s&&!rew&&(idle+=dt)>.4){idle=0;sc.ahead(S-1,S+3)}}
   const draw=()=>{sky.before();ren.render(scene,cam);sky.after();ui.tick(A.S,toY(A.S),cam,Object.assign(v=>{const[x,z]=G.site(v,toY(A.S));return[x,z,ground(x,z)+12]},{y:(x,z)=>ground(x,z)+12}),rew?[]:flood(sc.tags),A.m==='story'?(CH[A.ch].v.length<5?CH[A.ch].v:[]):[],wide())};

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {O,G,GW,GH,GC,WW,WH,FW,FH,base,height,shore,farH,xz,SITE,SPOTS} from './geo.js';
 import {plots} from './plots.js';
-import {U,patch,HAZE} from './materials.js';
+import {U,patch,HAZE,CLOUDS,CLOUDSH} from './materials.js';
 import {clamp,lerp,smooth,noise2,rng} from './util.js';
 const X0=-O.W/2,Z0=-O.H/2;
 // a táj állapota: mocsár, erdő, szántó kiterjedése (0..1), nagytáblák aránya; utak, beépített terület, mai erdők, csatornák; évszak: aratás, ősz
@@ -50,7 +50,7 @@ float dc=1e6;
 float dc=distance(vWp,uCam);
 #endif
   rk.g=mix(rk.g,n0.r*.7+.2-smoothstep(30.,60.,y)*.4,1.-ins);
-  vec3 mead=mix(vec3(.150,.200,.062),vec3(.235,.235,.090),clamp(n1.r*.7+n0.g*.6-.15,0.,1.));mead=mix(mead,vec3(.36,.30,.14),clamp(uGold*.55+(n1.g-.5)*.5,0.,1.)*.75);mead=mix(mead,vec3(.26,.21,.115),uFall*.6);
+  vec3 mead=mix(vec3(.128,.204,.054),vec3(.222,.246,.080),clamp(n1.r*.7+n0.g*.6-.15,0.,1.));mead=mix(mead,vec3(.36,.30,.14),clamp(uGold*.55+(n1.g-.5)*.5,0.,1.)*.75);mead=mix(mead,vec3(.26,.21,.115),uFall*.6);
   vec3 c=mead;gBare=0.;gGr=1.;gGh=.72+.65*n1.b;
   float Cl=uClear.z>1.?smoothstep(uClear.z*.9,uClear.z*1.05,distance(p,uClear.xy)+(n1.g-.5)*60.):1.;float F=1.-smoothstep(uF-.05,uF+.05,rk.g+(n1.g-.5)*.16);F*=Cl;vec4 cp=mix(texture2D(uCanopy,p*.0062),texture2D(uCanopy,vec2(p.x*.77-p.y*.64,p.x*.64+p.y*.77)*.0071+.4),smoothstep(.45,.55,n1.b));vec3 fc=mix(vec3(.060,.092,.028),vec3(.150,.175,.055),n1.b*.35+cp.b*.65);fc=mix(fc,mix(vec3(.30,.17,.045),vec3(.23,.19,.06),cp.b),uFall*.8);fc*=.22+1.15*cp.a;gCan=0.;
   float A=1.-smoothstep(uA-.03,uA+.03,rk.b+(n1.r-.5)*.07);A*=Cl;float V=0.;for(int i=0;i<7;i++){float d=distance(p,uV[i].xy);V=max(V,1.-smoothstep(uV[i].z*.72,uV[i].z*1.12+1.,d+(n1.r-.5)*uV[i].z*.6));}A*=1.-smoothstep(.35,.55,V+(n2.g-.5)*.25);
@@ -130,27 +130,43 @@ function dike(m){let P=[];for(let x=X0+60;x<=SITE.zit[0]-260;x+=40){let z=shoreZ
   Q.forEach((q,i)=>{const a=Q[Math.max(0,i-1)],b=Q[Math.min(Q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l,nz=(b[0]-a[0])/l,y=base(q[0],q[1]);const s=Math.sign(q[0]-BREACH[0])*Math.hypot(q[0]-BREACH[0],q[1]-BREACH[1]);pr.forEach(([o,h,k],j)=>{const X=q[0]+nx*o,Z=q[1]+nz*o;p.push(X,h<0?Math.min(height(X,Z),y)-1.2:y+HT*h,Z);const t=j===0||j===1?-.45:j>=4?.45:0,m=Math.hypot(1,t);n.push(nx*t/m,1/m,nz*t/m);K.push(k);B.push(s)});if(i)for(let j=0;j<5;j++){const c=(i-1)*6+j,d=i*6+j;I.push(c,c+1,d,c+1,d+1,d)}});
   const g=new THREE.BufferGeometry(),A=(k,v,s)=>g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(v),s));A('position',p,3);A('normal',n,3);A('aK',K,1);A('aB',B,1);g.setIndex(I);const q=new THREE.Mesh(g,m);q.receiveShadow=true;q.frustumCulled=false;q.userData.dike=1;return q}
 export const dikeAt=x=>{const u=clamp((x-X0-60)/40,0,DIKE.length-1.001),i=u|0,a=DIKE[i],b=DIKE[i+1];return[x,lerp(a[1],b[1],u-i)]};
-const WATER=`uniform sampler2D uWave,uNoise,uSdf;uniform float uTime,uIce,uFlood,uMud,uLev;varying vec3 vWp;varying float vDep,vAge;${HAZE}uniform vec3 uCam;
+// víz: hullám több léptékben, tükröződő ég, felhők és partmenti fák, a sekély part áttetsző
+const WATER=`uniform sampler2D uWave,uNoise,uSdf;uniform float uTime,uIce,uFlood,uMud,uLev,uFall,uSnow;varying vec3 vWp;varying float vDep,vAge;${HAZE}${CLOUDS}${CLOUDSH}uniform vec3 uCam;
 vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return fract(sin(p)*43758.5453);}
-void main(){vec3 v=uCam-vWp;float l=length(v);v/=l;vec2 uv=(vWp.xz-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${O.H}.);vec3 s=(texture2D(uSdf,uv).rgb*255.-128.)*vec3(1.5,1.,.8);float d=min(s.r,min(s.g,s.b));vec2 e=min(uv,1.-uv);if(min(e.x,e.y)<0.)d=-60.;
+vec3 sdf(vec2 p){return (textureLod(uSdf,(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${O.H}.),0.).rgb*255.-128.)*vec3(1.5,1.,.8);}
+// a túlpart fái a víz tükrében: a part távolságtérképén lépkedünk a visszavert sugár irányába
+vec4 bank(vec3 p,vec3 r){vec2 d=normalize(r.xz);float te=r.y/max(length(r.xz),.02),t=3.,s=-99.;for(int i=0;i<BS;i++){s=sdf(p.xz+d*t).r;if(s>3.)break;t+=max(3.,-s*.96+3.);}
+  if(s<=0.||te>1.2)return vec4(0.);vec2 q=p.xz+d*t;float n=texture2D(uNoise,q*.0105).g,m=texture2D(uNoise,q*.043).r,m2=texture2D(uNoise,vec2(q.x*.19+q.y*.07,q.y*.17+t*te*.11)).g,h=t*te,th=(1.2+15.*smoothstep(.34,.62,n))*(.50+.72*m+.42*m2);
+  vec3 g=mix(vec3(.050,.068,.024),vec3(.085,.105,.036),m);g=mix(g,mix(vec3(.19,.10,.025),vec3(.17,.13,.035),m),uFall*.85);float bare=1.-uLeafW;g=mix(g,vec3(.085,.075,.066),bare);
+  vec3 c=g*(uHor*.75+uSunC*1.15*(.35+.65*max(dot(-normalize(vec3(d.x,0.,d.y)),uSunD),0.))*(.5+.6*clamp(h/th,0.,1.)));c=mix(c,vec3(.30,.26,.18)*(.3+uHor*.6),1.-smoothstep(.2,1.1,h));return vec4(haze(c,vec3(q.x,h,q.y),p),(1.-smoothstep(th*.66,th*1.16,h))*mix(1.,.45,bare)*mix(.55,1.,smoothstep(12.,70.,t)));}
+void main(){vec3 v=uCam-vWp;float l=length(v);v/=l;vec2 p=vWp.xz;vec3 s=sdf(p);vec2 uv=(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${O.H}.);float d=min(s.r,min(s.g,s.b));vec2 e=min(uv,1.-uv);if(min(e.x,e.y)<0.){d=-60.;s.r=-60.;}
   if(uFlood<.5&&d>16.)discard;if(uFlood>.5&&vDep<.004)discard;float riv=smoothstep(4.,-60.,s.r);
-  vec2 f=vec2(.022,.004)*mix(.25,1.,max(riv,uFlood*.6)),p=vWp.xz;float t=uTime;vec2 w=texture2D(uWave,p*.031-f*t).rg+texture2D(uWave,p*.083+vec2(.01,-.02)*t-f*t*1.6).rg-1.;vec2 w2=texture2D(uWave,p*.0061-f*t*.3).rg+texture2D(uWave,p*.0017-f*t*.1).rg-1.;w=w*(1.-smoothstep(150.,1400.,l))*.9+w2*.9;w+= (texture2D(uWave,p*.34-f*t*6.).rg-.5)*.6*(1.-smoothstep(12.,90.,l));
-  float amp=mix(.055,.11,riv)*(1.-smoothstep(600.,7000.,l)*.75);vec3 n=normalize(vec3(w.x*amp,1.,w.y*amp));vec3 r=reflect(-v,n);r.y=abs(r.y)+.02;r=normalize(r);float fr=.03+.90*pow(1.-max(dot(n,v),0.),4.2);
-  vec3 lit=.22+uHor*.75+uSunC*.22*max(uSunD.y,0.);vec3 deep=mix(vec3(.040,.078,.070),vec3(.165,.128,.075),uMud);vec3 shal=mix(vec3(.105,.125,.080),vec3(.225,.170,.100),uMud);float dp=uFlood>.5?smoothstep(0.,2.2,vDep):smoothstep(0.,-26.,d);vec3 c=mix(shal,deep,dp)*lit;
-  float sw=texture2D(uNoise,p*vec2(.0008,.0022)-f*t*.02).r;c*=.86+.3*sw;
-  c=mix(c,skyc(r),fr);float sp=max(dot(r,uSunD),0.);c+=uSunC*(pow(sp,420.)*2.2+pow(sp,60.)*.12);
+  // vízmélység a meder alakjából
+  float dep=uFlood>.5?vDep:max(max(.35-s.r*(s.r<0.?.11:.075),.30-s.g*(s.g<0.?.13:.11)),.05-s.b*.06);
+  vec2 f=vec2(.022,.004)*mix(.25,1.,max(riv,uFlood*.6));float t=uTime;vec2 w=texture2D(uWave,p*.031-f*t).rg+texture2D(uWave,p*.083+vec2(.01,-.02)*t-f*t*1.6).rg-1.;vec2 w2=texture2D(uWave,p*.0061-f*t*.3).rg+texture2D(uWave,p*.0017-f*t*.1).rg-1.;
+  // széljárta és sima foltok váltakoznak
+  float wind=mix(.40,1.35,smoothstep(.30,.68,texture2D(uNoise,p*.0021-f*t*.05+vec2(t*.0012,0.)).r));w=w*(1.-smoothstep(150.,1400.,l))*.9*wind+w2*.8;w+=(texture2D(uWave,p*.34-f*t*6.).rg-.5)*.6*wind*(1.-smoothstep(12.,90.,l));w+=(texture2D(uWave,p*.97+vec2(.05,.03)*t).rg-.5)*.35*wind*(1.-smoothstep(6.,34.,l));
+  float amp=mix(.050,.100,riv)*(1.-smoothstep(600.,7000.,l)*.75)*smoothstep(-.1,.7,dep);vec3 n=normalize(vec3(w.x*amp,1.,w.y*amp));vec3 r=reflect(-v,n);r.y=abs(r.y)+.012;r=normalize(r);float nv=max(dot(n,v),0.),fr=.022+.93*pow(1.-nv,4.4);
+  float cs=cloudSh(vWp);vec3 lit=.20+uHor*.72+uSunC*.30*max(uSunD.y,0.)*cs;vec3 deep=mix(vec3(.026,.056,.046),vec3(.165,.128,.075),uMud);vec3 shal=mix(vec3(.112,.122,.070),vec3(.225,.170,.100),uMud);vec3 c=mix(shal,deep,1.-exp(-dep*(uFlood>.5?.9:.62)))*lit;
+  float sw=texture2D(uNoise,p*vec2(.0008,.0022)-f*t*.02).r;c*=.84+.34*sw;
+  vec3 sk=skyc(r);vec4 cl=pan(r,1.5+2.5*smoothstep(200.,5000.,l));sk=sk*cl.a+cl.rgb;if(uFlood<.5&&l<6000.){vec4 bk=bank(vWp,r);sk=mix(sk,bk.rgb,bk.a*(1.-smoothstep(3000.,6000.,l)));}
+  c=mix(c,sk,fr);float sp=max(dot(r,uSunD),0.);c+=uSunC*cs*(pow(sp,520.)*3.0+pow(sp,70.)*.13)*(1.-uIce*.6);
+  float al=uFlood>.5?clamp(vDep*3.2,0.,1.)*.96:smoothstep(.0,.42,dep+.03*sin(t*.9+p.x*.21+p.y*.17));
+  // a partot nyaldosó víz keskeny, világos szegélye
+  if(uFlood<.5&&l<260.){float fo=smoothstep(.16,.03,abs(dep-.10-.05*sin(t*.8+p.x*.13)))*smoothstep(.42,.66,texture2D(uNoise,p*.16+t*.012).g)*(1.-smoothstep(120.,260.,l));c=mix(c,vec3(.62,.62,.56)*lit,fo*.35);al=max(al,fo*.35);}
   if(uFlood>.5){float fo=(1.-smoothstep(.0,.35,vDep))*.35+(1.-smoothstep(0.,1.3,vAge))*.55;float k=texture2D(uNoise,p*.09+t*.02).g*.6+texture2D(uNoise,p*.31-t*.03).b*.4;c=mix(c,vec3(.62,.57,.47)*lit,smoothstep(.42,.62,k)*fo);}
-  if(uIce>.01&&d<8.){vec2 q=(p-f*t*uTime*0.-vec2(1.5,.3)*t)/mix(26.,17.,step(.5,fract(p.x*.0)));vec2 ip=floor(q),fp=fract(q);float a=9.,b=9.;vec2 id=ip;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(i,j),g=o+h2(ip+o)-fp;float D=dot(g,g);if(D<a){b=a;a=D;id=ip+o;}else if(D<b)b=D;}float g=sqrt(b)-sqrt(a),h=h2(id+3.).x;float px=l/900.;float ic=step(h,uIce)*smoothstep(.05,.09+px*.06,g);vec3 col=vec3(.70,.78,.85)*(.18+uHor*.75+uSunC*.42*max(uSunD.y,.0))*(.82+.26*texture2D(uNoise,p*.05).g)*mix(.72,1.,smoothstep(.08,.3,g));c=mix(c,col,ic);}
-  c=haze(c,vWp,uCam);gl_FragColor=vec4(c,uFlood>.5?clamp(vDep*3.2,0.,1.)*.96:1.);
+  if(uIce>.01&&d<8.){vec2 q=(p-vec2(1.5,.3)*t)/26.;vec2 ip=floor(q),fp=fract(q);float a=9.,b=9.;vec2 id=ip;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(i,j),g=o+h2(ip+o)-fp;float D=dot(g,g);if(D<a){b=a;a=D;id=ip+o;}else if(D<b)b=D;}float g=sqrt(b)-sqrt(a),h=h2(id+3.).x;float px=l/900.;float ic=step(h,uIce)*smoothstep(.05,.09+px*.06,g);vec3 col=vec3(.70,.78,.85)*(.18+uHor*.75+uSunC*.42*max(uSunD.y,.0)*cs)*(.82+.26*texture2D(uNoise,p*.05).g)*mix(.72,1.,smoothstep(.08,.3,g));c=mix(c,col,ic);al=max(al,ic);}
+  c=haze(c,vWp,uCam);gl_FragColor=vec4(c,al);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
+export const LEAFW={value:1};
 export function water(low){const g=new THREE.Group(),nx=512,nz=256;
-  const mk=(fl,vert,at)=>new THREE.ShaderMaterial({uniforms:{...U,...L,uFlood:{value:fl},uMud:{value:fl?.85:0}},vertexShader:vert,fragmentShader:WATER,transparent:!!fl,depthWrite:!fl});
+  const mk=(fl,vert,at)=>new THREE.ShaderMaterial({uniforms:{...U,...L,uFlood:{value:fl},uMud:{value:fl?.85:0},uLeafW:LEAFW},defines:{BS:low?4:8},vertexShader:vert,fragmentShader:'uniform float uLeafW;'+WATER,transparent:true,depthWrite:!fl});
   {const p=[],I=[];const id=new Map(),V=(i,j)=>{const k=j*9999+i;if(!id.has(k)){id.set(k,p.length/3);p.push(X0+i*GC,0,Z0+j*GC)}return id.get(k)},st=2;for(let j=0;j<nz;j+=st)for(let i=0;i<nx;i+=st){let ok=false;for(let b=0;b<=st&&!ok;b++)for(let a=0;a<=st;a++){const x=X0+(i+a)*GC,z=Z0+(j+b)*GC;if(shore(x,z,0)<50||shore(x,z,1)<50||shore(x,z,2)<45){ok=true;break}}if(!ok)continue;const a=V(i,j),b=V(i+st,j),c=V(i,j+st),d=V(i+st,j+st);I.push(a,c,b,b,c,d)}
     // a Duna folytatása a kidolgozott részen túl, nyugat és kelet felé
     const ext=(sx)=>{const x=sx*O.W/2;let z0=1e9,z1=-1e9;for(let z=-3000;z<4000;z+=20)if(shore(x*.999,z,0)<0){z0=Math.min(z0,z);z1=Math.max(z1,z)}if(z0>z1)return;const o=p.length/3,n=14;for(let k=0;k<=n;k++){const X=x+sx*k*900,c=(z0+z1)/2-sx*0+Math.sin(k*.7)*500*Math.min(1,k/3)-(sx>0?k*160:-k*40),w=(z1-z0)/2+30;p.push(X,6*Math.min(1,k/2)+.4*k,c-w,X,6*Math.min(1,k/2)+.4*k,c+w);if(k){const a=o+(k-1)*2;if(sx>0)I.push(a,a+1,a+2,a+1,a+3,a+2);else I.push(a,a+2,a+1,a+1,a+2,a+3)}}};ext(-1);ext(1);
-    const G1=new THREE.BufferGeometry();G1.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));G1.setIndex(I);const m=mk(0,'uniform float uLev;varying vec3 vWp;varying float vDep,vAge;void main(){vec3 p=position;p.y+=uLev;vDep=1.;vAge=9.;vWp=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}');const q=new THREE.Mesh(G1,m);q.frustumCulled=false;g.add(q);g.userData.river=m}
+    const G1=new THREE.BufferGeometry();G1.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));G1.setIndex(I);const m=mk(0,'uniform float uLev;varying vec3 vWp;varying float vDep,vAge;void main(){vec3 p=position;p.y+=uLev;vDep=1.;vAge=9.;vWp=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}');const q=new THREE.Mesh(G1,m);q.frustumCulled=false;q.renderOrder=1;g.add(q);g.userData.river=m}
   // árvíz: minden pont tudja, mikor ér oda a víz
   {const p=[],A=[],Gd=[],I=[],id=new Map(),st=low?2:1,ar=(i,j,k)=>G.f[(Math.min(FH-1,j)*FW+Math.min(FW-1,i))*4+k];const V=(i,j)=>{const k=j*9999+i;if(!id.has(k)){id.set(k,p.length/3);const x=X0+i*GC,z=Z0+j*GC;p.push(x,0,z);const g=[0,1,2].map(k=>{let m=255;for(let b=-1;b<1;b++)for(let a=-1;a<1;a++)m=Math.min(m,ar(Math.max(0,i+a),Math.max(0,j+b),k));return m>250?9999:m/250});A.push(...g);Gd.push(height(x,z))}return id.get(k)};
     for(let j=0;j<nz;j+=st)for(let i=0;i<nx;i+=st){let ok=false;for(let b=-1;b<=st&&!ok;b++)for(let a=-1;a<=st;a++)for(let k=0;k<3;k++)if(ar(Math.max(0,i+a),Math.max(0,j+b),k)<=250)ok=true;if(!ok)continue;const a=V(i,j),b=V(i+st,j),c=V(i,j+st),d=V(i+st,j+st);I.push(a,c,b,b,c,d)}

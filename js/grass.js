@@ -6,7 +6,7 @@ import {L,GA,coverMat} from './land.js';
 import {clamp} from './util.js';
 const E=176,N=640,CH=14;
 // szintek: [szálköz m, belső és külső távolság m, szálszélesség m]; távolabb ritkább és szélesebb szálak
-const LV=[[.095,0,13,.012],[.125,10.5,27,.0165],[.21,22,52,.029],[.39,43,98,.054],[.76,82,172,.10]];
+const LV=[[.095,0,13,.012],[.112,10.5,27,.0165],[.19,22,52,.029],[.35,43,98,.054],[.70,82,172,.10]];
 const MASKS=new Set();
 export function grassMask(x,z,R,dens,hf,ok){const n=96,D=new Uint8Array(n*n*4);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=x+((i+.5)/n*2-1)*R,Z=z+((j+.5)/n*2-1)*R,k=(j*n+i)*4,d=Math.hypot(X-x,Z-z)/R,e=clamp((1-d)*7);D[k+3]=255*clamp(e*ok(X,Z)*dens+(1-e)*.92);D[k]=255*clamp((1+(hf-1)*e)/3)}
   const t=new THREE.DataTexture(D,n,n);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;const o=new THREE.Object3D();o.userData.gm={x,z,R,t};MASKS.add(o);Grass.dirty=true;return o}
@@ -21,8 +21,8 @@ const VERT=`{float lv=aI.z;vec4 q=uLv4[int(lv+.5)];vec2 cell=aI.xy+aS.xy;uvec2 h
  else{float t=aS.w,a=r2.y*6.2832,gu=textureLod(uNoise,p*.0085-uTime*vec2(.031,.012),0.).r,w=(gu-.30)*1.25*uWind+.05*sin(uTime*2.6+r2.z*20.)*uWind;vec2 ld=vec2(cos(a),sin(a)),bd=normalize(ld*(.35+.5*r2.w)+vec2(.92,.38)*w*1.6+1e-4);float bn=.30+.45*r2.w+abs(w)*.8;
   vec3 b=vec3(p.x,d.x-.015,p.y);vec2 vw=normalize(uCam.xz-p),sd=vec2(-vw.y,vw.x);sd=normalize(mix(sd,vec2(-ld.y,ld.x),.38));
   // vadvirág: a szál közepe kiszélesedik, a virág a csúcs alatt ül; érett gabonánál kalász
-  float ripe=smoothstep(1.35,1.9,d.a)*uGold,fl=step(r2.x,.022*uFl)*step(d.a,1.35)*step(.45,pat)*(1.-uSnow);float wd=q.w*(1.-.28*t)*(1.+.5*r2.z);if(aS.w>.3&&aS.w<.8){wd*=1.+ripe*.9;}
-  b.xz+=bd*bn*H*t*t;b.y+=H*t*(1.-.32*bn*t)*(1.+fl*.25);b.xz+=sd*aS.z*wd*.5*(fl>.5?(t<.3?.5:2.2*step(t,.9)):1.);transformed=b;
+  float ripe=smoothstep(1.35,1.9,d.a)*uGold,fl=step(r2.x,.030*uFl)*step(d.a,1.35)*step(.50,pat)*(1.-uSnow)*step(D,95.);if(fl>.5)t=t<.3?0.:t<.9?.80:1.;float wd=q.w*(1.-.28*t)*(1.+.5*r2.z);if(aS.w>.3&&aS.w<.8){wd*=1.+ripe*.9;}
+  b.xz+=bd*bn*H*t*t;b.y+=H*t*(1.-.32*bn*t)*(1.+fl*.30);b.xz+=sd*aS.z*(fl>.5?(t<.3?wd*.25:.016+D*.00035):wd*.5);transformed=b;
   vec3 g=c.rgb*c.rgb;float l=dot(g,vec3(.33));vec3 tip=mix(g*vec3(1.10,1.16,.86),vec3(l)*vec3(1.75,1.52,.72),.18+.42*r2.z*r2.z);g=mix(g*.80,tip,t);g=mix(g,vec3(.50,.36,.14)*(.7+.5*r2.z),ripe*(.35+.5*t));
   if(fl>.5&&t>.3){float k=r2.z;g=k<.38?vec3(.78,.76,.68):k<.62?vec3(.74,.56,.07):k<.80?vec3(.62,.07,.04):vec3(.20,.20,.55);}
   g=mix(g,vec3(.52,.47,.36),uSnow*.75);vB=g*(.86+.28*r2.w);vT=t;vGn=normalize(vec3(-bd.x*bn*t+sd.x*aS.z*.45,1.,-bd.y*bn*t+sd.y*aS.z*.45));}}`;
