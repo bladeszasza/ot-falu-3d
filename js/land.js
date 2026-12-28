@@ -31,10 +31,10 @@ function masks(low){const w=low?2048:4096,h=w/2,k=w/O.W,mk=()=>{const c=document
   const D=mk();D.strokeStyle='#fff';D.lineWidth=low?12:9;for(const p of M.canal){P(D,p);D.stroke()}
   const o=new Uint8Array(w*h*4);[A,C,B,D].forEach((c,n)=>{const d=c.getImageData(0,0,w,h).data;for(let i=0;i<w*h;i++)o[i*4+n]=d[i*4]});
   const t=new THREE.DataTexture(o,w,h);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=2;t.needsUpdate=true;return t}
-const DATA=`uniform vec3 uClear;uniform float uM,uF,uA,uBig,uRoad,uTown,uWood,uCan,uGold,uFall,uWindT;uniform sampler2D uMask,uRank,uSdf,uGrass,uWave;uniform vec3 uV[7];uniform vec4 uHole;uniform float uHoleR;varying float vK,vY;varying vec3 vNw;
+const DATA=`uniform vec3 uClear;uniform float uM,uF,uA,uBig,uRoad,uTown,uWood,uCan,uGold,uFall,uWindT;uniform sampler2D uMask,uRank,uSdf,uWave;uniform vec3 uV[7];uniform vec4 uHole;uniform float uHoleR;varying float vK,vY;varying vec3 vNw;
 float hs(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y);}
-float gPool,gBare,gCan;vec2 gN;uniform sampler2D uCanopy;
-vec3 crop(float h,vec3 n){vec3 g1=vec3(.135,.195,.050),g2=vec3(.20,.245,.075),au=vec3(.46,.33,.125),st=vec3(.40,.32,.17),br=vec3(.165,.112,.068);vec3 c;if(h<.38)c=mix(g2,au,uGold);else if(h<.56)c=mix(g1,g1*1.25,n.r);else if(h<.70)c=mix(g2,st,uGold);else if(h<.86)c=br;else c=vec3(.17,.20,.075);return mix(c,mix(br,st,step(.5,fract(h*7.3))),uFall*step(.25,fract(h*13.7)));}
+float gPool,gBare,gCan,gGr,gGh;vec2 gN,gCr;uniform sampler2D uCanopy;
+vec3 crop(float h,vec3 n){vec3 g1=vec3(.135,.195,.050),g2=vec3(.20,.245,.075),au=vec3(.46,.33,.125),st=vec3(.40,.32,.17),br=vec3(.165,.112,.068);vec3 c;if(h<.38){c=mix(g2,au,uGold);gCr=vec2(1.,mix(1.1,2.1,uGold));}else if(h<.56){c=mix(g1,g1*1.25,n.r);gCr=vec2(.9,.75);}else if(h<.70){c=mix(g2,st,uGold);gCr=vec2(.8,mix(1.,.32,uGold));}else if(h<.86){c=br;gCr=vec2(.03,.4);}else{c=vec3(.17,.20,.075);gCr=vec2(.9,.8);}gCr.x*=1.-.75*uFall*step(.25,fract(h*13.7));return mix(c,mix(br,st,step(.5,fract(h*7.3))),uFall*step(.25,fract(h*13.7)));}
 vec3 fields(vec2 p,vec3 n){float px=max(length(dFdx(p)),length(dFdy(p)));float R=mix(760.,1300.,uBig);vec2 q=p/R,ip=floor(q);float bd=9.,sd=9.;vec2 id=ip;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=ip+vec2(i,j);vec2 c=o+.5+.72*(vec2(hs(o),hs(o+17.3))-.5);float d=length((q-c)*vec2(1.,1.15));if(d<bd){sd=bd;bd=d;id=o;}else if(d<sd)sd=d;}
   float a=hs(id+3.7)*3.14159,c0=cos(a),s0=sin(a);vec2 r=vec2(c0*p.x+s0*p.y,-s0*p.x+c0*p.y);
   vec2 gs=vec2(13.+9.*hs(id+5.),210.+140.*hs(id+6.));vec2 s1=r/gs;float h1=hs(floor(s1)+id*31.);vec3 A=crop(h1,n),Am=crop(hs(id+9.),n)*.5+vec3(.24,.215,.09)*.5;float ea=smoothstep(.12,.55,px/gs.x);
@@ -43,31 +43,55 @@ vec3 fields(vec2 p,vec3 n){float px=max(length(dFdx(p)),length(dFdy(p)));float R
   float row=sin(r.x*7.5)*.5+.5;float k=1.-smoothstep(.06,.24,px);vec3 c=mix(A,B,uBig);c*=1.+(row-.5)*.30*k;float bor=smoothstep(.012,.0,(sd-bd)-px/R*.4);return mix(c,vec3(.17,.20,.08),bor*.75);}
 vec3 gcol(vec2 p,vec3 N,float y){vec2 uv=(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${O.H}.);vec2 ed=min(uv,1.-uv);float ins=smoothstep(0.,.02,min(ed.x,ed.y));
   vec4 mk=texture2D(uMask,uv)*ins;vec3 rk=mix(vec3(.9,.45,.75),texture2D(uRank,uv).rgb,ins);
-  vec3 n0=texture2D(uNoise,p*.00021).rgb,n1=((texture2D(uNoise,p*.0031).rgb+texture2D(uNoise,vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8)*.00117+.37).rgb)*.5-.5)*1.35+.5,n2=texture2D(uNoise,p*.031).rgb,n3=texture2D(uNoise,p*.27).rgb;float dc=distance(vWp,uCam);
+  vec3 n0=texture2D(uNoise,p*.00021).rgb,n1=((texture2D(uNoise,p*.0031).rgb+texture2D(uNoise,vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8)*.00117+.37).rgb)*.5-.5)*1.35+.5,n2=texture2D(uNoise,p*.031).rgb,n3=texture2D(uNoise,p*.27).rgb;
+#ifdef COVER
+float dc=1e6;
+#else
+float dc=distance(vWp,uCam);
+#endif
   rk.g=mix(rk.g,n0.r*.7+.2-smoothstep(30.,60.,y)*.4,1.-ins);
   vec3 mead=mix(vec3(.150,.200,.062),vec3(.235,.235,.090),clamp(n1.r*.7+n0.g*.6-.15,0.,1.));mead=mix(mead,vec3(.36,.30,.14),clamp(uGold*.55+(n1.g-.5)*.5,0.,1.)*.75);mead=mix(mead,vec3(.26,.21,.115),uFall*.6);
-  vec3 c=mead;gBare=0.;
+  vec3 c=mead;gBare=0.;gGr=1.;gGh=.72+.65*n1.b;
   float Cl=uClear.z>1.?smoothstep(uClear.z*.9,uClear.z*1.05,distance(p,uClear.xy)+(n1.g-.5)*60.):1.;float F=1.-smoothstep(uF-.05,uF+.05,rk.g+(n1.g-.5)*.16);F*=Cl;vec4 cp=mix(texture2D(uCanopy,p*.0062),texture2D(uCanopy,vec2(p.x*.77-p.y*.64,p.x*.64+p.y*.77)*.0071+.4),smoothstep(.45,.55,n1.b));vec3 fc=mix(vec3(.060,.092,.028),vec3(.150,.175,.055),n1.b*.35+cp.b*.65);fc=mix(fc,mix(vec3(.30,.17,.045),vec3(.23,.19,.06),cp.b),uFall*.8);fc*=.22+1.15*cp.a;gCan=0.;
-  float A=1.-smoothstep(uA-.03,uA+.03,rk.b+(n1.r-.5)*.07);A*=Cl;float V=0.;for(int i=0;i<7;i++){float d=distance(p,uV[i].xy);V=max(V,1.-smoothstep(uV[i].z*.72,uV[i].z*1.12+1.,d+(n1.r-.5)*uV[i].z*.6));}A*=1.-smoothstep(.35,.55,V+(n2.g-.5)*.25);c=mix(c,fc,F*(1.-A));gCan=F*(1.-A);if(A>.01)c=mix(c,fields(p,n1)*(.86+.28*n2.r),A);
-  float M=1.-smoothstep(uM-.05,uM+.05,rk.r+(n1.g-.5)*.22);M*=Cl;vec3 mc=mix(vec3(.155,.165,.062),vec3(.26,.235,.115),n1.r*.6+n2.g*.4);mc=mix(mc,vec3(.30,.235,.125),uFall*.6+uGold*.2);c=mix(c,mc,M);
-  gPool=M*smoothstep(.66,.70,n1.b*.75+n0.r*.18+(n2.r-.5)*.06+(uM-rk.r)*.55-.04)*(1.-A);
-  c=mix(c,fc*1.05,mk.b*uWood);gCan=max(gCan*(1.-M),mk.b*uWood);gN=(cp.rg-.5)*2.;
-  float tw=max(V*smoothstep(.2,.5,mk.g),smoothstep(.2,.5,mk.g)*uTown);float pg=smoothstep(.505,.54,mk.g),ph=clamp((mk.g-.55)/.43,0.,1.);vec3 gr=mix(vec3(.145,.195,.062),vec3(.21,.225,.085),n2.g);vec3 yard=mix(mix(gr,vec3(.33,.27,.175),smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.8),mix(gr,mix(mix(mix(vec3(.105,.165,.05),vec3(.20,.145,.09),smoothstep(.28,.36,ph)),vec3(.175,.225,.075),smoothstep(.5,.58,ph)),vec3(.27,.25,.115),smoothstep(.76,.84,ph)),.75),pg);yard*=mix(1.,.86+.28*step(.5,fract(dot(p,vec2(.61,.35)))),pg*(1.-smoothstep(.45,.55,ph))*(1.-smoothstep(100.,300.,dc)));c=mix(c,yard,tw*.9);gCan*=1.-tw;gPool*=1.-tw;
-  float rd=smoothstep(.12,.5,mk.r)*uRoad;vec3 rc=mix(vec3(.40,.325,.215),vec3(.20,.20,.20),smoothstep(.6,1.,uTown)*smoothstep(.2,.8,mk.r));c=mix(c,rc*(.86+.3*n2.r),clamp(rd*(1.-F*.5*(1.-A)),0.,1.));gBare=max(rd,tw*.4);
-  c=mix(c,vec3(.05,.085,.085),smoothstep(.2,.7,mk.a)*uCan);gPool=max(gPool,smoothstep(.45,.8,mk.a)*uCan);
+  float A=1.-smoothstep(uA-.03,uA+.03,rk.b+(n1.r-.5)*.07);A*=Cl;float V=0.;for(int i=0;i<7;i++){float d=distance(p,uV[i].xy);V=max(V,1.-smoothstep(uV[i].z*.72,uV[i].z*1.12+1.,d+(n1.r-.5)*uV[i].z*.6));}A*=1.-smoothstep(.35,.55,V+(n2.g-.5)*.25);
+#ifdef COVER
+  float ca=0.;
+#else
+  float ca=smoothstep(170.,800.,dc);
+#endif
+  // közelről az erdő alja látszik (a fák külön állnak), messziről a lombtakaró
+  float Fn=F*ca;c=mix(c,c*vec3(.74,.80,.68),(F-Fn)*(1.-A)*(.45+.55*n1.r));c=mix(c,fc,Fn*(1.-A));gCan=Fn*(1.-A);gGr=mix(gGr,.80,F*(1.-A));if(A>.01){c=mix(c,fields(p,n1)*(.86+.28*n2.r),A);gGr=mix(gGr,gCr.x,A);gGh=mix(gGh,gCr.y,A);}
+  float M=1.-smoothstep(uM-.05,uM+.05,rk.r+(n1.g-.5)*.22);M*=Cl;vec3 mc=mix(vec3(.155,.165,.062),vec3(.26,.235,.115),n1.r*.6+n2.g*.4);mc=mix(mc,vec3(.30,.235,.125),uFall*.6+uGold*.2);c=mix(c,mc,M);gGh=mix(gGh,1.9,M);
+  gPool=M*smoothstep(.66,.70,n1.b*.75+n0.r*.18+(n2.r-.5)*.06+(uM-rk.r)*.55-.04)*(1.-A);gGr*=1.-gPool;gGr*=1.-.35*mk.b*uWood;
+  c=mix(c,c*vec3(.74,.80,.68),mk.b*uWood*(1.-ca));c=mix(c,fc*1.05,mk.b*uWood*ca);gCan=max(gCan*(1.-M),mk.b*uWood*ca);gN=(cp.rg-.5)*2.;
+  float tw=max(V*smoothstep(.2,.5,mk.g),smoothstep(.2,.5,mk.g)*uTown);float pg=smoothstep(.505,.54,mk.g),ph=clamp((mk.g-.55)/.43,0.,1.);vec3 gr=mix(vec3(.145,.195,.062),vec3(.21,.225,.085),n2.g);vec3 yard=mix(mix(gr,vec3(.33,.27,.175),smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.8),mix(gr,mix(mix(mix(vec3(.105,.165,.05),vec3(.20,.145,.09),smoothstep(.28,.36,ph)),vec3(.175,.225,.075),smoothstep(.5,.58,ph)),vec3(.27,.25,.115),smoothstep(.76,.84,ph)),.75),pg);yard*=mix(1.,.86+.28*step(.5,fract(dot(p,vec2(.61,.35)))),pg*(1.-smoothstep(.45,.55,ph))*(1.-smoothstep(100.,300.,dc)));c=mix(c,yard,tw*.9);gCan*=1.-tw;gPool*=1.-tw;gGr=mix(gGr,(1.-smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.95)*(1.-.45*pg*step(ph,.36)),tw);gGh=mix(gGh,.55,tw);
+  float rd=smoothstep(.12,.5,mk.r)*uRoad;vec3 rc=mix(vec3(.40,.325,.215),vec3(.20,.20,.20),smoothstep(.6,1.,uTown)*smoothstep(.2,.8,mk.r));c=mix(c,rc*(.86+.3*n2.r),clamp(rd*(1.-F*.5*(1.-A)),0.,1.));gBare=max(rd,tw*.4);gGr*=1.-smoothstep(.12,.55,rd);
+  c=mix(c,vec3(.05,.085,.085),smoothstep(.2,.7,mk.a)*uCan);gPool=max(gPool,smoothstep(.45,.8,mk.a)*uCan);gGr*=1.-smoothstep(.15,.5,mk.a)*uCan;
   vec3 sd=(texture2D(uSdf,uv).rgb*255.-128.)*vec3(1.5,1.,.8);float s0=mix(400.,sd.r,ins),s1=mix(200.,sd.g,ins),s=min(s0,min(s1*2.2,sd.b*3.+20.));float hy=y-uLv;
   float sand=(1.-smoothstep(5.,22.,s0+(n1.r-.5)*26.))*smoothstep(-.4,.1,.75-abs(hy-.35));vec3 sc=mix(vec3(.42,.36,.245),vec3(.33,.27,.175),n2.r);c=mix(c,sc,clamp(sand,0.,1.));
-  c=mix(c,vec3(.135,.110,.070),(1.-smoothstep(.02,.40,hy))*(1.-smoothstep(30.,90.,s)));gBare=max(gBare,sand);
-  float st=smoothstep(.955,.80,N.y+(n2.g-.5)*.10);c=mix(c,mix(vec3(.46,.37,.225),vec3(.33,.25,.15),n2.r),st*(1.-smoothstep(16.,34.,y))*.9);gBare=max(gBare,st);
-  if(vK>.5){c=mix(mix(vec3(.155,.205,.065),vec3(.27,.255,.105),uGold*.6+n1.r*.4),vec3(.38,.32,.22),step(1.5,vK)*.7);gPool=0.;gCan=0.;gBare=step(1.5,vK)*.6;}
+  c=mix(c,vec3(.135,.110,.070),(1.-smoothstep(.02,.40,hy))*(1.-smoothstep(30.,90.,s)));gBare=max(gBare,sand);gGr*=(1.-smoothstep(.15,.75,sand))*smoothstep(.25,.75,hy);
+  float st=smoothstep(.955,.80,N.y+(n2.g-.5)*.10);c=mix(c,mix(vec3(.46,.37,.225),vec3(.33,.25,.15),n2.r),st*(1.-smoothstep(16.,34.,y))*.9);gBare=max(gBare,st);gGr*=1.-.7*st;
+  if(vK>.5){c=mix(mix(vec3(.155,.205,.065),vec3(.27,.255,.105),uGold*.6+n1.r*.4),vec3(.38,.32,.22),step(1.5,vK)*.7);gPool=0.;gCan=0.;gBare=step(1.5,vK)*.6;gGr=1.-gBare*1.4;gGh=.7;}
   c*=.80+.40*n2.b*.5+.20*n1.g;
-  if(dc<420.){float k=1.-smoothstep(60.,420.,dc);vec3 g1=texture2D(uGrass,p*.42).rgb,g2=texture2D(uGrass,p*.137+.3).rgb;vec3 n5=texture2D(uNoise,p*.112+.21).rgb;float gg=(g1.g*.65+g2.g*.35)*1.9;c*=mix(1.,mix(gg,.75+.5*n3.b+.15*n3.r,gBare),k*.9);float cl=smoothstep(.30,.72,n3.g*.5+n5.g*.5);c*=mix(vec3(1.),mix(vec3(.66,.72,.62),vec3(1.28,1.20,1.02),cl),k*(1.-gBare*.6));c=mix(c,vec3(.30,.255,.13),k*(1.-gBare)*.35*smoothstep(.60,.80,n5.r*.6+n3.b*.4));}
+  #ifndef COVER
+  // közelről: fűszálas, illetve göröngyös-kavicsos felület, látható ismétlődés nélkül
+  if(dc<340.){float k=1.-smoothstep(90.,340.,dc);vec4 g=notile(p*.31);vec3 n5=texture2D(uNoise,p*.087+.21).rgb;float tf=mix(g.r,texture2D(uGrass,p*.083).r,.35)*2.05,so=g.b*2.0;c*=mix(1.,mix(tf,so,gBare),k*.85);gH=mix(g.r,g.a,gBare)*k;
+    c*=mix(vec3(1.),mix(vec3(.80,.86,.76),vec3(1.16,1.10,.98),smoothstep(.25,.75,n5.g)),k*(1.-gBare*.7));c*=1.-uGa*gGr*.42*(1.-smoothstep(45.,120.,dc));}
+  #endif
   return c;}`;
-export function landMat(){const m=new THREE.MeshLambertMaterial();return patch(m,{key:'land',leaf:3,un:{...L,uLv:L.uLev},vpars:'attribute float aK;attribute float aB;uniform float uDike,uBreach;varying float vK,vY;varying vec3 vNw;',
-    vert:'vK=aK;vNw=normal;if(aK>.5){transformed.y-=(1.-uDike)*9.;transformed.y-=uBreach*7.*(1.-smoothstep(34.,62.,abs(aB)));}vY=position.y;',fpars:'uniform float uLv;'+DATA,
+// ismétlődés nélküli csempézés: a zaj dönti el, melyik eltolt példány látszik
+const NOTILE=`uniform sampler2D uGrass;uniform float uGa;float gH=0.;vec4 notile(vec2 x){float k=texture2D(uNoise,x*.043).r*9.,i=floor(k),f=smoothstep(.2,.8,k-i);vec2 a=sin(vec2(3.,7.)*i),b=sin(vec2(3.,7.)*(i+1.)),dx=dFdx(x),dy=dFdy(x);return mix(textureGrad(uGrass,x+a,dx,dy),textureGrad(uGrass,x+b,dx,dy),f);}`;
+// a fű ültetéséhez felülről lefényképezett talaj: szín + sűrűség, illetve magasság + fűmagasság
+export const coverMat=()=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.DoubleSide,defines:{COVER:1},uniforms:{...U,...L,uLv:L.uLev,uCc:{value:new THREE.Vector3()}},
+  vertexShader:'attribute float aK,aB;uniform float uDike,uBreach;uniform vec3 uCc;varying float vK,vY;varying vec3 vNw,vWp;void main(){vec3 p=position;vK=aK;vNw=normal;vY=p.y;if(aK>.5){p.y-=(1.-uDike)*9.;p.y-=uBreach*7.*(1.-smoothstep(34.,62.,abs(aB)));}vWp=p;gl_Position=vec4((p.xz-uCc.xy)/uCc.z,-p.y/400.,1.);}',
+  fragmentShader:`layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;uniform float uTime,uS,uSnow,uLv;uniform vec3 uCam;uniform sampler2D uNoise;varying vec3 vWp;`+DATA+`void main(){gN=vec2(0.);gCr=vec2(1.);vec3 c=gcol(vWp.xz,normalize(vNw),vWp.y);if(uHoleR>.5){vec2 q=vWp.xz-uHole.xy;float a=cos(uHole.w),s=sin(uHole.w);q=vec2(a*q.x-s*q.y,s*q.x+a*q.y);if(abs(q.x)<uHole.z+.3&&abs(q.y)<uHoleR+.3)gGr=0.;}o0=vec4(sqrt(clamp(c,0.,1.)),clamp(gGr,0.,1.));o1=vec4(vWp.y,0.,0.,clamp(gGh,0.,3.));}`});
+// van-e valódi fű a néző körül
+export const GA={value:0};
+export function landMat(){const m=new THREE.MeshLambertMaterial();return patch(m,{key:'land',leaf:3,un:{...L,uLv:L.uLev,uGa:GA},vpars:'attribute float aK;attribute float aB;uniform float uDike,uBreach;varying float vK,vY;varying vec3 vNw;',
+    vert:'vK=aK;vNw=normal;if(aK>.5){transformed.y-=(1.-uDike)*9.;transformed.y-=uBreach*7.*(1.-smoothstep(34.,62.,abs(aB)));}vY=position.y;',fpars:'uniform float uLv;'+NOTILE+DATA,
     frag:`if(uHoleR>.5){vec2 q=vWp.xz-uHole.xy;float c=cos(uHole.w),s=sin(uHole.w);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);if(abs(q.x)<uHole.z&&abs(q.y)<uHoleR)discard;}
 diffuseColor.rgb=gcol(vWp.xz,normalize(vNw),vWp.y);`,
-    nrm:'if(gCan>.01)normal=normalize(normal+(viewMatrix*vec4(gN.x,0.,gN.y,0.)).xyz*.9);',
+    nrm:'if(gH>.001){vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(gH)*r1+dFdy(gH)*r2)*.05);}if(gCan>.01)normal=normalize(normal+(viewMatrix*vec4(gN.x,0.,gN.y,0.)).xyz*.9);',
     post:`if(gPool>.01){vec3 v=normalize(uCam-vWp);vec2 w=(texture2D(uWave,vWp.xz*.05+uTime*.012).rg+texture2D(uWave,vWp.xz*.017-uTime*.006).rg-1.)*.10;vec3 n=normalize(vec3(w.x,1.,w.y));vec3 r=reflect(-v,n);r.y=abs(r.y);float f=.24+.62*pow(1.-max(dot(n,v),0.),3.);vec3 wc=vec3(.030,.042,.034)*(.3+uHor);outgoingLight=mix(outgoingLight,mix(mix(wc,mix(skyc(r),uHor*.9,.5),f)+uSunC*pow(max(dot(r,uSunD),0.),260.)*1.2,vec3(.72,.80,.88)*(.25+uHor*.8),uSnow*.8),gPool);}`})}
 // részletesebb terep a közeli jelenetek helyén: [x,z,sugár]
 let LV=null;
@@ -88,7 +112,7 @@ export function terrain(low,T){const g=new THREE.Group();L.uRank.value=ranks();L
   // távolra 80 m-es rács, csak a partvonal mentén finomabb
   const FL=new Uint8Array(nx*nz/4);for(let j=0;j<nz/2;j++)for(let i=0;i<nx/2;i++){const x=X0+(i+.5)*GC*2,z=Z0+(j+.5)*GC*2,d=Math.min(Math.abs(shore(x,z,0)),Math.abs(shore(x,z,1)));FL[j*nx/2+i]=d<62?4:d<120||Math.abs(shore(x,z,2))<50?2:1}
   const CK=[];for(let cj=0;cj<nz;cj+=32)for(let ci=0;ci<nx;ci+=32)CK.push([part(ci,cj,1,(a,b)=>LV[b*nx+a]),part(ci/2,cj/2,2,(a,b)=>FL[b*nx/2+a],true),X0+(ci+16)*GC,Z0+(cj+16)*GC]);
-  g.userData.tick=c=>{const R=low?1100:1700;for(const[a,b,x,z]of CK){const far=Math.hypot(Math.max(0,Math.abs(c.x-x)-640),c.y*1.1,Math.max(0,Math.abs(c.z-z)-640))>R;a.visible=!far;b.visible=far}};
+  g.userData.CK=CK;g.userData.tick=c=>{const R=low?1100:1700;for(const[a,b,x,z]of CK){const far=Math.hypot(Math.max(0,Math.abs(c.x-x)-640),c.y*1.1,Math.max(0,Math.abs(c.z-z)-640))>R;a.visible=!far;b.visible=far}};
   // távoli dombok a kidolgozott rész körül
   {const p=[],n=[],I=[],W=121,Hh=89,s=400,ox=-24000,oz=-17600,y=(x,z)=>{const e=Math.max(Math.abs(x)/(O.W/2),Math.abs(z)/(O.H/2));return farH(x,z)-(e<1?6:0)};for(let j=0;j<Hh;j++)for(let i=0;i<W;i++){const x=ox+i*s,z=oz+j*s;p.push(x,y(x,z),z);const a=farH(x-s,z)-farH(x+s,z),b=farH(x,z-s)-farH(x,z+s),l=Math.hypot(a,2*s,b);n.push(a/l,2*s/l,b/l)}
     for(let j=0;j<Hh-1;j++)for(let i=0;i<W-1;i++){const x=ox+i*s,z=oz+j*s;if(x>=X0+s&&x+s<=-X0-s&&z>=Z0+s&&z+s<=-Z0-s)continue;const k=j*W+i;I.push(k,k+W,k+1,k+1,k+W,k+W+1)}
@@ -96,7 +120,7 @@ export function terrain(low,T){const g=new THREE.Group();L.uRank.value=ranks();L
   // a látóhatárig tartó síkság: a kép ne érjen véget egy sarokban
   {const p=[],n=[],I=[],N=128,X=24000,Z=17600;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,c=Math.cos(a),s=Math.sin(a),r=Math.min(X/Math.max(1e-6,Math.abs(c)),Z/Math.max(1e-6,Math.abs(s))),h=farH(c*r*.999,s*r*.999);[[r*.985,h-3],[r*1.5,h*.8+20],[r*2.2,h*.5+45],[95000,30]].forEach(([q,y])=>{p.push(c*q,y,s*q);n.push(0,1,0)});if(i)for(let j=0;j<3;j++){const k=(i-1)*4+j,l=i*4+j;I.push(k,l,k+1,k+1,l,l+1)}}
     const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Float32Array(p),3));q.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n),3));q.setIndex(I);const f=new THREE.Mesh(q,m);f.frustumCulled=false;g.add(f)}
-  g.add(dike(m));return g}
+  const dk=dike(m);g.add(dk);g.userData.dike=dk;return g}
 export const BREACH=xz(47.7396,18.3208);
 export const DIKE=[];
 // a töltés: vázlatos vonal a bal parton, a parttól kb. 75 m-re (1897-1901 után)
