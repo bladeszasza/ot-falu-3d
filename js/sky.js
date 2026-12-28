@@ -8,9 +8,9 @@ const KEY=[
  {a:-12,zen:'#0b1730',hor:'#2a3550',sun:'#000000',hs:'#56699a',hg:'#24242a',hi:.9,glow:0},
  {a:-3,zen:'#2a3f6e',hor:'#b07a6a',sun:'#7a3a1e',hs:'#8492b8',hg:'#40352e',hi:1.1,glow:1.1},
  {a:3,zen:'#4a6fa6',hor:'#f0b584',sun:'#ff8d4a',hs:'#aab4cc',hg:'#6a5844',hi:1.25,glow:1.5},
- {a:12,zen:'#4d84bf',hor:'#e4d6c4',sun:'#ffc383',hs:'#bdcbe0',hg:'#837258',hi:1.45,glow:1.05},
- {a:28,zen:'#3f80c2',hor:'#bed5e6',sun:'#ffe3b8',hs:'#c8d9ec',hg:'#8a7e62',hi:1.6,glow:.6},
- {a:62,zen:'#3675bc',hor:'#c0d6e4',sun:'#fff3dc',hs:'#d0e0f0',hg:'#90866a',hi:1.7,glow:.4}].map(k=>({...k,zen:C(k.zen),hor:C(k.hor),sun:C(k.sun),hs:C(k.hs),hg:C(k.hg)}));
+ {a:12,zen:'#4d84bf',hor:'#d6c8b6',sun:'#ffc383',hs:'#bdcbe0',hg:'#837258',hi:1.45,glow:1.05},
+ {a:28,zen:'#3f80c2',hor:'#b6cddf',sun:'#ffe3b8',hs:'#c8d9ec',hg:'#8a7e62',hi:1.6,glow:.6},
+ {a:62,zen:'#3675bc',hor:'#b8d0e0',sun:'#fff3dc',hs:'#d0e0f0',hg:'#90866a',hi:1.7,glow:.4}].map(k=>({...k,zen:C(k.zen),hor:C(k.hor),sun:C(k.sun),hs:C(k.hs),hg:C(k.hg)}));
 export class Sky{constructor(scene,shadow){this.u={stars:{value:0}};this.tx=new Map();this.small=shadow<2048;
   this.dome=new THREE.Mesh(new THREE.SphereGeometry(1,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{...U,...this.u},vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position*1000.,1.);gl_Position=p.xyww;}',
     fragmentShader:`${HAZE}${CLOUDS}uniform float uTime,stars;uniform sampler2D uNoise;varying vec3 d;
