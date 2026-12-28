@@ -65,7 +65,7 @@ fort:[66.5,82,C=>{const s=new Sc(C,AT.fort),B=s.B,h=5.6,R=86,st=[1.0,.96,.88],tr
      for(const x of[-42,42])B.at(x,0,-R+1.2,0,()=>{B.t(st,()=>B.box('ash',-2.6,y0,-2.4,2.6,8,2.6));roof(B,'tile',{L:5.2,W:5,h:8,r:2.3,ov:.45,th:.12,t:tr,hip:.92})});
      B.at(R-3.2,0,-R+3.2,0,()=>{B.t(st,()=>B.lathe('ash',0,0,[[4.2,y0],[4.2,8.4],[4.45,8.45],[4.45,8.7]],18));B.t(tr,()=>B.lathe('tile',0,0,[[4.8,8.6],[0,11.8]],18))});
      });
-   const bld=(x,z,L,W,hh,rr,ry=0)=>B.at(x,0,z,ry,()=>{walls(B,'plaster',{L,W,h:hh,r:rr,t:[.98,.92,.80],w:0,base:.7,bt:[.72,.36,.28],y0});roof(B,'tile',{L,W,h:hh,r:rr,ov:.5,th:.1,t:tr,q:.3});for(let i=0;i<L/7;i++)win(B,side(L,W,'s'),-L/2+4+i*7,1.6,.8,1,{q:.3})});
+   const bld=(x,z,L,W,hh,rr,ry=0)=>B.at(x,0,z,ry,()=>{walls(B,'plaster',{L,W,h:hh,r:rr,t:[.98,.92,.80],w:0,base:.7,bt:[.72,.36,.28],y0});roof(B,'tile',{L,W,h:hh,r:rr,ov:.5,th:.1,t:tr,q:.3});for(let i=0;i<L/7;i++)win(B,side(L,W,'s'),-L/2+4+i*7,1.6,.8,1,{q:.3,gl:0})});
    for(const q of[-1,1])for(let i=0;i<4;i++){bld(q*46,-68+i*12.4,56,8,3.2,2.2);bld(q*46,31+i*12.4,56,8,3.2,2.2)}bld(0,-6,30,24,5.2,4.6);bld(-40,-2,24,15,4.6,3.4);bld(38,-4,30,11,4.4,2.8);bld(38,12,26,8,3.6,2.4);bld(-42,15,30,9,3.6,2.4);
    B.t([.70,.66,.58],()=>{B.box('earth',-3.6,.02,-R,3.6,.09,R);B.box('earth',-R,.02,-26.5,R,.08,-20);B.box('earth',-R,.02,20,R,.08,26)})});
   s.fx([SMOKE(-40,9,-50,1.3),SMOKE(48,8,38,1.3),SMOKE(30,9,-8,1.6)]);const sh=(x,z,q,o)=>B.at(x,-.25,z,q,()=>P.sajka(B,{L:19,flag:[.7,.16,.13],cab:[.70,.2,.16],...o}));sh(-24,205,.05,{});sh(22,214,.12,{sail:false});sh(95,240,-.06,{});
@@ -265,5 +265,5 @@ export class Scenes{constructor(C){this.C=C;this.m={};this.g=new THREE.Group();t
     this.C.L.uHoleR.value=hole?hole[3]:0;if(hole)this.C.L.uHole.value.set(hole[0],hole[1],hole[2],hole[4])}}
 export const WIN=Object.fromEntries(Object.entries(S).map(([k,v])=>[k,[v[0],v[1]]]));
 // égő és összedőlő házak füstje, pora: csak ott, ahol az adattábla tüzet vagy rengést ír
-export function disasters(C,list){const L=[],r=rng(31);for(const h of list){if(h.e>9000)continue;const[x,z]=h.p,y=ground(x,z);if(h.k===2){L.push({x,y:y+2,z,r:2.4,n:C.low?3:9,s0:C.low?5:3.4,s1:17,up:27,life:9,wind:[22,-9],col:'#8b837b',a:.62,S:[h.e-.4,h.e+7]});L.push({x,y:y+1.1,z,r:3.0,n:C.low?6:14,s0:C.low?3.0:2.7,s1:1.3,up:3.4,life:1.3,a:.8,fire:1,S:[h.e-.6,h.e+3.4]})}else if(h.k===4)L.push({x,y:y+1,z,r:3,n:4,s0:3,s1:13,up:7,life:5,wind:[5,2],col:'#b8a786',a:.45,S:[h.e-.2,h.e+4]})}return puffs(C.T,L)}
+export function disasters(C,list){const L=[],r=rng(31);for(const h of list){if(h.e>9000)continue;const[x,z]=h.p,y=ground(x,z);if(h.k===2){L.push({x,y:y+2,z,r:2.4,n:C.low?3:9,s0:C.low?5:3.4,s1:17,up:27,life:9,wind:[22,-9],col:'#8b837b',a:.62,S:[h.e-.4,h.e+7]});L.push({x,y:y+1.1,z,r:2.7,n:C.low?5:10,s0:C.low?2.3:2.0,s1:.9,up:3.0,life:1.3,a:.62,fire:1,S:[h.e-.6,h.e+3.4]})}else if(h.k===4)L.push({x,y:y+1,z,r:3,n:4,s0:3,s1:13,up:7,life:5,wind:[5,2],col:'#b8a786',a:.45,S:[h.e-.2,h.e+4]})}return puffs(C.T,L)}
 void oldw;void linen;void iron;void DIKE;void billboards;void plots;
