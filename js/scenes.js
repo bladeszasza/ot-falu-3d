@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {Builder} from './builder.js';
 import {ground,DIKE,BREACH,dikeAt,shoreZ,GA} from './land.js';
-import {SPOTS,shore} from './geo.js';
+import {SPOTS,HOLD,shore} from './geo.js';
 import {Folk,prep} from './folk.js';
 import {trees,scatter,billboards} from './plants.js';
 import {puffs,birds,rapids} from './fx.js';
@@ -13,19 +13,21 @@ import {toS} from './time.js';
 import {rng,lerp} from './util.js';
 import * as P from './props.js';
 const PI=Math.PI,{cos,sin,abs}=Math,{wood,oldw,linen,iron}=P;
-export const AT={neo:[-1924,462],rez:[-4560,-640],fort:[-6667,93],camp:[3240,-190],avar:[4150,60],pit:[-1924,462],hal:[3880,338],r1303:[6230,-385],old:[-760,470],beke:[3560,300],uj:[262,770],ch:[-4650,-557],mill:[6260,-128],utca:[195,640],jeg:[195,640],iza99:[-4740,-568],iza47:[-4740,-568],viz:[195,640],epit:[262,770],ma:[690,735],gat:[690,1100],rom:[3960,62],viza:[-4600,198],jegviza:[6800,-350],bal:[6235,-203],kereszt:[-4447,-863],part:[300,1228],vis:[-4650,-557]};
-SPOTS.push([...AT.neo,150,130],[...AT.rez,70,0],[...AT.fort,170,150],[...AT.avar,90,62],[...AT.hal,70,40],[...AT.r1303,50,0],[...AT.old,80,0],[...AT.beke,110,95],[...AT.uj,50,27],[...AT.ch,70,0],[...AT.mill,60,34],[...AT.utca,90,0],[...AT.iza99,80,0],[...AT.ma,80,40],[...AT.gat,60,26],[...AT.rom,60,0],[...AT.part,62,0],[...AT.viza,46,30],[...AT.bal,24,24],[...AT.kereszt,26,30],[6238,-122,1,48]);
-class Sc{constructor(C,at){this.C=C;[this.X,this.Z]=at;this.B=new Builder(6);this.H=new Builder(6);this.g=new THREE.Group();this.o=new THREE.Group();this.o.position.set(this.X,0,this.Z);this.g.add(this.o);this.f=[];this.an=[];this.p=[];this.n=[];this.y=(x,z)=>ground(x+this.X,z+this.Z);this.r=rng(Math.abs(at[0]*7+at[1])|0)}
+export const AT={neo:[-1924,462],rez:[-4560,-640],fort:[-6667,93],camp:[3240,-190],avar:[4150,60],pit:[-1924,462],hal:[3880,338],r1303:[6312,-192,3.36],old:[-760,470],beke:[3560,300],uj:[262,770],ch:[-4650,-557],mill:[6260,-128],utca:[500.6,771.2,-1.326],jeg:[500.6,771.2,-1.326],iza99:[-4740,-568],iza47:[-4740,-568],viz:[500.6,771.2,-1.326],epit:[-482.6,206.3,-.649],ma:[690,735],gat:[690,1021],rom:[3960,62],viza:[-4600,198],jegviza:[6800,-350],bal:[6235,-203],kereszt:[-4447,-863],part:[300,1228],vis:[-4650,-557]};
+SPOTS.push([...AT.neo,150,130],[...AT.rez,70,0],[...AT.fort,170,150],[...AT.avar,90,62],[...AT.hal,70,40],[AT.r1303[0],AT.r1303[1],74,0],[...AT.old,80,0],[...AT.beke,110,95],[...AT.uj,50,27],[...AT.ch,70,0],[...AT.mill,60,34],[AT.utca[0],AT.utca[1],90,0],[AT.epit[0],AT.epit[1],40,0],[...AT.iza99,80,0],[...AT.ma,80,40],[...AT.gat,60,26],[...AT.rom,60,0],[...AT.part,62,0],[...AT.viza,46,30],[...AT.bal,24,24],[...AT.kereszt,26,30],[6238,-122,1,48]);
+HOLD.push([...AT.uj,24,218],[...AT.bal,20,264],[...AT.mill,30,323],[6238,-122,36,323],[AT.epit[0],AT.epit[1],12,373.5]);
+// a harmadik szám elfordítja a jelenetet: a pati utcaképek a régi főutcán, az 1967-es építkezés a három járás építette utcában áll
+class Sc{constructor(C,at){this.C=C;[this.X,this.Z,this.q=0]=at;const qc=Math.cos(this.q),qs=Math.sin(this.q);this.rt=(x,z)=>[x*qc+z*qs,z*qc-x*qs];this.w=(x,z)=>{const p=this.rt(x,z);return[p[0]+this.X,p[1]+this.Z]};this.lo=(x,z)=>{x-=this.X;z-=this.Z;return[x*qc-z*qs,z*qc+x*qs]};this.fo=L=>this.q?L.map(([k,x,z,a,...e])=>{if(e[2]?.path)e[2]={...e[2],path:e[2].path.map(p=>this.rt(...p))};return[k,...this.rt(x,z),a+this.q,...e]}):L;this.B=new Builder(6);this.H=new Builder(6);this.g=new THREE.Group();this.o=new THREE.Group();this.o.position.set(this.X,0,this.Z);this.o.rotation.y=this.q;this.g.add(this.o);this.f=[];this.an=[];this.p=[];this.n=[];this.y=(x,z)=>ground(...this.w(x,z));this.r=rng(Math.abs(at[0]*7+at[1])|0)}
   at(x,z,ry,f,dy=0,B=this.B){return B.at(x,this.y(x,z)+dy,z,ry,()=>f(B))}
   mesh(B,m,d,cast=true){if(!B.i.length)return;const q=new THREE.Mesh(B.geo(),m);q.castShadow=cast;q.receiveShadow=true;if(d)q.customDepthMaterial=d;this.o.add(q);return q}
-  folk(L){const F=new Folk(L,this.C.low?.55:1,this.X,this.Z);this.f.push(F);this.g.add(F.g)}
-  trees(L){this.g.add(trees(L.map(t=>[t[0],t[1]+this.X,t[2]+this.Z,t[3]]),{seed:L.length+3}))}
-  tufts(n,R,ok,o={}){if(GA.on&&o.ok2)ok=o.ok2;this.g.add(scatter(o.kind||'tuft',this.X+(o.x||0),this.Z+(o.z||0),R,n,(x,z)=>ok?ok(x-this.X,z-this.Z):1,o))}
-  fx(L){this.p.push(...L.map(e=>({...e,x:e.x+this.X,z:e.z+this.Z,y:e.y+(e.Y!=null?0:this.y(e.x,e.z))})))}
-  tag(x,z,h,key,c){this.n.push({p:[x+this.X,this.y(x,z)+h,z+this.Z],key,c})}
+  folk(L){const F=new Folk(this.fo(L),this.C.low?.55:1,this.X,this.Z);this.f.push(F);this.g.add(F.g)}
+  trees(L){this.g.add(trees(L.map(t=>[t[0],...this.w(t[1],t[2]),t[3]]),{seed:L.length+3}))}
+  tufts(n,R,ok,o={}){if(GA.on&&o.ok2)ok=o.ok2;this.g.add(scatter(o.kind||'tuft',...this.w(o.x||0,o.z||0),R,n,(x,z)=>ok?ok(...this.lo(x,z)):1,o))}
+  fx(L){this.p.push(...L.map(e=>({...e,x:this.w(e.x,e.z)[0],z:this.w(e.x,e.z)[1],y:e.y+(e.Y!=null?0:this.y(e.x,e.z))})))}
+  tag(x,z,h,key,c){const p=this.w(x,z);this.n.push({p:[p[0],this.y(x,z)+h,p[1]],key,c})}
   end(){const M=this.C.M;this.mesh(this.B,M.solid,M.solidD);const h=this.mesh(this.H,M.ghost,null,false);if(h){h.renderOrder=3;h.receiveShadow=false}if(this.p.length)this.g.add(puffs(this.C.T,this.p));return this}
   // mozgó fogat: állatok, kocsis és szekér ugyanazon az úton. w: az úton haladó állat adatai a Folk-ban
-  wagon(path,{v=.9,load='hay',t=0,team='lo',who='paraszt',c=['#7a4f33','#5f3d2a'],tint='#efe6d2'}={}){const L=path.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-path[i][0],p[1]-path[i][1]),0),F=new Folk([[team,0,0,0,1,c[0],{path,v,loop:1,t,lat:.62}],[team,0,0,0,1,c[1],{path,v,loop:1,t,lat:-.62}],[who,0,0,0,1,tint,{path,v,loop:1,t:Math.max(0,t-.6/L),lat:1.9}]],this.C.low?.55:1,this.X,this.Z);this.f.push(F);this.g.add(F.g);
+  wagon(path,{v=.9,load='hay',t=0,team='lo',who='paraszt',c=['#7a4f33','#5f3d2a'],tint='#efe6d2'}={}){path=path.map(p=>this.rt(...p));const L=path.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-path[i][0],p[1]-path[i][1]),0),F=new Folk([[team,0,0,0,1,c[0],{path,v,loop:1,t,lat:.62}],[team,0,0,0,1,c[1],{path,v,loop:1,t,lat:-.62}],[who,0,0,0,1,tint,{path,v,loop:1,t:Math.max(0,t-.6/L),lat:1.9}]],this.C.low?.55:1,this.X,this.Z);this.f.push(F);this.g.add(F.g);
     const B=new Builder(6);P.cart(B,{load});const m=new THREE.Mesh(B.geo(),this.C.M.solid);m.castShadow=m.receiveShadow=true;m.customDepthMaterial=this.C.M.solidD;m.frustumCulled=false;this.g.add(m);const w=F.w[0];this.an.push(()=>{const a=Folk.on(w,w.s-3.7),b=Folk.on(w,w.s-2.2);m.visible=w.s>4;m.position.set(a[0],ground(a[0],a[1])+.02,a[1]);m.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);m.rotation.order='YXZ';m.rotation.z=Math.atan2(ground(b[0],b[1])-ground(a[0],a[1]),1.5)})}
   tick(dt){for(const f of this.f)f.tick(dt);this.anim?.(dt);for(const f of this.an)f(dt)}}
 const FIRE=(x,z,s=1,S)=>[{x,y:.15,z,r:.18*s,n:9,s0:.55*s,s1:.15*s,up:1.0*s,life:.9,a:.9,fire:1,S},{x,y:.7*s,z,r:.1,n:9,s0:.5*s,s1:2.6*s,up:6*s,life:7,wind:[2.4,.8],col:'#9a9690',a:.34,S}];
@@ -221,7 +223,7 @@ jeg:[267.2,279,C=>{const s=new Sc(C,AT.jeg),B=s.B,r=rng(9),lv=()=>6.9;const F=ne
   const m=s.mesh(F,C.M.solid,C.M.solidD),B2=new Builder(4);B2.at(3,0,2,1.5,()=>P.ladik(B2,7));B2.at(-3,0,26,1.2,()=>P.ladik(B2,6.6));const b=s.mesh(B2,C.M.solid,C.M.solidD);const base=s.y(0,0);
   s.folk([['parp',3.1,-.2,.1,1,'#efe6d2',{Y:0}],['assz2',2.9,1.6,.1,.95,'#3b3040',{Y:0,w:.8}],['asszony',3.2,3.0,.1,.95,'#5d3a3c',{Y:0,w:.6}],['lany',2.8,3.8,.1,.64,'#7a4a44',{Y:0}],['part',-2.3,24.4,.3,1,'#d9ceb8',{Y:0}],['parp',-3.6,27.6,.3,1,'#d9ceb8',{Y:0}]]);const f=s.f[0].g;
   s.vis=S=>{const l=C.L.uFl.value.y,w=l>.02?Math.min(8.05,base+Math.min(1.3,(l-.02)*7)):-50,v=l>.03&&S<278;m.visible=b.visible=f.visible=v;m.position.y=w+.02;b.position.y=w-.12;f.position.y=w+.02};s.vis(0);s.tag(-14,2,7,'ice','i');return s}],
-gat77:[277,300,C=>{const s=new Sc(C,[300,1140]),B=s.B;const Q=(x)=>dikeAt(s.X+x)[1]-s.Z;s.B.t([.66,.62,.54],()=>B.surf('earth',(u,v)=>{const x=lerp(-70,46,u),k=1-Math.pow(Math.abs(v*2-1),1.35),e=1-Math.pow(Math.max(0,(u-.86)/.14),1.2),z=Q(x)+(v-.5)*22;return[x,s.y(x,z)-.3+k*4.2*e+.12*sin(u*170+v*9)*k+.09*sin(v*31+u*60),z]},90,16,{uv:[37,5],flip:true}));for(const[x,o,q]of[[52,-3,2.9],[62,3,3.0],[38,-12,.2]])s.at(x,Q(x)+o,q,B=>P.cart(B,{load:'earth'}));P.pit(B,58,s.y(58,Q(58)-14),Q(58)-14,3,0);
+gat77:[277,300,C=>{const s=new Sc(C,POS.gat77),B=s.B;const Q=(x)=>dikeAt(s.X+x)[1]-s.Z;s.B.t([.66,.62,.54],()=>B.surf('earth',(u,v)=>{const x=lerp(-70,46,u),k=1-Math.pow(Math.abs(v*2-1),1.35),e=1-Math.pow(Math.max(0,(u-.86)/.14),1.2),z=Q(x)+(v-.5)*22;return[x,s.y(x,z)-.3+k*4.2*e+.12*sin(u*170+v*9)*k+.09*sin(v*31+u*60),z]},90,16,{uv:[37,5],flip:true}));for(const[x,o,q]of[[52,-3,2.9],[62,3,3.0],[38,-12,.2]])s.at(x,Q(x)+o,q,B=>P.cart(B,{load:'earth'}));P.pit(B,58,s.y(58,Q(58)-14),Q(58)-14,3,0);
   s.folk([['paras',47,Q(47)-1,-1.6,1,'#e9dfca',{w:.5}],['paras',49,Q(49)+2.4,-1.8,1,'#efe6d2',{w:.5}],['paras',56,Q(56)-11,.8,1,'#e0d6c0',{w:.6}],['part',44,Q(44)+4,-1.4,1,'#e9dfca'],['parz',0,0,0,1,'#e6dcc6',{path:[[57,Q(57)-10],[52,Q(52)-6],[45,Q(45)-2]],v:.9}],['lo',57,Q(57)-2.2,-1.3,1,'#7a4f33'],['lo',67,Q(67)+3.6,-1.3,1,'#5f3d2a'],['parp',41,Q(41)-6,1.4,1.02,'#2a2c33']]);s.tag(20,Q(20),6,'dike77','i');s.tufts(2400,40,(x,z)=>Math.abs(z-Q(x))>12?.8:0,{x:40,z:-10});return s}],
 iza99:[291.5,303,C=>{const s=new Sc(C,AT.iza99),B=s.B;const L=[];for(let i=0;i<9;i++){const x=-14+i*2.1,z=1.6+sin(i)*.4;L.push([i%3?'paraszt':'asszony',x,z,i%2?1.3:-1.6,1,i%2?'#e6dcc6':'#7d5a52',{w:.2}]);s.at(x+.5,z+.5,0,B=>B.t([.55,.50,.44],()=>B.lathe('wood',0,0,[[.12,.55],[.16,.85],[.14,.84]],10)))}s.at(8,-3.4,.4,B=>P.cart(B,{load:'goods'}));s.at(-20,5,.1,B=>P.well(B));
   s.at(4,5.2,.3,B=>{B.t([.55,.40,.30],()=>{B.box('wood',-.6,0,-.3,.6,1.7,.3,{bev:.02});B.box('wood',1.2,.0,-.4,2.4,.5,.4,{bev:.02})});B.t([.92,.88,.80],()=>B.ball('cloth',1.8,.62,0,.6,.2,.42,10))});
@@ -254,7 +256,7 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(...p)=>g.add(sin
   // pati gőzszivattyú-telep, 1897
   a(B=>{walls(B,'brick',{L:15,W:9,h:5.4,r:3,t:[1.05,.98,.92],w:0,base:.8});roof(B,'tile',{L:15,W:9,h:5.4,r:3,ov:.4,t:[.95,.85,.8]});for(let i=0;i<4;i++)win(B,side(15,9,'s'),-5.2+i*3.5,1.4,1.3,2.4,{t:[.9,.9,.86]});door(B,15,9,'f',0,1.8,2.8);B.with({w:0,o:.5,tint:[1,.92,.86]},()=>B.lathe('brick',-10,0,[[1.5,-.5],[1.4,2.5],[1.05,3],[.72,21],[.86,21.2],[.86,21.8],[.6,21.8]],12))},2818,284,-.89,1897,9999,'pit','#ffffff');
   return g}
-const POS={reng:AT.ch,gat77:[300,1140],breach:BREACH,virtg:[2790,-330]};
+const POS={reng:AT.ch,gat77:[300,1032],breach:BREACH,virtg:[2790,-330]};
 export class Scenes{constructor(C){this.C=C;this.m={};this.g=new THREE.Group();this.tags=[]}
   has(k){return!!S[k]}
   pos(k){return AT[k]||POS[k]}

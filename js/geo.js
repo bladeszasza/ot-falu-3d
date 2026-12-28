@@ -7,13 +7,15 @@ export const xz=(lat,lon)=>[(lon-O.lon)*MX,(O.lat-lat)*MY];
 // a falvak helye: régi mag és mai; SPOTS: a közeli jelenetek helye [x,z,sugár,üresen hagyott sugár]
 export const SITE={pat:[307,634],pat0:[-760,470],patK:[-1924,470],iza:[-4750,-560],rad:[6330,-160],virt:[2470,-890],zit:[3940,-10]};
 export const SPOTS=[];
+// HOLD: a jelenetek kellékei közé csak később épülhet ház: [x, z, sugár, meddig (S)]
+export const HOLD=[];
 export const GW=513,GH=257,GC=40,WW=2048,WH=1024,WC=10,FW=512,FH=256;
-export const G={h:null,w:null,f:null,far:null,map:null};
+export const G={h:null,w:null,f:null,far:null,map:null,b:null};
 const bin=async u=>new Int16Array(await(await get(u)).arrayBuffer()),get=async u=>{const r=await fetch(new URL('../data/'+u,import.meta.url));if(!r.ok)throw Error(u+' '+r.status);return r};
 // a PNG képpontjai változatlanul kellenek, ezért színkezelés nélkül olvassuk
 async function rgb(u,w,h){const b=await createImageBitmap(await(await get(u)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);return x.getImageData(0,0,w,h).data}
-export async function loadGeo(tick=()=>{}){let n=0;const t=p=>p.then(v=>(tick(++n/5),v));const[h,far,w,f,map]=await Promise.all([t(bin('height.bin')),t(bin('far.bin')),t(rgb('water.png',WW,WH)),t(rgb('flood.png',FW,FH)),t(get('map.json').then(r=>r.json()))]);
-  G.h=Float32Array.from(h,v=>v/50);G.far=Float32Array.from(far,v=>v/20);G.w=w;G.f=f;G.map=map}
+export async function loadGeo(tick=()=>{}){let n=0;const t=p=>p.then(v=>(tick(++n/6),v));const[h,far,w,f,map,b]=await Promise.all([t(bin('height.bin')),t(bin('far.bin')),t(rgb('water.png',WW,WH)),t(rgb('flood.png',FW,FH)),t(get('map.json').then(r=>r.json())),t(get('houses.json').then(r=>r.json()))]);
+  G.h=Float32Array.from(h,v=>v/50);G.far=Float32Array.from(far,v=>v/20);G.w=w;G.f=f;G.map=map;G.b=b}
 function samp(A,W,H,c,x,z,ch,n){const u=clamp((x+O.W/2)/c-.5,0,W-1.001),v=clamp((z+O.H/2)/c-.5,0,H-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=(j*W+i)*n+ch;return lerp(lerp(A[k],A[k+n],a),lerp(A[k+W*n],A[k+W*n+n],a),b)}
 // távolság a parttól méterben: belül negatív. k: 0 Duna, 1 régi Zsitva és a virti tó, 2 holtágak
 export const shore=(x,z,k=0)=>(samp(G.w,WW,WH,WC,x,z,k,4)-128)*[1.5,1,.8][k];

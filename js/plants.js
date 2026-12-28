@@ -4,6 +4,7 @@ import {U,patch,depthMat,HAZE,CLOUDSH} from './materials.js';
 import {L,GA,rank,ground,SITE,SPOTS,shoreZ} from './land.js';
 import {grassMask} from './grass.js';
 import {O,G,shore,height} from './geo.js';
+import {plots,taken} from './plots.js';
 import {rng,lerp,clamp,noise2,smooth} from './util.js';
 import {KIND,KN,CELL,CELLS,REED,buildTree,leafTex} from './trees.js';
 export{KN};
@@ -92,9 +93,14 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
   n=Math.round(26000*q);while(n-->0){const[x,z]=pick();if(!free(x,z,3)||Math.abs(x)>10200||Math.abs(z)>5080)continue;const k=rank(x,z);if(k[0]>.62)continue;const b=r()<.9;l.push([b?'reed':'willow',x+(r()-.5)*20,z,b?.8+r()*.8:.5+r()*.5,5])}
   // mai erdőfoltok
   const W=G.map.wood.map(p=>{let a=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){a+=p[j]*p[i+1]-p[i]*p[j+1];x0=Math.min(x0,p[i]);x1=Math.max(x1,p[i]);z0=Math.min(z0,p[i+1]);z1=Math.max(z1,p[i+1])}return{p,a:Math.abs(a/2),x0,x1,z0,z1}}),A=W.reduce((s,w)=>s+w.a,0);
-  for(const w of W){let m=Math.min(2600,Math.round(w.a/A*15000*q));while(m-->0){const x=lerp(w.x0,w.x1,r()),z=lerp(w.z0,w.z1,r());if(!inPoly(w.p,x,z)||!free(x,z,4)||Math.abs(x)>10200||Math.abs(z)>5080)continue;l.push([r()<.55?'poplar':r()<.6?'oak':'willow',x,z,.65+r()*.45,1])}}
+  for(const w of W){let m=Math.min(2600,Math.round(w.a/A*15000*q));while(m-->0){const x=lerp(w.x0,w.x1,r()),z=lerp(w.z0,w.z1,r());if(!inPoly(w.p,x,z)||!free(x,z,4)||taken(x,z,3)||Math.abs(x)>10200||Math.abs(z)>5080)continue;l.push([r()<.55?'poplar':r()<.6?'oak':'willow',x,z,.65+r()*.45,1])}}
   // kerti fák a falvakban
-  for(const s of S){let m=Math.round(620*q);while(m-->0){const a=r()*6.283,d=760*Math.sqrt(r()),x=s[0]+Math.cos(a)*d,z=s[1]+Math.sin(a)*d;if(free(x,z,14))l.push([r()<.7?'fruit':r()<.6?'oak':'lomb',x,z,.65+r()*.45,4])}}
+  const kert=(x,z)=>{const k=r()<.76?'fruit':r()<.45?'oak':'lomb';if(free(x,z,14)&&!taken(x,z,k==='fruit'?2.4:4.2))l.push([k,x,z,k==='fruit'?.65+r()*.45:.5+r()*.4,4])};
+  for(const n in SITE){if(!G.b.v[n]){const s=SITE[n];let m=Math.round(260*q);while(m-->0){const a=r()*6.283,d=520*Math.sqrt(r());kert(s[0]+Math.cos(a)*d,s[1]+Math.sin(a)*d)}continue}
+    // a telek hátsó felében, a kertben
+    for(const p of plots(n)){let m=1+4.2*q+r();while(m-->1){const[x,z,ry]=p.q,b=15+r()*48,o=(r()-.5)*19,c=Math.cos(ry),s=-Math.sin(ry);kert(x-c*b-s*o,z-s*b+c*o)}}
+  // a patincei fürdőtelep és a hétvégi házak fái: a légifotón ligetes, a fák helye szabad
+  const liget=(x,z)=>{if(free(x,z,9)&&!taken(x,z,3.4))l.push([r()<.55?'lomb':r()<.6?'oak':'fruit',x,z,.55+r()*.5,1])};let m=Math.round(560*q);while(m-->0)liget(1290+r()*520,-655+r()*840);for(let i=0;i<G.b.w.length;i+=5)if(r()<.8*q+.1){const a=r()*6.283,d=7+r()*11;liget(G.b.w[i]/10+Math.cos(a)*d,G.b.w[i+1]/10+Math.sin(a)*d)}}
   return billboards(l)}
 // közeli fák a jelenetekben: [fajta,x,z,méret]
 const col=new THREE.Color();

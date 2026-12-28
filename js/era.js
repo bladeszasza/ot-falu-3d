@@ -4,7 +4,7 @@ import {track,toS} from './time.js';
 import {V} from './data.js';
 import {plots} from './plots.js';
 // a lakott rész közepe és sugara az első n telek alapján
-const MC={};export const core=(v,n)=>{n=Math.max(1,Math.round(n));const m=MC[v]||(MC[v]=new Map());if(m.has(n))return m.get(n);const p=plots(v).slice(0,n);let r;if(!p.length)r=null;else{let x=0,z=0;for(const q of p){x+=q[0];z+=q[1]}x/=p.length;z/=p.length;const d=p.map(q=>Math.hypot(q[0]-x,q[1]-z)).sort((a,b)=>a-b);r=[x,z,(d[Math.floor(d.length*.9)]||0)+58]}m.set(n,r);return r};
+const MC={};export const core=(v,n)=>{n=Math.max(1,Math.round(n));const m=MC[v]||(MC[v]=new Map());if(m.has(n))return m.get(n);const O=plots(v).filter(q=>!q.f||q.t0<0||n<30&&q.t1),p=(O.length<n?plots(v):O).slice(0,n);let r;if(!p.length)r=null;else{let x=0,z=0;for(const q of p){x+=q[0];z+=q[1]}x/=p.length;z/=p.length;const d=p.map(q=>Math.hypot(q[0]-x,q[1]-z)).sort((a,b)=>a-b);r=[x,z,(d[Math.floor(d.length*.9)]||0)+58]}m.set(n,r);return r};
 import {at} from './data.js';
 const T={uM:track([[-7000,.40],[1000,.38],[1700,.36],[1875,.32],[1900,.22],[1930,.10],[1966,.05],[2026,.04]]),
   uF:track([[-7000,.66],[-5200,.64],[-2000,.58],[170,.50],[1000,.50],[1500,.36],[1650,.46],[1760,.32],[1850,.22],[1900,.14],[1960,.06],[2026,.04]]),

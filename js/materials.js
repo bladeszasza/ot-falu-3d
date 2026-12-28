@@ -57,9 +57,9 @@ export function patch(m,{inst=false,layer=false,key='',vpars='',vert='',fpars=''
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,un);
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
 uniform float uTime,uS,uWind,uMag;uniform vec3 uCam;varying vec3 vWp;varying float vChar,vMud;
-${layer?'attribute vec2 aL;attribute vec4 aC;varying vec2 vU;varying float vPt;flat varying float vL;\n#ifdef INST\nattribute vec4 aT;attribute vec3 aP;varying vec3 vPc;varying float vHy;\n#endif':''}
+${layer?'attribute vec2 aL;attribute vec4 aC;varying vec2 vU;varying float vPt;flat varying float vL;\n#ifdef INST\nattribute vec4 aT,aP;varying vec3 vPc;varying float vHy;flat varying float vRf;\n#endif':''}
 ${vpars}`).replace('#include <begin_vertex>',`#include <begin_vertex>
-${layer?`vU=uv;vL=aL.x;vPt=aL.y;${inst?'vPc=aP;vHy=position.y;':''}`:''}${layer?LIFE:'vChar=0.;vMud=0.;'}
+${layer?`vU=uv;vL=aL.x;vPt=aL.y;${inst?'vPc=aP.xyz;vRf=aP.w;vHy=position.y;':''}`:''}${layer?LIFE:'vChar=0.;vMud=0.;'}
 ${vert}`).replace('#include <project_vertex>',`#include <project_vertex>
 {vec4 w=vec4(transformed,1.);
 #ifdef USE_INSTANCING
@@ -68,18 +68,20 @@ w=instanceMatrix*w;
 vWp=(modelMatrix*w).xyz;}`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
 uniform float uTime,uS,uSnow;uniform vec3 uCam;uniform sampler2D uNoise;varying vec3 vWp;varying float vChar,vMud;float gSh=1.;
-${layer?`uniform highp sampler2DArray uArr;varying vec2 vU;varying float vPt;flat varying float vL;${LMG}\n#ifdef INST\nvarying vec3 vPc;varying float vHy;\n#endif`:''}
+${layer?`uniform highp sampler2DArray uArr;varying vec2 vU;varying float vPt;flat varying float vL;${LMG}\n#ifdef INST\nvarying vec3 vPc;varying float vHy;flat varying float vRf;\n#endif`:''}
 ${HAZE}${CLOUDSH}${fpars}`).replace('#include <lights_fragment_begin>',LIGHTS).replace('#include <shadowmap_pars_fragment>',SUNSH).replace('#include <map_fragment>',`#include <map_fragment>
-${layer?`{int L=int(vL+.5);vec4 t=texture(uArr,vec3(vU*LM[L],float(L)));diffuseColor.rgb*=t.rgb;
+${layer?`{int L=int(vL+.5);vec4 t=texture(uArr,vec3(vU*LM[L],float(L)));diffuseColor.rgb*=t.rgb;float rf=vPt>9.?floor(vPt-9.5):0.;
 #ifdef INST
-diffuseColor.rgb*=mix(vec3(1.),vPc,vPt);
+if(vPt<9.)diffuseColor.rgb*=mix(vec3(1.),vPc,vPt);rf=max(rf,vRf);
 #endif
+// mai tetők színe házanként: narancs, téglavörös, sötétszürke, világosszürke, barna
+if(rf>.5&&L==${LID.tile}){float g=dot(t.rgb,vec3(.42,.40,.18));diffuseColor.rgb=rf<1.5?t.rgb*vec3(1.08,.98,.92):rf<2.5?mix(t.rgb,vec3(g),.12)*vec3(.80,.62,.58):rf<3.5?vec3(g)*vec3(.40,.42,.46):rf<4.5?vec3(g)*vec3(1.30,1.32,1.30):mix(t.rgb,vec3(g),.35)*vec3(.66,.56,.48);}
 }`:''}`).replace('#include <color_fragment>',`#include <color_fragment>
 ${layer?`{float n=texture2D(uNoise,vWp.xz*.11+vWp.y*.07).r;diffuseColor.rgb*=.86+.28*n;
 
 #ifdef INST
 // felfröccsenő sár és nedvesség a fal alján, esőcsíkok az eresz alatt
-if(vPt>.5){float dn=texture2D(uNoise,vec2(vWp.x+vWp.z,vWp.y*.35)*.33).g,st=texture2D(uNoise,vec2((vWp.x+vWp.z)*.9,vWp.y*.05)).b;diffuseColor.rgb*=mix(vec3(1.),vec3(.60,.52,.42),clamp(smoothstep(.95,.05,vHy+(dn-.5)*1.1)*.62+(st-.45)*.16,0.,.7));}
+if(vPt>.5&&vPt<9.){float dn=texture2D(uNoise,vec2(vWp.x+vWp.z,vWp.y*.35)*.33).g,st=texture2D(uNoise,vec2((vWp.x+vWp.z)*.9,vWp.y*.05)).b;diffuseColor.rgb*=mix(vec3(1.),vec3(.60,.52,.42),clamp(smoothstep(.95,.05,vHy+(dn-.5)*1.1)*.62+(st-.45)*.16,0.,.7));}
 #endif
 
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.052,.045,.040)*(.5+1.1*n),vChar*(.50+.42*smoothstep(.2,.6,n)));

@@ -287,9 +287,29 @@ Az összehasonlító nézet és a házak száma ezekből az adatokból készül 
 | 2001 | 490 | 1589 | 738 | 304 | Radvány része |
 | 2011 | 509 | 1643 | 725 | 285 | |
 | 2021 | 527 | 1781 | 711 | 309 | |
+| 2026, a térképről számolva | 250 ház | 711 ház | 279 ház | 153 ház | 47 ház |
 
 Dunaradvány számai a 19. század közepétől 1990-ig Virtet is magukban foglalják, ezért esik vissza a szám 1991-re. Zsitvatő ma Dunaradványhoz tartozik, külön száma nincs.
 Források: [hu.wiki: Pat][whu_pat], [Izsa][whu_iza], [Dunaradvány][whu_rad], [Virt][whu_virt], [Zsitvatő][whu_zs]; [sk.wiki: Iža][wsk_iza]; [Borovszky][bk7]; [Szlovák Statisztikai Hivatal](https://slovak.statistics.sk/).
+
+### A mai falvak: házak a valódi helyükön
+
+A 2026-os állapot az OpenStreetMap épületeiből készült (`tools/bake-houses.mjs`, letöltve 2026 decemberében). Név, lakcím és házszám nincs a fájlban.
+
+**Amit a térkép ad:** az épületek alaprajza és helye, az utcák, a temetők, a pályák és a dunai töltés vonala.
+
+**Mit számolunk háznak?** Telkenként az utcáról nézve első épületet, ha legalább 46 m², és nem középület, gazdasági épület vagy tömbház. Ami mögötte áll, az melléképület. A fürdőtelep és a szőlőhegy hajlékai hétvégi házak, ezek nincsenek benne a falvak számában. Ez a mi szabályunk, nem hivatalos adat: a népszámlálás házszáma eltérhet tőle.
+
+**Tömbházak:** Izsán, Virten és Dunaradványon vannak, Paton és Zsitvatőn nincs egy sem (helyi közlés, a légi felvétel is ezt mutatja). A szintek számát a 2023-as szlovák légi felvételen az árnyékok hosszából becsültük, a tetők formáját és színét szemre olvastuk le (© GKÚ, NLC, CC BY 4.0). A családi házak tetőszíne véletlenszerű, nem a valódi.
+
+**Amit nem tudunk, és ezért saját rekonstrukció:**
+
+- Melyik mai telken állt ház a korábbi századokban. Az oldal a feltételezett régi magtól, a templomtól és a régi főutcától kifelé népesíti be a mai telkeket, annyi házzal, amennyit a táblázat az adott évre mond.
+- Az 1960-as évek előtti házak helye a telken: az utcavonalra, oromfallal az utca felé kerültek, mert ez volt a szokás. Az alaprajzuk nem a mai házé.
+- Mikor épült egy-egy mai ház. A régi házak 1967 és 2008 között, véletlenszerű sorrendben cserélődnek ki a maiakra.
+- A tömbházak, középületek, csarnokok, hétvégi házak és sírok kora. Fokozatosan jelennek meg: a tömbök és középületek 1978-tól, a csarnokok 1962 és 1988, a hétvégi házak 1968 és 2018 között.
+- A töltés 1901-es vonala. Az oldal végig a mai töltés vonalát mutatja.
+- A fák helye. Csak annyi igaz belőlük, hogy házra, útra, temetőre és pályára nem kerül fa.
 
 ---
 
@@ -478,8 +498,9 @@ Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk melle
 
 ## 14. Az oldalhoz használt nyílt adatok
 
-- **OpenStreetMap** (folyók, tavak, utak, belterületek, folyamkilométerek): © OpenStreetMap közreműködői, [ODbL](https://www.openstreetmap.org/copyright).
+- **OpenStreetMap** (folyók, tavak, utak, belterületek, folyamkilométerek, épületek, temetők, pályák, töltés): © OpenStreetMap közreműködői, [ODbL](https://www.openstreetmap.org/copyright).
 - **Terrain Tiles** (AWS Open Data, Mapzen/Tilezen): a magasság alapja, erősen simítva. Forrásadat: SRTM (NASA/USGS) és EU-DEM (az Európai Unió Copernicus-programja). [Részletek](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+- **Szlovák légi felvétel, 2023** (© GKÚ, NLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): csak megnéztük. Innen való a nagyobb épületek szintszáma, tetőformája és tetőszíne, és néhány látnivaló helye. A kép maga nincs az oldalon.
 - Múzeumi, levéltári vagy weboldali képet, térképet, alaprajzot nem vettünk át. Minden kép saját rajz vagy modell.
 
 [op_hist]: https://www.obecpatince.sk/obec-2/historia-1/

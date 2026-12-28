@@ -5,7 +5,7 @@ import {toS,toY} from './time.js';
 import {t,yr,nf} from './i18n.js';
 import {icon,path} from './icons.js';
 import {gl} from './ui.js';
-const S0=toS(1040),S1=392,HM=540;
+const S0=toS(1040),S1=392,HM=720;
 const NOW={pat:527,iza:1781,rad:711,virt:309};
 const T1={h1828:{pat:'17',virt:'29'},h1907:{iza:'367',rad:'188'},l65:{pat:'99',iza:'273'},pmax:{iza:2363,rad:1514},pnow:NOW};
 export const count=(v,y)=>{const a=at(V[v].houses,y)||{v:0,ex:null},b=v==='pat'?at(V.pat.old,y)||{v:0}:{v:0};if(v==='pat'&&y<1762)return y>1759?{v:Math.max(a.v,b.v),ex:null}:b;return a};

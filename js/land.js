@@ -27,8 +27,10 @@ function masks(low){const w=low?2048:4096,h=w/2,k=w/O.W,mk=()=>{const c=document
   B.fillStyle='#fff';for(const p of M.wood){P(B,p,1);B.fill()}const all=Object.values(M.vill).flatMap(v=>typeof v[0]==='number'?[v]:v);
   const C=mk();C.fillStyle='#fff';C.fillStyle='#808080';for(const p of[...M.town,...all]){P(C,p,1);C.fill()}
   // telkek: a szín értéke a telek fajtája (kert, gyümölcsös, udvar)
-  const rr=rng(5);for(const n of['pat0','patK','pat','iza','rad','virt','zit'])for(const[x,z,ry]of plots(n)){C.save();C.translate(x,z);C.rotate(-ry);const v=140+Math.floor(rr()*110);C.fillStyle=`rgb(${v},${v},${v})`;C.fillRect(-62,-9,56,18);C.fillStyle='#808080';C.fillRect(-9,-9,20,18);C.restore()}
-  const St=Object.values(M.streets).flat();A.strokeStyle='#777';A.lineWidth=low?11:7;for(const p of[...M.minor,...St]){P(A,p);A.stroke()}A.strokeStyle='#fff';A.lineWidth=low?13:9;for(const p of M.main){P(A,p);A.stroke()}
+  const rr=rng(5);for(const n of['pat0','patK','pat','iza','rad','virt','zit'])for(const p of plots(n)){const[x,z,ry]=p.q||p,o=p.q?-8:0;C.save();C.translate(x,z);C.rotate(-ry);const v=140+Math.floor(rr()*110);C.fillStyle=`rgb(${v},${v},${v})`;C.fillRect(-62+o,-9,56,18);C.fillStyle='#808080';C.fillRect(-9+o,-9,20-o,18);C.restore()}
+  // temetők, sportpályák
+  C.fillStyle='#808080';for(const v in G.b.cem)for(const p of G.b.cem[v]){P(C,p.map(q=>q/10),1);C.fill()}C.fillStyle='#d0d0d0';for(const[x,z,l,b,a]of G.b.pitch){C.save();C.translate(x/10,z/10);C.rotate(-a*Math.PI/1800);C.fillRect(-l/20,-b/20,l/10,b/10);C.restore()}
+  const St=Object.values(M.streets).flat();A.strokeStyle='#777';A.lineWidth=low?11:7;for(const p of[...M.minor,...St]){P(A,p);A.stroke()}A.lineWidth=low?8:4.5;for(const p of G.b.road){P(A,p.map(q=>q/10));A.stroke()}A.strokeStyle='#fff';A.lineWidth=low?13:9;for(const p of M.main){P(A,p);A.stroke()}
   const D=mk();D.strokeStyle='#fff';D.lineWidth=low?12:9;for(const p of M.canal){P(D,p);D.stroke()}
   const o=new Uint8Array(w*h*4);[A,C,B,D].forEach((c,n)=>{const d=c.getImageData(0,0,w,h).data;for(let i=0;i<w*h;i++)o[i*4+n]=d[i*4]});
   const t=new THREE.DataTexture(o,w,h);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=2;t.needsUpdate=true;return t}
@@ -67,7 +69,7 @@ float dc=far;
   gPool=M*smoothstep(.66,.70,n1.b*.75+n0.r*.18+(n2.r-.5)*.06+(uM-rk.r)*.55-.04)*(1.-A);gGr*=1.-gPool;gGr*=1.-.35*mk.b*uWood;
   c=mix(c,c*vec3(.74,.80,.68),mk.b*uWood*(1.-ca));c=mix(c,fc*1.05,mk.b*uWood*ca);gCan=max(gCan*(1.-M),mk.b*uWood*ca);gN=(cp.rg-.5)*2.;
   float tw=max(V*smoothstep(.2,.5,mk.g),smoothstep(.2,.5,mk.g)*uTown);float pg=smoothstep(.505,.54,mk.g),ph=clamp((mk.g-.55)/.43,0.,1.);vec3 gr=mix(vec3(.145,.195,.062),vec3(.21,.225,.085),n2.g);vec3 yard=mix(mix(gr,vec3(.33,.27,.175),smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.8),mix(gr,mix(mix(mix(vec3(.105,.165,.05),vec3(.20,.145,.09),smoothstep(.28,.36,ph)),vec3(.175,.225,.075),smoothstep(.5,.58,ph)),vec3(.27,.25,.115),smoothstep(.76,.84,ph)),.75),pg);yard*=mix(1.,.90+.18*smoothstep(.25,.75,abs(fract(dot(p,vec2(.61,.35))+n2.g*.35)*2.-1.)),pg*(1.-smoothstep(.29,.35,ph))*(1.-smoothstep(50.,160.,dc)));c=mix(c,yard,tw*.9);gCan*=1.-tw;gPool*=1.-tw;gGr=mix(gGr,(1.-smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.95)*(1.-.45*pg*step(ph,.36)),tw);gGh=mix(gGh,.55,tw);
-  float rd=smoothstep(.12,.5,mk.r)*uRoad;vec3 rc=mix(vec3(.40,.325,.215),vec3(.20,.20,.20),smoothstep(.6,1.,uTown)*smoothstep(.2,.8,mk.r));c=mix(c,rc*(.86+.3*n2.r),clamp(rd*(1.-F*.5*(1.-A)),0.,1.));gBare=max(rd,tw*.4);gGr*=1.-smoothstep(.12,.55,rd);
+  float rd=smoothstep(.12,.5,mk.r)*uRoad;vec3 rc=mix(vec3(.40,.325,.215),vec3(.20,.20,.20),mix(smoothstep(.92,.985,uTown),smoothstep(.6,1.,uTown),smoothstep(.55,.8,mk.r))*smoothstep(.14,.40,mk.r));c=mix(c,rc*(.86+.3*n2.r),clamp(rd*(1.-F*.5*(1.-A)),0.,1.));gBare=max(rd,tw*.4);gGr*=1.-smoothstep(.12,.55,rd);
   c=mix(c,vec3(.05,.085,.085),smoothstep(.2,.7,mk.a)*uCan);gPool=max(gPool,smoothstep(.45,.8,mk.a)*uCan);gGr*=1.-smoothstep(.15,.5,mk.a)*uCan;
   vec3 sd=(texture2D(uSdf,uv).rgb*255.-128.)*vec3(1.5,1.,.8);float s0=mix(400.,sd.r,ins),s1=mix(200.,sd.g,ins),s=min(s0,min(s1*2.2,sd.b*3.+20.));float hy=y-uLv;
   float sand=(1.-smoothstep(5.,22.,s0+(n1.r-.5)*26.))*smoothstep(-.4,.1,.75-abs(hy-.35));vec3 sc=mix(vec3(.42,.36,.245),vec3(.33,.27,.175),n2.r);c=mix(c,sc,clamp(sand,0.,1.));
@@ -125,8 +127,8 @@ export function terrain(low,T){const g=new THREE.Group();L.uRank.value=ranks();L
   const dk=dike(m);g.add(dk);g.userData.dike=dk;return g}
 export const BREACH=xz(47.7396,18.3208);
 export const DIKE=[];
-// a töltés: vázlatos vonal a bal parton, a parttól kb. 75 m-re (1897-1901 után)
-function dike(m){let P=[];for(let x=X0+60;x<=SITE.zit[0]-260;x+=40){let z=shoreZ(x)-40;let k=0;while(shore(x,z,0)<78&&k++<80)z-=4;P.push([x,z])}for(let q=0;q<10;q++)P=P.map((p,i)=>i&&i<P.length-1?[p[0],(P[i-1][1]+p[1]*2+P[i+1][1])/4]:p);DIKE.push(...P);const pr=[[-13,-1.6,1],[-3.2,1,1],[-1.6,1.02,2],[1.6,1.02,2],[3.2,1,1],[13,-1.6,1]],p=[],n=[],K=[],B=[],I=[];const HT=3.4;
+// a töltés: a mai vonal a bal parton, a töltéskoronán futó út alapján (OpenStreetMap). A századfordulós töltés pontos vonalát nem ismerjük
+function dike(m){let P=[];const T=G.b.dike;for(let x=X0+60,i=2;x<=T[T.length-2]/10;x+=40){while(i<T.length-2&&T[i]/10<x)i+=2;const a=T[i-2]/10,b=T[i]/10,p=T[i-1]/10,q=T[i+1]/10;let z=p+(q-p)*(x-a)/(b-a||1),k=0;while(shore(x,z,0)<40&&k++<80)z-=4;P.push([x,z])}for(let q=0;q<2;q++)P=P.map((p,i)=>i&&i<P.length-1?[p[0],(P[i-1][1]+p[1]*2+P[i+1][1])/4]:p);DIKE.push(...P);const pr=[[-13,-1.6,1],[-3.2,1,1],[-1.6,1.02,2],[1.6,1.02,2],[3.2,1,1],[13,-1.6,1]],p=[],n=[],K=[],B=[],I=[];const HT=3.4;
   let bi=0,bd=1e9;P.forEach((q,i)=>{const d=Math.hypot(q[0]-BREACH[0],q[1]-BREACH[1]);if(d<bd){bd=d;bi=i}});BREACH[0]=P[bi][0];BREACH[1]=P[bi][1];
   const Q=[];P.forEach((q,i)=>{const f=Math.abs(i-bi)<5?8:1;if(i<P.length-1)for(let k=0;k<f;k++)Q.push([lerp(q[0],P[i+1][0],k/f),lerp(q[1],P[i+1][1],k/f)])});
   Q.forEach((q,i)=>{const a=Q[Math.max(0,i-1)],b=Q[Math.min(Q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=-(b[1]-a[1])/l,nz=(b[0]-a[0])/l,y=base(q[0],q[1]);const s=Math.sign(q[0]-BREACH[0])*Math.hypot(q[0]-BREACH[0],q[1]-BREACH[1]);pr.forEach(([o,h,k],j)=>{const X=q[0]+nx*o,Z=q[1]+nz*o;p.push(X,h<0?Math.min(height(X,Z),y)-1.2:y+HT*h,Z);const t=j===0||j===1?-.45:j>=4?.45:0,m=Math.hypot(1,t);n.push(nx*t/m,1/m,nz*t/m);K.push(k);B.push(s)});if(i)for(let j=0;j<5;j++){const c=(i-1)*6+j,d=i*6+j;I.push(c,c+1,d,c+1,d+1,d)}});
