@@ -6,7 +6,7 @@ export const SKY={title:{...B,alt:17,az:281,cover:.36,haze:1.25,mist:.55,mh:16,w
 // évszak: aratás (gold), ősz (fall), lomb (leaf)
 const SUM={gold:.35,fall:0,leaf:1},SPR={gold:.05,fall:0,leaf:1},AUT={gold:.25,fall:.75,leaf:1},WIN={gold:.1,fall:.5,leaf:0},HAR={gold:.8,fall:.05,leaf:1};
 export const CH=[
- {id:'title',s:[391,392],v:['pat','iza','rad','virt','zit'],sky:'title',sea:SUM,sh:[['c',3300,150,8900,111,18,392,392,99]],mob:{0:[1500,-200,9800,97,30]}},
+ {id:'title',s:[391,392],v:['pat','iza','rad','virt','zit'],sky:'title',sea:SUM,sh:[['c',3000,100,8700,110,14.5,392,392,99]],mob:{0:[1500,-200,9800,97,27]}},
  {id:'water',s:[0,11],v:[],sky:'mist',sea:SPR,sh:[['zit',-900,-300,5200,196,17,.5,1.5,10],['zit',-1500,-150,1500,200,11,1.500,3,99]],src:['op_hist','bk5','sz23','dobr']},
  {id:'neo',s:[11,33],v:['pat'],sky:'morn',sea:SUM,sh:[['neo',2,2,24,196,13,14.6,15.5,8],['neo',-3,-7,54,166,19,15.500,16.500,99]],src:['sz23','patnote','pat_eo'],ins:'longhouse'},
  {id:'rez',s:[33,58],v:['iza','pat'],sky:'late',sea:HAR,sh:[['rez',1,2,24,196,15,39.500,40,8],['rez',10,-3,30,238,17,43,43.500,99]],src:['sla14','av08','iza_eo','pat_eo','sla56']},

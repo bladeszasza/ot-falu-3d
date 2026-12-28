@@ -26,7 +26,7 @@ THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_f
 export const HAZE=`uniform vec3 uZen,uHor,uSunC,uSunD;uniform float uGlow,uFog;uniform vec4 uMs;float gMn=1.;
 vec3 skyc(vec3 d){float h=max(d.y,0.);vec3 c=mix(uHor,uZen,1.-pow(1.-h,4.6));float s=max(dot(d,uSunD),0.);c+=uSunC*(pow(s,7.)*.14*uGlow+pow(s,48.)*.2);return mix(c,uHor*1.05+uSunC*.1*uGlow*pow(s,3.),pow(1.-h,30.)*.7);}
 vec3 haze(vec3 c,vec3 p,vec3 cam){vec3 d=p-cam;float l=length(d);d/=max(l,1e-3);float s=max(dot(d,uSunD),0.),s4=s*s*s*s;
-  l*=1.+l*.000022;vec3 k=exp(-l*uFog*exp(-max(0.,(p.y+cam.y)*.5)/1500.)*vec3(.70,1.,1.50));vec3 hz=mix(uHor*.96,uZen*.8+uHor*.2,.22)+uSunC*.16*uGlow*s4;c=c*k+hz*(1.-k);
+  l*=1.+l*.000022;vec3 k=exp(-l*uFog*exp(-max(0.,(p.y+cam.y)*.5)/1500.)*vec3(.70,1.,1.50));vec3 hz=mix(uHor*.96,uZen*.8+uHor*.2,.22)+uSunC*.16*uGlow*s4;hz=mix(hz,uHor*1.05+uSunC*.1*uGlow*s*s*s,smoothstep(7000.,42000.,l));k*=1.-.9*smoothstep(26000.,80000.,l);c=c*k+hz*(1.-k);
   if(uMs.x>1e-5){float H=uMs.y,a=exp(-max(cam.y,0.)/H),b=exp(-max(p.y,0.)/H),dy=p.y-cam.y;float m=l*uMs.x*(abs(dy)<.6?(a+b)*.5:H*(b-a)/-dy)*gMn;m=1.-exp(-m);c=mix(c,uHor*.90+uSunC*(.10+.55*s4*uGlow),m*.92);}
   return c;}`;
 // a felhők árnyéka a tájon: ugyanabba az irányba sodródik, mint a felhők
