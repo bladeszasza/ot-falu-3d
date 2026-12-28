@@ -12,7 +12,7 @@ const KEY=[
  {a:28,zen:'#3f80c2',hor:'#bed5e6',sun:'#ffe3b8',hs:'#c8d9ec',hg:'#8a7e62',hi:1.6,glow:.6},
  {a:62,zen:'#3675bc',hor:'#c0d6e4',sun:'#fff3dc',hs:'#d0e0f0',hg:'#90866a',hi:1.7,glow:.4}].map(k=>({...k,zen:C(k.zen),hor:C(k.hor),sun:C(k.sun),hs:C(k.hs),hg:C(k.hg)}));
 export class Sky{constructor(scene,shadow){this.u={stars:{value:0}};this.tx=new Map();this.small=shadow<2048;
-  this.dome=new THREE.Mesh(new THREE.SphereGeometry(1,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,uniforms:{...U,...this.u},vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position*1000.,1.);gl_Position=p.xyww;}',
+  this.dome=new THREE.Mesh(new THREE.SphereGeometry(1,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{...U,...this.u},vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position*1000.,1.);gl_Position=p.xyww;}',
     fragmentShader:`${HAZE}${CLOUDS}uniform float uTime,stars;uniform sampler2D uNoise;varying vec3 d;
     void main(){vec3 D=normalize(d);vec3 c=skyc(D);float s=max(dot(D,uSunD),0.);c+=uSunC*(smoothstep(.99985,.99996,s)*14.+pow(s,900.)*1.2);
       if(stars>.01&&D.y>0.){vec2 g=vec2(atan(D.z,D.x)*110.,D.y*150.),i=floor(g);float h=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5);c+=stars*step(.985,h)*smoothstep(.22,0.,length(fract(g)-.5));}
@@ -20,7 +20,7 @@ export class Sky{constructor(scene,shadow){this.u={stars:{value:0}};this.tx=new 
       if(D.y<0.)c=mix(c,uHor*.9,smoothstep(0.,-.05,D.y));gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
-    }`}));this.dome.frustumCulled=false;this.dome.renderOrder=-10;scene.add(this.dome);
+    }`}));this.dome.frustumCulled=false;this.dome.renderOrder=9;scene.add(this.dome);
     this.sun=new THREE.DirectionalLight('#fff',3);this.sun.castShadow=shadow>0;const S=this.sun.shadow;S.mapSize.set(shadow||16,shadow||16);S.radius=2;scene.add(this.sun,this.sun.target);
     // második, nagy területű árnyéktérkép: ritkán frissül, a távoli fák és házak árnyékát adja
     if(shadow>1024){this.far=new THREE.DirectionalLight('#000',1);this.far.castShadow=true;const F=this.far.shadow;F.mapSize.set(2048,2048);F.radius=1.6;F.autoUpdate=false;scene.add(this.far,this.far.target);this.fk=[0,0,0,0,0,0,0,-1e9]}this.hemi=new THREE.HemisphereLight('#fff','#887',1.5);scene.add(this.hemi);this.cur={alt:35,az:200,cover:.35,haze:.9,snow:0,dim:1,warm:0};this.apply(this.cur)}
