@@ -20,7 +20,9 @@ Languages: Hungarian, Slovak, English, German, Spanish, Dutch, Italian.
 |---|---|---|
 | ![Thatched houses and hay carts](img/street.jpg) | ![Cattle and willows at the river](img/river.jpg) | ![Horseman at the cemetery](img/avar.jpg) |
 | **The Roman fort at Iža, simplified** | **The peace talks of 1606** | **Patince under water, 1965** |
-| ![Roman fort](img/fort.jpg) | ![Tents at the river mouth](img/peace.jpg) | ![Flooded houses](img/flood.jpg) |
+| ![Soldiers marching in through the gate](img/fort.jpg) | ![Envoys around the table in a tent](img/peace.jpg) | ![Flooded houses](img/flood.jpg) |
+| **The millers’ dance at Radvaň** | **Festive dress at Iža** | **Washing clothes below Patince** |
+| ![Dancers with raised arms on the bank](img/ball.jpg) | ![Girls dancing in a ring by the church](img/dress.jpg) | ![Women beating linen on a wooden jetty](img/washing.jpg) |
 
 All pictures are reconstructions drawn by the site itself.
 
@@ -29,6 +31,7 @@ All pictures are reconstructions drawn by the site itself.
 - **Story:** 21 chapters. Step with the arrow keys, by swiping the text card, or with the buttons. The play button runs through them.
 - **Explore:** drag the time bar and click a village.
 - **Compare:** estimated house counts, disasters, building materials and first mentions of the five villages side by side. A separate table shows which disaster struck which villages at the same time; click a year to see it in the landscape.
+- **Look closer:** drag to turn, zoom with the mouse wheel or two fingers. You can get within about two metres of the people.
 
 ## What is evidence and what is reconstruction
 
@@ -67,6 +70,7 @@ The complete list is in the "Sources" window of the site and in the research not
 Everything is drawn live in the browser with WebGL 2:
 
 - Grass grows blade by blade around the viewer, placed by the graphics card from a top view of the ground; paths, pits and floors stay bare.
+- People and animals are shaped in code as well: faces, hair, hands, and cloth with weave, folds and embroidery. On computers people far away are drawn in a simpler version, on phones everybody is.
 - Trees have trunks, branches and leaf sprays; far trees are pictures of the same models that still react to the light.
 - Clouds are real volumes, computed in advance for eleven times of day by `tools/sky-bake.html` and stored in `img/sky`.
 - The river reflects the sky, the banks and whatever stands beside it; the flood of 1965 reflects the houses.

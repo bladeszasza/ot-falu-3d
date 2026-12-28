@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {Builder} from './builder.js';
 import {ground,DIKE,BREACH,dikeAt,shoreZ,GA} from './land.js';
 import {SPOTS,shore} from './geo.js';
-import {Folk} from './folk.js';
+import {Folk,prep} from './folk.js';
 import {trees,scatter,billboards} from './plants.js';
 import {puffs,birds,rapids} from './fx.js';
 import {TYPES,roof,walls,door,win,side,church,manor,single,CH} from './houses.js';
@@ -69,7 +69,10 @@ fort:[66.5,82,C=>{const s=new Sc(C,AT.fort),B=s.B,h=5.6,R=86,st=[1.0,.96,.88],tr
    for(const q of[-1,1])for(let i=0;i<4;i++){bld(q*46,-68+i*12.4,56,8,3.2,2.2);bld(q*46,31+i*12.4,56,8,3.2,2.2)}bld(0,-6,30,24,5.2,4.6);bld(-40,-2,24,15,4.6,3.4);bld(38,-4,30,11,4.4,2.8);bld(38,12,26,8,3.6,2.4);bld(-42,15,30,9,3.6,2.4);
    B.t([.70,.66,.58],()=>{B.box('earth',-3.6,.02,-R,3.6,.09,R);B.box('earth',-R,.02,-26.5,R,.08,-20);B.box('earth',-R,.02,20,R,.08,26)})});
   s.fx([SMOKE(-40,9,-50,1.3),SMOKE(48,8,38,1.3),SMOKE(30,9,-8,1.6)]);const sh=(x,z,q,o)=>B.at(x,-.25,z,q,()=>P.sajka(B,{L:19,flag:[.7,.16,.13],cab:[.70,.2,.16],...o}));sh(-24,205,.05,{});sh(22,214,.12,{sail:false});sh(95,240,-.06,{});
-  s.folk([['leg',-2.4,96,0,1,'#8c2f27'],['leg',2.6,96,0,1,'#8c2f27'],['cent',6.2,104,-1.2,1.02,'#8c2f27'],...[0,1,2,3,4,5,6,7].map(i=>['leg',0,0,0,1,i%2?'#94352b':'#8c2f27',{path:[[4,150],[1,128],[0,96],[0,60]],v:1.1,t:.12+i*.045}]),['civ',9,118,-2.6,1,'#a99168'],['gerf',10.6,119,-2.2,1.02,'#7a6b4a'],['lo',17.2,122.8,1.87,1,'#7a5034'],['kutya',8,121,2,1]]);
+  // három nyolcfős csapat a fal előtt jön, és a déli kapun át vonul be, majd a fal mögött tűnik el; a két sor egy íves út két szélén halad
+  const men=[],ut=new THREE.CatmullRomCurve3([[-34,118],[-16,111],[-2,105.4],[7,100.6],[11.6,94.6],[12.3,88],[11.2,82.2],[5.5,79.3],[-4,79.2],[-13,80]].map(p=>new THREE.Vector3(p[0],0,p[1]))).getSpacedPoints(64),sor=q=>ut.map((p,i)=>{const a=ut[Math.max(0,i-1)],b=ut[Math.min(64,i+1)],l=Math.hypot(b.x-a.x,b.z-a.z);return[p.x+(b.z-a.z)/l*q,p.z-(b.x-a.x)/l*q]}),so={'-1':sor(-.5),1:sor(.5)};
+  for(let g=0;g<3;g++)for(let i=0;i<4;i++)for(const q of[-1,1])men.push(['leg',0,0,0,.985+.012*((i*5+q+g)%4),i%2?'#94352b':'#8c2f27',{path:so[q],v:1.1,loop:1,t:((.262-i*.0235+g/3)+1)%1}]);
+  s.folk([['leg',17.8,88.9,.14,1,'#8c2f27'],['leg',7.5,90.3,.14,1,'#8c2f27'],['cent',14.6,96.6,-1.25,1.02,'#8c2f27'],...men,['civ',9,118,-2.6,1,'#a99168'],['gerf',10.6,119,-2.2,1.02,'#7a6b4a'],['lo',17.2,122.8,1.87,1,'#7a5034'],['kutya',8,121,2,1]]);
   s.at(13,124,.3,B=>P.cart(B,{load:'sack'}));s.tag(0,-60,15,'fort','f');s.tufts(2600,60,(x,z)=>z>92&&Math.abs(x)>4?1:0,{z:112});return s}],
 fortrom:[82,308,C=>{const s=new Sc(C,AT.fort),B=s.B,r=rng(4);s.at(0,0,.14,B=>{for(let k=0;k<4;k++)B.at(0,0,0,k*PI/2,()=>{for(let i=0;i<34;i++){const x=lerp(-84,84,(i+.5)/34);if(Math.abs(x)<5)continue;const h=.4+r()*r()*2.6;B.t([.92,.88,.80],()=>B.box('stone',x-2.5,-1,-86-r()*.5,x+2.5,h,-84.2+r()*.8,{bev:.15}))}for(let i=0;i<60;i++){const x=(r()-.5)*170,z=-84+(r()-.5)*8;B.t([.88,.84,.76],()=>B.ball('stone',x,.1,z,.5+r()*.7,.3+r()*.35,.45+r()*.5,6))}})});s.tag(0,-80,8,'fortrom','f');return s}],
 avar:[84.5,101,C=>{const s=new Sc(C,AT.avar),B=s.B,r=rng(8);for(let j=0;j<7;j++)for(let i=0;i<9;i++){const x=(i-4)*4.4+(r()-.5)*1.4+(j%2)*1.6,z=-34+j*5+(r()-.5)*1.2;if(r()<.10||(Math.abs(x-3)<4&&Math.abs(z+3)<4))continue;P.mound(B,x,s.y(x,z),z,PI/2+(r()-.5)*.18,2.3,1.1,.34)}
@@ -258,10 +261,12 @@ export class Scenes{constructor(C){this.C=C;this.m={};this.g=new THREE.Group();t
   need(k){if(!this.m[k]){const s=S[k][2](this.C).end();s.key=k;s.w=[S[k][0],S[k][1]];this.m[k]=s;this.g.add(s.g);this.C.built?.(k)}return this.m[k]}
   // a közeledő jeleneteket előre felépítjük
   ahead(s0,s1){for(const k in S)if(!this.m[k]&&S[k][0]<s1&&S[k][1]>s0){this.need(k);return true}return false}
+  // a következő fejezet alakjai előre, hívásonként egy: fejezetváltáskor így nem akad a kép. A neveket a jelenet leírása adja
+  warm(ks){const q=this.C.low?.55:1;for(const k of ks){if(this.m[k]||!S[k])continue;const w=(this.kn||={})[k]||=(s=>[...new Set([...s.matchAll(/'(\w+)'/g)].map(m=>m[1]).concat(s.includes('wagon(')?['lo','paraszt']:[]))])(S[k][2].toString());for(const n of w)if(prep(n,q))return true}return false}
   // mekkora körben vannak a jelenet tárgyai és járókelői: a képen kívüli jelenetet nem rajzoljuk
   reach(s){let R=20;const c=new THREE.Vector3(),b=new THREE.Sphere();s.g.updateMatrixWorld(true);s.g.traverse(o=>{if(!o.isMesh||o.geometry.isInstancedBufferGeometry)return;if(o.isInstancedMesh){o.computeBoundingSphere();b.copy(o.boundingSphere)}else{o.geometry.boundingSphere||o.geometry.computeBoundingSphere();b.copy(o.geometry.boundingSphere)}b.applyMatrix4(o.matrixWorld);if(b.radius>=0&&isFinite(b.radius))R=Math.max(R,Math.hypot(b.center.x-s.X,b.center.z-s.Z)+b.radius)});for(const f of s.f)for(const w of f.w)for(const p of w.P)R=Math.max(R,Math.hypot(p[0]-s.X,p[1]-s.Z)+4);void c;return Math.min(R,900)}
   tick(dt,S0,C){const cam=C.position;this.fr||=new THREE.Frustum();this.pm||=new THREE.Matrix4();this.sp||=new THREE.Sphere();C.updateMatrixWorld();this.fr.setFromProjectionMatrix(this.pm.multiplyMatrices(C.projectionMatrix,C.matrixWorldInverse));
-    this.tags.length=0;let hole=null;const cl=this.C.L.uClear.value;cl.z=0;for(const k in this.m){const s=this.m[k],on=S0>=s.w[0]&&S0<=s.w[1],d=Math.hypot(cam.x-s.X,cam.y,cam.z-s.Z);const far=/fort|camp|mill|beke/.test(k)?16000:2600;s.R0??=this.reach(s);this.sp.center.set(s.X,8,s.Z);this.sp.radius=s.R0+14;s.g.visible=on&&d<far&&this.fr.intersectsSphere(this.sp);if(!on)continue;this.tags.push(...s.n);if(s.g.visible){if(d<900)s.tick(dt);s.vis?.(S0)}if(k==='pit')hole=this.C.hole;if(k==='camp')cl.set(s.X,s.Z,470);if(k==='fort')cl.set(s.X,s.Z,190)}
+    this.tags.length=0;let hole=null;const cl=this.C.L.uClear.value;cl.z=0;for(const k in this.m){const s=this.m[k],on=S0>=s.w[0]&&S0<=s.w[1],d=Math.hypot(cam.x-s.X,cam.y,cam.z-s.Z);const far=/fort|camp|mill|beke/.test(k)?16000:2600;s.R0??=this.reach(s);this.sp.center.set(s.X,8,s.Z);this.sp.radius=s.R0+14;s.g.visible=on&&d<far&&this.fr.intersectsSphere(this.sp);if(!on)continue;this.tags.push(...s.n);if(s.g.visible){if(d<900)s.tick(dt);for(const f of s.f)f.lod(cam,this.lodD,this.fr);s.vis?.(S0)}if(k==='pit')hole=this.C.hole;if(k==='camp')cl.set(s.X,s.Z,470);if(k==='fort')cl.set(s.X,s.Z,190)}
     this.C.L.uHoleR.value=hole?hole[3]:0;if(hole)this.C.L.uHole.value.set(hole[0],hole[1],hole[2],hole[4])}}
 export const WIN=Object.fromEntries(Object.entries(S).map(([k,v])=>[k,[v[0],v[1]]]));
 // égő és összedőlő házak füstje, pora: csak ott, ahol az adattábla tüzet vagy rengést ír
