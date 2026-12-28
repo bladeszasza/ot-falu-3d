@@ -4,8 +4,14 @@ const v4=(a=0,b=0,c=0,d=0)=>new THREE.Vector4(a,b,c,d);
 export const LU={
   uTone:{value:v4(1,1,0,1)},   // kontraszt, telítettség, meleg (+) vagy hideg (-) hangulat, 1 = be van állítva
   uMs:{value:v4(0,14,0,0)},  // sűrűség, magasság m, -, -
-  uCs:{value:v4(0,0,0,.6)}     // felhőárnyék: eltolás x, z, erősség, küszöb
+  uCs:{value:v4(0,0,0,.6)},    // felhőárnyék: eltolás x, z, erősség, küszöb
+  uPa:{value:null},uPb:{value:null},uPm:{value:1},uRot:{value:0} // két felhőkép, a kettő közti átmenet, lassú sodródás
 };
+{const t=new THREE.DataTexture(new Uint8Array([0,0,0,255,255,255,255,255]),1,2);t.needsUpdate=true;LU.uPa.value=LU.uPb.value=t}
+// felhőkép: felül a fény (gyök alatt), alul az átlátszóság; e: magasság a látóhatár fölött, a látóhatárnál sűrűbben. lod: mennyire legyen elmosva
+export const CLOUDS=`uniform sampler2D uPa,uPb;uniform float uPm,uRot;
+vec4 pan1(sampler2D s,float u,float e,float lod){float y=clamp(1.-e,.0015,.9985)*.5;vec3 c=textureLod(s,vec2(u,y),lod).rgb;return vec4(c*c*2.,textureLod(s,vec2(u,y+.5),lod).r);}
+vec4 pan(vec3 d,float lod){float e=sqrt(clamp(asin(clamp(d.y,0.,1.))*.63662,0.,1.)),u=atan(d.z,d.x)*.159155+uRot;vec4 b=pan1(uPb,u,e,lod);return uPm<.999?mix(pan1(uPa,u,e,lod),b,uPm):b;}`;
 // a tónusgörbe: lágyan elfogyó csúcsfény, mélyebb középtónus. Ugyanez fut a képernyőre rajzoló anyagokban és az utómunkában
 export const TONE=`uniform vec4 uTone;
 vec3 gtc(vec3 x){const float m=.22,l0=.312,S0=.532;vec3 w0=1.-smoothstep(vec3(0.),vec3(m),x),w2=step(vec3(S0),x),w1=1.-w0-w2;return m*pow(max(x,vec3(1e-5))/m,vec3(1.33))*w0+x*w1+(1.-.468*exp(-2.1368*(x-S0)))*w2;}

@@ -1,8 +1,8 @@
 // Közös anyagok: rétegezett textúra, légtávlat, és a házak ideje a csúcsponti árnyalóban.
 import * as THREE from 'three';
 import {LM} from './textures.js';
-import {LU,HAZE,CLOUDSH} from './look.js';
-export{HAZE,CLOUDSH};
+import {LU,HAZE,CLOUDSH,CLOUDS} from './look.js';
+export{HAZE,CLOUDSH,CLOUDS};
 const v3=()=>new THREE.Vector3(),C=()=>new THREE.Color();
 export const U={uTime:{value:0},uS:{value:0},uCam:{value:v3()},uNoise:{value:null},uWave:{value:null},uArr:{value:null},uGrass:{value:null},
   uZen:{value:C()},uHor:{value:C()},uSunC:{value:C()},uSunD:{value:v3().set(0,1,0)},uGlow:{value:.5},uFog:{value:.00006},uSnow:{value:0},uWind:{value:1},uMag:{value:1},

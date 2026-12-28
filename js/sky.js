@@ -1,6 +1,6 @@
 // Égbolt, Nap, fény. Fejezetenként más napszak és időjárás.
 import * as THREE from 'three';
-import {U,HAZE,CAST} from './materials.js';
+import {U,HAZE,CLOUDS,CAST} from './materials.js';
 import {clamp,lerp,smooth} from './util.js';
 const C=h=>new THREE.Color(h);
 // magasság (fok) szerinti kulcsok
@@ -11,13 +11,12 @@ const KEY=[
  {a:12,zen:'#4d84bf',hor:'#e4d6c4',sun:'#ffc383',hs:'#bdcbe0',hg:'#837258',hi:1.45,glow:1.05},
  {a:28,zen:'#3f80c2',hor:'#bed5e6',sun:'#ffe3b8',hs:'#c8d9ec',hg:'#8a7e62',hi:1.6,glow:.6},
  {a:62,zen:'#3675bc',hor:'#c0d6e4',sun:'#fff3dc',hs:'#d0e0f0',hg:'#90866a',hi:1.7,glow:.4}].map(k=>({...k,zen:C(k.zen),hor:C(k.hor),sun:C(k.sun),hs:C(k.hs),hg:C(k.hg)}));
-export class Sky{constructor(scene,shadow){this.u={cover:{value:.4},cloud:{value:C('#fff')},cloudD:{value:C('#aab')},stars:{value:0}};
+export class Sky{constructor(scene,shadow){this.u={stars:{value:0}};this.tx=new Map();this.small=shadow<2048;
   this.dome=new THREE.Mesh(new THREE.SphereGeometry(1,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,uniforms:{...U,...this.u},vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position*1000.,1.);gl_Position=p.xyww;}',
-    fragmentShader:`${HAZE}uniform vec3 cloud,cloudD;uniform float uTime,cover,stars;uniform sampler2D uNoise;varying vec3 d;
-    void main(){vec3 D=normalize(d);vec3 c=skyc(D);float s=max(dot(D,uSunD),0.);c+=uSunC*smoothstep(.9998,.99992,s)*5.*(1.-cover);
+    fragmentShader:`${HAZE}${CLOUDS}uniform float uTime,stars;uniform sampler2D uNoise;varying vec3 d;
+    void main(){vec3 D=normalize(d);vec3 c=skyc(D);float s=max(dot(D,uSunD),0.);c+=uSunC*(smoothstep(.99985,.99996,s)*14.+pow(s,900.)*1.2);
       if(stars>.01&&D.y>0.){vec2 g=vec2(atan(D.z,D.x)*110.,D.y*150.),i=floor(g);float h=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5);c+=stars*step(.985,h)*smoothstep(.22,0.,length(fract(g)-.5));}
-      if(D.y>.01){vec2 q=D.xz/(D.y+.14);float t=uTime*.0012;float a=texture2D(uNoise,q*.06+vec2(t,t*.3)).r,b=texture2D(uNoise,q*.19+vec2(t*1.8,.2)).g,e=texture2D(uNoise,q*.55+vec2(t*2.4,.6)).g;float n=a*.56+b*.29+e*.15;float th=mix(.74,.30,cover);float k=smoothstep(th,th+.2,n)*smoothstep(.01,.14,D.y);
-        float n2=texture2D(uNoise,(q+uSunD.xz*.4)*.06+vec2(t,t*.3)).r;float lit=clamp(.6+(a-n2)*2.4+pow(s,6.)*.5-cover*.25,0.,1.);c=mix(c,mix(cloudD,cloud,lit),k*.88);}
+      if(D.y>0.){vec4 k=pan(D,0.);float n=texture2D(uNoise,vec2(atan(D.z,D.x)*9.,D.y*21.)+uTime*.0009).g-.5;float a=clamp(k.a+n*1.1*k.a*(1.-k.a),0.,1.);c=c*a+k.rgb*(1.-a)/max(1.-k.a,.02);}
       if(D.y<0.)c=mix(c,uHor*.9,smoothstep(0.,-.05,D.y));gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -26,13 +25,20 @@ export class Sky{constructor(scene,shadow){this.u={cover:{value:.4},cloud:{value
     // második, nagy területű árnyéktérkép: ritkán frissül, a távoli fák és házak árnyékát adja
     if(shadow>1024){this.far=new THREE.DirectionalLight('#000',1);this.far.castShadow=true;const F=this.far.shadow;F.mapSize.set(2048,2048);F.radius=1.6;F.autoUpdate=false;scene.add(this.far,this.far.target);this.fk=[0,0,0,0,0,0,0,-1e9]}this.hemi=new THREE.HemisphereLight('#fff','#887',1.5);scene.add(this.hemi);this.cur={alt:35,az:200,cover:.35,haze:.9,snow:0,dim:1,warm:0};this.apply(this.cur)}
   // alt, az: a Nap magassága és iránya (fok, az: 0 É, 90 K, 180 D); cover: felhő; haze: pára
-  apply(w){const{alt,az}=w;let i=0;while(i<KEY.length-2&&alt>KEY[i+1].a)i++;const a=KEY[i],b=KEY[i+1],t=clamp((alt-a.a)/(b.a-a.a)),m=(k,o)=>o.copy(a[k]).lerp(b[k],t),A=alt*Math.PI/180,Z=az*Math.PI/180,g=clamp(w.cover*1.25-.35);
-    U.uSunD.value.set(Math.sin(Z)*Math.cos(A),Math.sin(A),-Math.cos(Z)*Math.cos(A)).normalize();m('zen',U.uZen.value);m('hor',U.uHor.value);m('sun',U.uSunC.value);U.uGlow.value=lerp(a.glow,b.glow,t)*(1-g*.8);
-    const gr=C('#8e9aa2').multiplyScalar(lerp(.35,1,smooth(-4,20,alt)));U.uZen.value.lerp(gr.clone().multiplyScalar(.8),g*.85);U.uHor.value.lerp(gr.clone().multiplyScalar(1.12),g*.8);U.uSunC.value.multiplyScalar(1-g*.75);
-    this.u.cover.value=w.cover;const L=smooth(-6,16,alt);this.u.cloud.value.copy(U.uSunC.value).lerp(C('#ffffff'),.55).multiplyScalar(lerp(.3,1.05,L)*(1-g*.35));this.u.cloudD.value.copy(U.uHor.value).lerp(U.uZen.value,.45).multiplyScalar(lerp(.6,.92,L)*(1-g*.25));this.u.stars.value=smooth(-4,-10,alt);
+  // az ég és a Nap színe; a felhőképeket készítő eszköz (tools/sky-bake.html) is ezt használja
+  static calc(w,o={d:new THREE.Vector3(),zen:C('#000'),hor:C('#000'),sun:C('#000')}){const{alt,az}=w;let i=0;while(i<KEY.length-2&&alt>KEY[i+1].a)i++;const a=KEY[i],b=KEY[i+1],t=clamp((alt-a.a)/(b.a-a.a)),A=alt*Math.PI/180,Z=az*Math.PI/180,g=clamp(w.cover*1.25-.35);o.a=a;o.b=b;o.t=t;o.g=g;
+    o.d.set(Math.sin(Z)*Math.cos(A),Math.sin(A),-Math.cos(Z)*Math.cos(A)).normalize();for(const k of['zen','hor','sun'])o[k].copy(a[k]).lerp(b[k],t);o.glow=lerp(a.glow,b.glow,t)*(1-g*.8);
+    const gr=C('#8e9aa2').multiplyScalar(lerp(.35,1,smooth(-4,20,alt)));o.zen.lerp(gr.clone().multiplyScalar(.8),g*.85);o.hor.lerp(gr.clone().multiplyScalar(1.12),g*.8);o.sun.multiplyScalar(1-g*.75);return o}
+  apply(w){const alt=w.alt,{a,b,t,g,glow}=Sky.calc(w,{d:U.uSunD.value,zen:U.uZen.value,hor:U.uHor.value,sun:U.uSunC.value}),m=(k,o)=>o.copy(a[k]).lerp(b[k],t);U.uGlow.value=glow;
+    this.u.stars.value=smooth(-4,-10,alt);
     this.sun.color.copy(U.uSunC.value).lerp(C('#ffffff'),.15);this.sunI=lerp(.1,5.4,smooth(-4,13,alt))*(1-g*.80)*w.dim;this.sun.intensity=this.sunI;m('hs',this.hemi.color);m('hg',this.hemi.groundColor);this.hemi.intensity=lerp(a.hi,b.hi,t)*lerp(.88,1.14,g)*w.dim;U.uFog.value=.000033*w.haze;U.uSnow.value=w.snow;
     // hangulat és völgyi pára; a felhők árnyéka csak szakadozott felhőzetnél látszik
     U.uTone.value.set(w.con??1,w.sat??1,w.warm??0,1);U.uMs.value.set((w.mist||0)*.0011,w.mh||13,0,0);U.uCs.value.z=.62*smooth(-2,12,alt)*(1-smooth(.55,.80,w.cover))*smooth(.10,.26,w.cover);U.uCs.value.w=lerp(.66,.44,w.cover)}
+  // felhőkép egy napszakhoz (img/sky, a tools/sky-bake.html készíti); telefonra fele akkora
+  load(n){let p=this.tx.get(n);if(!p){p=fetch(new URL('../img/sky/'+n+'.webp',import.meta.url)).then(r=>{if(!r.ok)throw Error(n+' '+r.status);return r.blob()}).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none',...(this.small?{resizeWidth:1536,resizeHeight:512,resizeQuality:'high'}:{})})).then(b=>{const t=new THREE.Texture(b);t.flipY=false;t.wrapS=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t}).catch(e=>{console.warn('felhőkép',e);return null});this.tx.set(n,p)}return p}
+  // átváltás más égboltra: a két felhőkép áttűnik
+  clouds(n,sec){if(n===this.want)return;this.want=n;this.load(n).then(t=>{if(!t||this.want!==n)return;if(U.uPm.value>.5)U.uPa.value=U.uPb.value;U.uPb.value=t;this.fs=Math.max(.01,sec);U.uPm.value=sec>.05?0:1})}
+  tick(dt,time){U.uRot.value=time*.00009;if(U.uPm.value<1)U.uPm.value=Math.min(1,U.uPm.value+dt/(this.fs||1))}
   mix(a,b,t){const o={};for(const k in a)o[k]=lerp(a[k],b[k]??a[k],t);let d=((b.az-a.az+540)%360)-180;o.az=a.az+d*t;this.cur=o;this.apply(o)}
   // az árnyék mindig a nézett hely köré kerül
   follow(t,dist){this.farShadow(t,dist);const on=dist<2600,r=clamp(dist*(this.far?.62:.75),13,1500),S=this.sun.shadow,c=S.camera,d=U.uSunD.value;S.autoUpdate=on&&!this.fNow;if(!on){if(this.r0!==-1){this.r0=-1;this.sun.position.set(0,9e4,0);this.sun.target.position.set(0,8e4,0);this.sun.target.updateMatrixWorld();S.needsUpdate=true}this.sunDir(d);return}const D=r*2.2+120,st=r*2/S.mapSize.x*4;const q=t.clone();q.x=Math.round(q.x/st)*st;q.z=Math.round(q.z/st)*st;q.y=Math.round(q.y/st)*st;
