@@ -69,5 +69,39 @@ export const REF={
   dobr:['Dobranský, 2023: Žitava','https://www.limnology.ro/wrw2023/19_Dobransky.pdf'],danis:['P. Danišovič, Geografický časopis 18, 1966','https://www.sav.sk/journals/uploads/01311032GEOG_1966_1_Danisovic.pdf'],viz:['Vízügyi Közlemények, 1966','https://library.hungaricana.hu/hu/view/VizugyiKozlemenyek_1966_65_arviz/?pg=41'],tasr:['TASR / teraz.sk: povodeň 1965','https://www.teraz.sk/slovensko/komarno-dunajska-streda-kolarovo-a/474284-clanok.html'],vd1:['visitdanube.eu: Patince, 1965','https://visitdanube.eu/en/?p=1418'],vd2:['visitdanube.eu: Iža, 1965','https://visitdanube.eu/en/?p=1408'],
   gosl:['goslovakia.sk: Chotín (Hetény)','https://goslovakia.sk/sk/mesta-a-obce/3187-obec-chotin'],
   retes:['Új Nő: Az izsai rétesfesztiválról','https://www.ujno.sk/az-izsai-retesfesztivalrol-es-toledoi-csipkerol'],ujno1:['Új Nő: Hírességek Izsáról (viselet)','https://www.ujno.sk/hiressegek-izsarol'],netf:['Netfolk: Izsai viselet, 2014','https://netfolk.blog.hu/2014/07/26/izsai_viselet'],ma7:['ma7.sk: húsvét Izsán, 2024','https://ma7.sk/tajaink/multidezo-husvetvaras-a-hajdani-izsai-kantor-lanyaval'],alapy:['Alapy Gyula: A csallóközi halászat története, Komárom 1933','https://www.jamk.hu/ek/public/10020402/alapy_sz.pdf'],liszka:['Liszka József: Fejezetek a szlovákiai Kisalföld néprajzából, 1992','https://kisebbsegkutato.tk.hu/uploads/files/olvasoszoba/magyarsagkutataskonyvtara/Fejezetek_a_szlovakiai_kisalfold_neprajzabol.pdf'],tanc:['A Vág–Garam köze tánca és viselete','https://tanc.elohagyomany.sk/vaggaramkoze.html'],
+  op_pam_hu:['Pat község: műemlékeink','https://www.obecpatince.sk/kozsegunk/muemlekeink/'],op_hist_hu:['Pat község: történelmünk','https://www.obecpatince.sk/kozsegunk/tortenelmunk/'],vd_lurd:['visitdanube.eu: Lurdská jaskyňa, Patince','https://visitdanube.eu/zaujimavost/lurdska-jaskyna/'],vd_pov:['visitdanube.eu: Pamätník povodne, Patince','https://visitdanube.eu/zaujimavost/pamatnik-povodne/'],szka_pat:['Szakrális Kisemlék Archívum: Pat','https://szka.adatbank.sk/szakralis-kisemlek/pat-patince/'],bern:['Aleteia: St. Bernadette was canonized 90 years ago, 2023','https://aleteia.org/2023/12/07/st-bernadette-was-canonized-90-years-ago-on-december-8/'],
+  iza_kos:['Obec Iža: kostoly','https://www.iza.sk/obec-2/pamiatky/kostoly/'],iza_poz:['Obec Iža: pozoruhodnosti','https://www.iza.sk/obec-2/pamiatky/pozoruhodnosti/'],iza_kri:['Obec Iža: kamenné kríže a pamiatky','https://www.iza.sk/obec-2/pamiatky/kamenne-krize-a-pamiatky/'],szka_iza:['Szakrális Kisemlék Archívum: Izsa','https://szka.adatbank.sk/?site_section=sacralarchive&searchsettl=Izsa%20%5BI%C5%BEa%5D'],vd_muz:['visitdanube.eu: Rímske a národopisné múzeum, Iža','https://visitdanube.eu/zaujimavost/rimske-a-narodopisne-muzeum-kelemantia/'],sav_kel:['SAV: Roman Fort in Iža, Monument','https://archeol.sav.sk/kelemantia/pamiatkakelen.htm'],whc:['UNESCO: Danube Limes (Western Segment)','https://whc.unesco.org/en/list/1608'],
+  virt_o:['Obec Virt: o obci','https://www.obecvirt.sk/obec-kozseg/o-obci-rolunk/'],rad_o:['Obec Radvaň nad Dunajom','https://www.radvannaddunajom.sk/obec/'],vets_rad:['vets.cz: Radvaň nad Dunajom','https://www.vets.cz/vpm/mista/obec/3478-radvan-nad-dunajom/'],kt_beke:['Köztérkép: Zsitvatoroki békekötés emlékműve','https://www.kozterkep.hu/22544/zsitvatoroki-bekekotes-emlekmuve'],
   patnote:['A pati templom, kutatási jegyzet','https://github.com/bladeszasza/patince-3d/blob/main/docs/kutatas.md']};
+// Látnivalók ma. k: kulcs, a szövege si.<k> a js/lang mappában; v: falu; x,z: hely; h: a jel magassága; i: ikon; y: kiírt év (ha üres, a szöveg adja meg);
+// o: honnan való a hely (o OpenStreetMap, l légi fotó, k közelítő); c: nézet [távolság, irány, magasság, a célpont emelése]; s: források
+const si=(k,v,x,z,h,i,y,o,c,s)=>({k,v,x,z,h,i,y,o,c,s:s.split(' ')});
+export const SIGHTS=[
+ si('pbar','pat',219,824,4.4,'grotto','1933','l',[11,188,7,.55],'op_pam_hu op_hist vd_lurd szka_pat bern'),
+ si('pch','pat',684.8,715.5,9.6,'church','','o',[26,163,13,1.5],'op_pam_hu op_hist patnote'),
+ si('pkf','pat',680.4,722.6,4.4,'cross','1996','k',[10,170,6,1],'op_hist'),
+ si('phos','pat',192.6,823.1,4.9,'statue','1940','l',[9,168,7,1.3],'op_hist_hu'),
+ si('parv','pat',189.5,783.9,2.9,'flood','','l',[11,200,10,.2],'op_hist vd_pov'),
+ si('pgat','pat',172,853,3,'wall','1901','l',[42,205,12],'op_hist'),
+ si('pkm','pat',991,574,4.2,'cross','1996','o',[10,180,6,1],'op_hist'),
+ si('pszi','pat',2818,284,12,'pump','1897','o',[62,200,13,3],'op_hist'),
+ si('pfur','pat',1584,-123,12,'bath','','o',[330,200,24],'op_hist'),
+ si('ich','iza',-4638,-556.9,27,'church','','o',[62,128,13,6],'iza_kos bk7'),
+ si('inep','iza',-4644,-577,5,'saint','','o',[8.4,335,6,1.3],'iza_poz szka_iza'),
+ si('ikr','iza',-4490.4,-844.3,5.6,'cross','1788','k',[13,150,12,1.4],'iza_poz'),
+ si('iref','iza',-4964.8,-700,23,'church','1871','o',[56,165,13,5],'iza_kos'),
+ si('iarv','iza',-5023,-705,7.6,'flood','','o',[15,258,9,1.5],'iza_kri'),
+ si('iev','iza',-4572.6,-669.8,20,'church','1997–2012','o',[58,205,20,3],'iza_kos'),
+ si('imuz','iza',-4829,-445,8,'museum','2013','o',[46,200,20,1],'vd_muz'),
+ si('iku','iza',-4038,-282,4.2,'cross','1950','o',[10,212,6,1],'iza_kri'),
+ si('ihid','iza',-3222,274,5,'bridge','','o',[25,136,16],'iza_poz'),
+ si('iert','iza',-6667,93,8,'fort','','o',[235,196,24],'sav_kel ldl whc'),
+ si('vch','virt',2255.65,-868.7,19,'church','','o',[44,196,13,3],'virt_o'),
+ si('vbar','virt',2245,-885,6,'grave','1819','k',[70,150,24],'virt_o'),
+ si('vkas','virt',2411,-649,11,'manor','','o',[52,205,15,2],'virt_o'),
+ si('zbek','zit',3838.2,80.4,7.4,'peace','2006','o',[22,203,12,1],'kt_beke hu_beke'),
+ si('zpar','zit',4226,90,7.4,'monument','','o',[24,340,13,.6],'rad_o vets_rad'),
+ si('rref','rad',6164.75,-127.3,21,'church','','o',[46,248,14,3],'rad_o bk7'),
+ si('rosz','rad',6192,-120,4.4,'monument','1994','o',[9,342,8,.8],'vets_rad'),
+ si('rkat','rad',6700.2,-414.5,12,'church','1893','o',[29,230,12,1.5],'rad_o')];
 export const at=(list,y)=>{if(!list.length||y<list[0][0])return null;for(let i=1;i<list.length;i++)if(y<=list[i][0]){const a=list[i-1],b=list[i],t=(y-a[0])/(b[0]-a[0]);return{v:a[1]+(b[1]-a[1])*t,ex:t<.02||t>.98?(t>.5?b:a)[2]||'d':a[2]==='x'||b[2]==='x'?'x':null}}const l=list[list.length-1];return{v:l[1],ex:null}};

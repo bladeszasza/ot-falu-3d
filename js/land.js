@@ -13,10 +13,10 @@ let RK=null;
 // rangsorok: hol jelenik meg először mocsár, erdő, szántó
 export const rank=(x,z)=>{const u=clamp((x-X0)/GC-.5,0,FW-1.001),v=clamp((z-Z0)/GC-.5,0,FH-1.001),k=((v+.5|0)*FW+(u+.5|0))*4;return[RK[k]/255,RK[k+1]/255,RK[k+2]/255]};
 function ranks(){RK=new Uint8Array(FW*FH*4);const S=[...Object.values(SITE).filter((_,i)=>i!==2),[-9000,-300],[-7600,1500],[3000,1500],[6200,1500]];for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){const x=X0+(i+.5)*GC,z=Z0+(j+.5)*GC,k=(j*FW+i)*4,y=base(x,z),a=noise2(x/900,z/900),b=noise2(x/330+9,z/330),c=noise2(x/2100+3,z/2100),d0=shore(x,z,0),d1=shore(x,z,1);
-    let m=clamp((y-1.6)/7.5+(a-.5)*.28+(b-.5)*.16);if(d1<160)m=Math.min(m,.25+d1/500+(b-.5)*.2);if(z>shoreZ(x))m=clamp(m*1.2+.35);for(const s of SPOTS){const q=Math.hypot(x-s[0],z-s[1]);if(q<150&&d1>4&&d0>2)m=Math.max(m,.86*(1-smooth(70,150,q)))}
+    let m=clamp((y-1.6)/7.5+(a-.5)*.28+(b-.5)*.16);if(d1<160)m=Math.min(m,.25+d1/500+(b-.5)*.2);if(z>shoreZ(x))m=clamp(m*1.2+.35);for(const s of SPOTS){const q=s[2]?Math.hypot(x-s[0],z-s[1]):999;if(q<150&&d1>4&&d0>2)m=Math.max(m,.86*(1-smooth(70,150,q)))}
     const e=base(x+60,z)-base(x-60,z),f=base(x,z+60)-base(x,z-60),sl=Math.hypot(e,f)/120;let w=.22+a*.45+c*.45-(d0<420?(1-d0/420)*.42:0)-(d1<260?.22:0);if(z>1200&&y>24)w-=.45+Math.min(.3,sl);if(y>16&&z<1200)w+=.18;
     let D=1e9;for(const s of S)D=Math.min(D,Math.hypot(x-s[0],z-s[1]));let q=D/4200+(a-.5)*.34+(b-.5)*.12+Math.max(0,.34-m)*1.1+(d0<110?.5:0)+Math.max(0,sl-.12)*4;if(z>1200&&y>30)q+=.35;
-    for(const s of SPOTS){const e=Math.hypot(x-s[0],z-s[1]);if(e<150)q=Math.max(q,1.02*(1-smooth(75,150,e)))}
+    for(const s of SPOTS){const e=s[2]?Math.hypot(x-s[0],z-s[1]):999;if(e<150)q=Math.max(q,1.02*(1-smooth(75,150,e)))}
     RK[k]=m*255;RK[k+1]=clamp(w)*255;RK[k+2]=clamp(q)*255;RK[k+3]=255}
   const t=new THREE.DataTexture(RK,FW,FH);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t}
 // a bal part z koordinátája x-nél (a töltés és a partfüggő dolgok ehhez igazodnak)

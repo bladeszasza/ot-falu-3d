@@ -10,6 +10,8 @@ const LVH=[[.095,0,13,.012],[.112,10.5,27,.0165],[.19,22,52,.029],[.35,43,98,.05
 // telefonra: feleannyi szintenként, szélesebb szálakkal, rövidebb távolságig
   LVL=[[.165,0,13,.017],[.20,10.5,27,.024],[.34,22,52,.043],[.62,43,96,.080]];
 const MASKS=new Set();
+// állandó tárgyak (emlékművek, burkolatok): alattuk nem nő fű
+export const COVER=new Set();
 export function grassMask(x,z,R,dens,hf,ok){const n=96,D=new Uint8Array(n*n*4);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=x+((i+.5)/n*2-1)*R,Z=z+((j+.5)/n*2-1)*R,k=(j*n+i)*4,d=Math.hypot(X-x,Z-z)/R,e=clamp((1-d)*7);D[k+3]=255*clamp(e*ok(X,Z)*dens+(1-e)*.92);D[k]=255*clamp((1+(hf-1)*e)/3)}
   const t=new THREE.DataTexture(D,n,n);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;const o=new THREE.Object3D();o.userData.gm={x,z,R,t};MASKS.add(o);Grass.dirty=true;return o}
 const BLADE=(three)=>{const p=[],n=[],b=[],I=[];for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const o=b.length/4,V=three?[[-1,0],[1,0],[0,1]]:[[-1,0],[1,0],[-1,.52],[1,.52],[0,1]];for(const[s,t]of V){p.push(i,t,j);n.push(0,1,0);b.push(i,j,s,t)}if(three)I.push(o,o+1,o+2);else I.push(o,o+1,o+3,o,o+3,o+2,o+2,o+3,o+4)}
@@ -49,6 +51,7 @@ export class Grass{static dirty=true;
     while(this.ms.children.length)this.ms.remove(this.ms.children[0]);let any=false;for(const o of MASKS){let v=true;for(let q=o;q;q=q.parent)if(!q.visible)v=false;if(!v||!o.parent)continue;const g=o.userData.gm;if(Math.hypot(g.x-this.c.x,g.z-this.c.y)>E*1.5+g.R)continue;let m=o.userData.m;if(!m){m=o.userData.m=new THREE.Mesh(this.quad,this.mm(g.t));m.material.uniforms.r.value.set(g.x,g.z,g.R);m.frustumCulled=false}this.ms.add(m);any=true;
       // a jelenet épített tárgyai alatt nem nő fű
       const sc=o.parent;for(const c of sc.children)if(c.type==='Group')for(const b of c.children)if(b.isMesh&&!b.isInstancedMesh&&!b.material.transparent){let q=b.userData.gc;if(!q){q=b.userData.gc=new THREE.Mesh(b.geometry,this.om);q.frustumCulled=false;q.matrixAutoUpdate=false}q.matrix.copy(b.matrixWorld);this.ms.add(q)}}
+    for(const c of COVER){const s=c.userData.s;if(!c.visible||Math.hypot(s[0]-this.c.x,s[1]-this.c.y)>E*1.5)continue;let q=c.userData.gc;if(!q){q=c.userData.gc=new THREE.Mesh(c.geometry,this.om);q.frustumCulled=false;q.matrixAutoUpdate=false;c.getMatrixAt(0,q.matrix)}this.ms.add(q);any=true}
     if(any)r.render(this.ms,this.cam);r.setRenderTarget(p);r.autoClear=a;r.shadowMap.autoUpdate=sh;this.un.uCb.value.set(this.c.x-E,this.c.y-E,1/(E*2))}
   tick(cam,S,now,calm){const LV=this.LV,p=cam.position,H=p.y-20;if(p.y>165||Math.abs(p.x)>1e4||Math.abs(p.z)>5e3){for(const m of this.m)m.visible=false;GA.value=0;return}GA.value=1;this.un.uGk.value=1-clamp((p.y-110)/50);this.un.uFl.value=L.uFall.value>.4?0:1;this.shoot(p,S,now);
     cam.updateMatrixWorld();this.fr.setFromProjectionMatrix(this.pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));const A=this.ri.map(r=>r.d),n=[0,0],gy=this.gy(p),dy=Math.max(0,p.y-gy-1);

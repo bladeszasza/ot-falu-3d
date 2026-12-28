@@ -408,7 +408,11 @@ A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA]
 
 Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk mellett a forrással. A képük saját rajz, a községi honlapok és az adatbázisok fényképeit csak megnéztük, nem vettük át. Magánszemélyek (adományozók, kőfaragók) nevét nem írjuk ki.
 
+Az oldalon mind a 27 látnivalónak saját lapja van: a falu lapján a „Látnivalók ma" fülön, az utolsó fejezetben és a szabad bejárásban a tájra tett jelekre kattintva. Közvetlen cím is adható, például `?hely=pbar` a pati barlang.
+
 **A hely jele.** *OSM*: az OpenStreetMap pontja vagy épülete. *Légi fotó*: saját leolvasás a 2023-as szlovák légi felvételről (© GKÚ, NLC, CC BY 4.0). *Nincs*: a pontos helyét nem találtuk, ezért nincs a térképen.
+
+**Mitől kezdve látszik.** Ahol az évet nem ismerjük, ott a rajz megjelenésének éve a mi választásunk, nem adat: a temetőkápolna, a Nepomuki-szobor, a török híd, a pati iskolapark árvízi emlékműve és a partraszállási emlékmű. A leírásukban ez áll: „1965 után", „kora ismeretlen" vagy hasonló.
 
 ### Pat
 
@@ -431,6 +435,8 @@ Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk melle
 - A honlap [szlovák története][op_hist]: a barlang az **iskola előtt** áll, kőből épült 1933-ban, van benne hálaadó tábla, és az eredeti Mária-szobor áll a nyílásban.
 - A honlap [magyar története][op_hist_hu] a hálaadó táblát a **templom belsejében** lévő kis lourdes-i barlangoknál említi, a szabadtérit nem. A két nyelvű szöveg tehát eltér.
 - A [Szakrális Kisemlék Archívum][szka_pat] (Liszka József, 2010) kőből és betonból készültnek, jó állapotúnak írja, és a **19. századra** teszi. Az oldalon a község által megadott 1933 szerepel.
+- A [visitdanube.eu][vd_lurd] is 1933-at ír, és egy imádságos táblát említ; az okot ez sem mondja meg.
+- Háttér, nem ok: Lourdes-i Szent Bernadettet 1933. december 8-án avatták szentté; a látomásai 1858 februárja és júliusa közöttiek ([Aleteia][bern]). Az év egyezik a barlangéval, de összefüggést egyik forrás sem állít. Az oldalon ezért ez áll: „hogy ez volt-e az ok, nem tudjuk".
 - Az építés okát egyik sem írja le. Azt, hogy „hálából épült", a hálaadó táblából csak sejteni lehetne, ezért az oldalon nem állítjuk.
 
 ### Izsa
@@ -442,10 +448,11 @@ Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk melle
 | Református templom | 1871, felújítva 1995-ben | OSM | 🟦 | [Izsa község][iza_kos] |
 | Evangélikus templom | alapkő: 1997. július 19., a szlovákok áttelepítésének 50. évfordulóján; felszentelés: 2012. június 16. | OSM | 🟦 | [Izsa község][iza_kos] |
 | Árvízi emlékmű | az 1965-ös árvíz után: három márványoszlop, a három segítő járás (Uherské Hradiště, Trenčín, Šumperk) és a Duna hullámai. 1995-ben hozták mai helyére a református templom elől | OSM | 🟦 | [Izsa község][iza_kri] |
-| A temető nagykeresztje | 1788, süttői márvány, barokk; a temető legmagasabb pontján, a kápolna mögött. A másik nagykereszt 1878-as | OSM (a kápolna) | 🟦 | [Izsa község][iza_poz] |
+| A temető nagykeresztje | 1788, süttői márvány, barokk; a temető legmagasabb pontján, a kápolna mögött. A másik nagykereszt 1878-as | OSM (a kápolna); a kereszt pontos helye közelítő | 🟦 | [Izsa község][iza_poz] |
 | Út menti kereszt Pat felé | 1950, műkő; „PAX, BÉKE" | OSM | 🟦 | [Izsa község][iza_kri] |
 | Török híd | kis íves híd a szivattyútelepnél; „azt mondják", török kori | OSM | 🟥 | [Izsa község][iza_poz] |
-| Római és néprajzi múzeum | a leányvári erőd leletei és a falu néprajza | OSM | 🟦 | [visitdanube.eu][vd_muz] |
+| Római erőd (Leányvár, Kelemantia) | 2–4. század. Ma egész évben nyitott szabadtéri bemutató: a déli erődítés jelzett vonala a déli kapuval, köztes és saroktornyokkal; az északi kapu és az északi saroktornyok alaprajza; barakk, kút, víztartó, ismertető táblák. 1990 óta nemzeti kulturális emlék, 2021 óta a világörökség része | OSM | 🟩 | [Régészeti Intézet, SAV][sav_kel], [Dunai limes][ldl], [UNESCO][whc]. A maradványok rajza egyszerűsített, a leírás alapján |
+| Római és néprajzi múzeum | 2013-ban nyílt; a leányvári erőd leletei, a falu néprajza és az izsai hímzés | OSM | 🟦 | [visitdanube.eu][vd_muz] |
 
 ### Virt
 
@@ -459,8 +466,8 @@ Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk melle
 
 | Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
 |---|---|---|---|---|
-| A zsitvatoroki béke emlékműve | 2006, az 1606-os béke 400. évfordulójára. Kerek mészkőasztal fölött három lábú acélív hat haranggal: a két hadviselő fél és a közvetítő | OSM | 🟦 | [Köztérkép][kt_beke] |
-| Második világháborús emlékmű | 1945 márciusában itt szállt partra a szovjet flottilla | OSM | 🟦 | [Dunaradvány község][rad_o] |
+| A zsitvatoroki béke emlékműve | 2006, az 1606-os béke 400. évfordulójára. Kerek mészkőasztal fölött három lábú acélív hat haranggal: a három ág a két hadviselő fél és a közvetítő, a harangok a béke harangjai, a félhold a török korra utal. A hagyomány szerint itt állt a béke öreg tölgye az 1940-es évekig | OSM | 🟦 | [Köztérkép][kt_beke] |
+| Második világháborús emlékmű | 1945 márciusában itt szállt partra a szovjet flottilla. Obeliszk, bevésett horgonnyal, csillaggal és az 1945. március 28-i dátummal; az állításának évét nem találtuk | OSM | 🟦 | [Dunaradvány község][rad_o], [vets.cz][vets_rad] |
 
 ### Dunaradvány
 
@@ -489,7 +496,7 @@ Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk melle
 13. Mikori a molnárveszedelem, és meddig táncolták Dunaradványon?
 14. Mi áll az izsai lakodalomról 1935-ben és a dunaradványi lakodalomról 1976-ban közölt néprajzi írásokban? Csak a címüket találtuk meg, a szövegüket nem.
 15. Áll-e még tetejes fakereszt az izsai temetőben?
-16. Kik és miért építették 1933-ban a pati Lourdes-i barlangot, és mi áll a hálaadó tábláján?
+16. Kik építették 1933-ban a pati Lourdes-i barlangot, és miért? Van-e róla feljegyzés a plébánián, a községi krónikában vagy a helyiek emlékezetében?
 17. Hol áll pontosan a pati gátszakadás emlékköve és a 2018-as első világháborús emlékmű?
 
 **Amit kihagytunk:** azt az állítást, hogy a vidék a 9. században lett a Magyar Királyság része. Ez téves, a királyság 1000 körül jött létre.
@@ -511,6 +518,10 @@ Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk melle
 [szka_iza]: https://szka.adatbank.sk/?site_section=sacralarchive&searchsettl=Izsa%20%5BI%C5%BEa%5D
 [vd_ww1]: https://visitdanube.eu/zaujimavost/pamatnik-obetiam-i-svetovej-vojny-3/
 [vd_pov]: https://visitdanube.eu/zaujimavost/pamatnik-povodne/
+[vd_lurd]: https://visitdanube.eu/zaujimavost/lurdska-jaskyna/
+[bern]: https://aleteia.org/2023/12/07/st-bernadette-was-canonized-90-years-ago-on-december-8/
+[sav_kel]: https://archeol.sav.sk/kelemantia/pamiatkakelen.htm
+[whc]: https://whc.unesco.org/en/list/1608
 [vd_muz]: https://visitdanube.eu/zaujimavost/rimske-a-narodopisne-muzeum-kelemantia/
 [iza_kos]: https://www.iza.sk/obec-2/pamiatky/kostoly/
 [iza_poz]: https://www.iza.sk/obec-2/pamiatky/pozoruhodnosti/

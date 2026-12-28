@@ -5,8 +5,9 @@ import {G,shore,SITE,SPOTS,HOLD} from './geo.js';
 import {rng} from './util.js';
 import {toS} from './time.js';
 const {PI,abs,cos,sin,hypot,max,min}=Math;
-export const CH={iza:[-4650,-557],izr:[-4964,-698],rad:[6167,-123],pat:[690,715],virt:[2254,-865]};
-const AVOID=[...Object.values(CH).map(p=>[...p,24]),[2411,-649,34]];
+export const CH={iza:[-4638,-557],izr:[-4965,-700],rad:[6166,-125],pat:[684.8,715.5],virt:[2256,-869]};
+// templomok, kastély és az 1959 előtti emlékek helyén nem áll régi ház
+const AVOID=[...Object.values(CH).map(p=>[...p,24]),[2411,-649,34],[6700,-414,17],[219,824,8],[192.6,823,8],[-4644,-577,6]];
 const MEM={};
 export function plots(name){return MEM[name]||=G.b?.v[name]?real(name):make(name)}
 function make(name){const s=SITE[name],r=rng(name.length*97+name.charCodeAt(0)),P=[];const add=(x,z,ry)=>{if(shore(x,z,0)<92||shore(x,z,1)<34||shore(x,z,2)<14)return;for(const a of SPOTS)if(a[3]&&hypot(x-a[0],z-a[1])<a[3])return;for(const p of P)if(hypot(x-p[0],z-p[1])<15.5)return;P.push([x,z,ry,hypot(x-s[0],z-s[1])+r()*40])};

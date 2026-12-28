@@ -7,6 +7,7 @@ import {O,G,shore,height} from './geo.js';
 import {plots,taken} from './plots.js';
 import {rng,lerp,clamp,noise2,smooth} from './util.js';
 import {KIND,KN,CELL,CELLS,REED,buildTree,leafTex} from './trees.js';
+import {toS} from './time.js';
 export{KN};
 export const PU={uLeaf:{value:1},uNear:{value:0}};
 const NC=CELLS.length+1;
@@ -45,9 +46,9 @@ function atlas(ren){const S=Q<1?192:384,W=S*NC,H=S*3,mk=()=>new THREE.WebGLRende
       cam.left=-h;cam.right=h;cam.top=h;cam.bottom=-h;cam.position.set(0,h+Math.sin(e)*80,Math.cos(e)*80);cam.lookAt(0,h,0);cam.updateProjectionMatrix();
             rt.viewport.set(i*S,j*S,S,S);rt.scissor.set(i*S,j*S,S,S);rt.scissorTest=true;ren.setRenderTarget(rt);const c=p?[.5,.70,.80,.72]:[...(reed?[.30,.27,.13]:j===2?[.10,.085,.07]:k.col).map(v=>Math.sqrt(v*.95)),0];gl.clearColor(...c);gl.clearDepth(1);gl.depthMask(true);gl.colorMask(true,true,true,true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);ren.render(sc,cam)}});ren.resetState();
   ren.setRenderTarget(null);ren.autoClear=ac;ren.setClearColor(oc,oa);ATL=[A.texture,B.texture];
-  const VTX=(dep)=>`attribute vec4 aI,aJ;attribute float aR;uniform vec3 uCam,uClear,uSunD;uniform float uM,uF,uA,uWood,uTown,uDike,uMag,uTime,uWind,uLeaf,uNear;uniform vec3 uV[7];varying vec4 vU;varying float vH,vK,vW,vY;${dep?'':'varying vec3 vWp,vR,vP,vF;'}
+  const VTX=(dep)=>`attribute vec4 aI,aJ;attribute float aR;uniform vec3 uCam,uClear,uSunD;uniform float uS,uM,uF,uA,uWood,uTown,uDike,uMag,uTime,uWind,uLeaf,uNear;uniform vec3 uV[7];varying vec4 vU;varying float vH,vK,vW,vY;${dep?'':'varying vec3 vWp,vR,vP,vF;'}
     void main(){float ty=aJ.y,pr=1.;vec3 ip=aI.xyz;float vd=1e9;for(int i=0;i<7;i++)vd=min(vd,distance(ip.xz,uV[i].xy)-uV[i].z);
-      if(ty<.5)pr=smoothstep(0.,.05,uF-aJ.z)*smoothstep(-.01,.03,aJ.w-uA)*step(0.,vd);else if(ty<1.5)pr=step(aR,uWood);else if(ty<2.5)pr=step(aR,.85);else if(ty<3.5)pr=step(aR*.6+.4,uDike);else if(ty<4.5)pr=step(vd,20.)*step(aR,.8);else if(ty<5.5)pr=smoothstep(0.,.06,uM-aJ.z)*step(0.,vd);
+      if(ty<.5)pr=smoothstep(0.,.05,uF-aJ.z)*smoothstep(-.01,.03,aJ.w-uA)*step(0.,vd);else if(ty<1.5)pr=step(aR,uWood);else if(ty<2.5)pr=step(aR,.85);else if(ty<3.5)pr=step(aR*.6+.4,uDike);else if(ty<4.5)pr=step(vd,20.)*step(aR,.8);else if(ty<5.5)pr=smoothstep(0.,.06,uM-aJ.z)*step(0.,vd);else pr=smoothstep(aJ.z,aJ.z+3.,uS);
       if(uClear.z>1.&&ty<.5)pr*=step(uClear.z,distance(ip.xz,uClear.xy));
       // a kidolgozott táj szélén az erdő fokozatosan ritkul, nem egyenes vonalban ér véget
       pr*=step(fract(aR*13.7),smoothstep(0.,1700.,min(10200.-abs(ip.x),5080.-abs(ip.z))));float dc=distance(uCam,ip),s=aI.w*(.5+.5*pr)*(1.+uMag*.6*smoothstep(900.,6000.,dc));vK=step(${REED}.-.5,aJ.x);
@@ -71,17 +72,18 @@ function atlas(ren){const S=Q<1?192:384,W=S*NC,H=S*3,mk=()=>new THREE.WebGLRende
 export function syncPlants(sky){if(!BM)return;const u=BM.uniforms;u.uHemA.value.copy(sky.hemi.color).multiplyScalar(sky.hemi.intensity);u.uHemB.value.copy(sky.hemi.groundColor).multiplyScalar(sky.hemi.intensity);u.uSunI.value=sky.sunI}
 // lista: [fajta, x, z, méretszorzó, típus, (y)]
 export function billboards(list){const g=new THREE.InstancedBufferGeometry(),n=list.length,I=new Float32Array(n*4),J=new Float32Array(n*4),R=new Float32Array(n),r=rng(n+3);g.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));g.setIndex([0,1,2,0,2,3]);
-  list.forEach((t,i)=>{const rd=t[0]==='reed',k=rank(t[1],t[2]);R[i]=r();const kd=rd?REED:CELL[t[0]]+Math.floor(fr(R[i]*91.7)*KIND[t[0]].vr);I.set([t[1],t[5]??height(t[1],t[2]),t[2],(rd?3.2:KIND[t[0]].h)*t[3]],i*4);J.set([kd,t[4],t[4]===5?k[0]:k[1],k[2]],i*4)});
+  list.forEach((t,i)=>{const rd=t[0]==='reed',k=rank(t[1],t[2]);R[i]=r();const kd=rd?REED:CELL[t[0]]+Math.floor(fr(R[i]*91.7)*KIND[t[0]].vr);I.set([t[1],t[5]??height(t[1],t[2]),t[2],(rd?3.2:KIND[t[0]].h)*t[3]],i*4);J.set([kd,t[4],t[4]===5?k[0]:t[4]>5?t[6]:k[1],k[2]],i*4)});
   g.setAttribute('aI',new THREE.InstancedBufferAttribute(I,4));g.setAttribute('aJ',new THREE.InstancedBufferAttribute(J,4));g.setAttribute('aR',new THREE.InstancedBufferAttribute(R,1));const m=new THREE.Mesh(g,BM);m.customDepthMaterial=SM;m.frustumCulled=false;m.userData={I,J,R,n};return m}
 const fr=x=>x-Math.floor(x);
 // a néző körüli fák képe helyére valódi háló kerül
 export function nearTrees(bb,cap,rad){const{I,J,R,n}=bb.userData,g=new THREE.Group(),CS=80,H=new Map(),key=(i,j)=>i*4096+j,M4=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),c=new THREE.Color();for(let i=0;i<n;i++){if(J[i*4]>REED-.5)continue;const k=key(Math.floor(I[i*4]/CS)+512,Math.floor(I[i*4+2]/CS)+512);let a=H.get(k);if(!a)H.set(k,a=[]);a.push(i)}
   const ms=GEOS.map(G=>{const W=new THREE.InstancedMesh(G.wood,M.solid,cap),F=new THREE.InstancedMesh(G.leaf,LEAF,cap);W.customDepthMaterial=M.solidD;F.customDepthMaterial=LEAFD;F.setColorAt(0,c.set('#fff'));for(const o of[W,F]){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;o.count=0;o.visible=false;g.add(o)}return[W,F]}),at=new THREE.Vector3(1e9,0,0);let s0=-1e9,l0=-1;
   // ugyanaz a szabály, mint az árnyalóban: áll-e most ott fa
-  const here=i=>{const x=I[i*4],z=I[i*4+2],ty=J[i*4+1],a=J[i*4+2],b=J[i*4+3];let vd=1e9;for(const v of L.uV.value)vd=Math.min(vd,Math.hypot(x-v.x,z-v.y)-v.z);let p=1;if(ty<.5)p=smooth(0,.05,L.uF.value-a)*smooth(-.01,.03,b-L.uA.value)*(vd>=0?1:0);else if(ty<1.5)p=R[i]<=L.uWood.value?1:0;else if(ty<2.5)p=R[i]<=.85?1:0;else if(ty<3.5)p=R[i]*.6+.4<=L.uDike.value?1:0;else if(ty<4.5)p=vd<=20&&R[i]<=.8?1:0;else if(ty<5.5)p=smooth(0,.06,L.uM.value-a)*(vd>=0?1:0);const cl=L.uClear.value;if(cl.z>1&&ty<.5&&Math.hypot(x-cl.x,z-cl.y)<cl.z)p=0;if(fr(R[i]*13.7)>smooth(0,1700,Math.min(10200-Math.abs(x),5080-Math.abs(z))))p=0;return p};
-  g.userData.tick=(cam,S)=>{if(cam.y>rad*1.5){if(PU.uNear.value){PU.uNear.value=0;for(const m of ms)m[0].visible=m[1].visible=false;at.x=1e9}return}if(at.distanceTo(cam)<3&&Math.abs(S-s0)<.4)return;at.copy(cam);s0=S;const N=[],i0=Math.floor((cam.x-rad)/CS)+512,i1=Math.floor((cam.x+rad)/CS)+512,j0=Math.floor((cam.z-rad)/CS)+512,j1=Math.floor((cam.z+rad)/CS)+512;for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const t of H.get(key(i,j))||[]){const d=Math.hypot(I[t*4]-cam.x,I[t*4+1]-cam.y,I[t*4+2]-cam.z);if(d<rad){const p=here(t);if(p>.02)N.push([d,t,p])}}
+  const here=(i,S)=>{const x=I[i*4],z=I[i*4+2],ty=J[i*4+1],a=J[i*4+2],b=J[i*4+3];let vd=1e9;for(const v of L.uV.value)vd=Math.min(vd,Math.hypot(x-v.x,z-v.y)-v.z);let p=1;if(ty<.5)p=smooth(0,.05,L.uF.value-a)*smooth(-.01,.03,b-L.uA.value)*(vd>=0?1:0);else if(ty<1.5)p=R[i]<=L.uWood.value?1:0;else if(ty<2.5)p=R[i]<=.85?1:0;else if(ty<3.5)p=R[i]*.6+.4<=L.uDike.value?1:0;else if(ty<4.5)p=vd<=20&&R[i]<=.8?1:0;else if(ty<5.5)p=smooth(0,.06,L.uM.value-a)*(vd>=0?1:0);else p=smooth(a,a+3,S);const cl=L.uClear.value;if(cl.z>1&&ty<.5&&Math.hypot(x-cl.x,z-cl.y)<cl.z)p=0;if(fr(R[i]*13.7)>smooth(0,1700,Math.min(10200-Math.abs(x),5080-Math.abs(z))))p=0;return p};
+  g.userData.tick=(cam,S)=>{if(cam.y>rad*1.5){if(PU.uNear.value){PU.uNear.value=0;for(const m of ms)m[0].visible=m[1].visible=false;at.x=1e9}return}if(at.distanceTo(cam)<3&&Math.abs(S-s0)<.4)return;at.copy(cam);s0=S;const N=[],i0=Math.floor((cam.x-rad)/CS)+512,i1=Math.floor((cam.x+rad)/CS)+512,j0=Math.floor((cam.z-rad)/CS)+512,j1=Math.floor((cam.z+rad)/CS)+512;for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const t of H.get(key(i,j))||[]){const d=Math.hypot(I[t*4]-cam.x,I[t*4+1]-cam.y,I[t*4+2]-cam.z);if(d<rad){const p=here(t,S);if(p>.02)N.push([d,t,p])}}
     N.sort((a,b)=>a[0]-b[0]);const k=N.length>cap?cap:N.length;PU.uNear.value=N.length>cap?N[cap-1][0]:rad;const ct=ms.map(()=>0);for(let a=0;a<k;a++){const[,t,p]=N[a],cl=J[t*4],s=I[t*4+3]/KIND[CELLS[cl][0]].h*(.5+.5*p),m=ms[cl],i=ct[cl]++;M4.compose(new THREE.Vector3(I[t*4],I[t*4+1]-.1,I[t*4+2]),q.setFromAxisAngle(up,R[t]*6.283),new THREE.Vector3(s,s,s));m[0].setMatrixAt(i,M4);m[1].setMatrixAt(i,M4);const v=.9+.2*fr(R[t]*7.31);m[1].setColorAt(i,c.setRGB(v,v,v))}
     ms.forEach((m,i)=>{for(const o of m){o.count=ct[i];o.visible=ct[i]>0;o.instanceMatrix.needsUpdate=true}if(m[1].instanceColor)m[1].instanceColor.needsUpdate=true})};return g}
+const PARK=[[226.7,804.5,6],[227.3,813.3,4.5],[222.8,828.6,5.5],[209.6,829.2,4.5],[200.7,831,3],[202,826.4,4],[175,833.3,3],[163.3,827.3,4],[158.9,815.9,4],[155.1,804.5,4],[154.4,799.4,3],[147.5,785.5,4],[144.3,769,4],[143.7,761.4,3],[207,798,5],[210.8,804,3],[199.4,790.5,4],[219.7,786.7,6],[214.6,780.4,4],[209.6,784.2,3],[214,758.9,4.5],[168.4,763.3,2],[180.4,775.3,3],[181,791,3],[242.5,853.9,7],[227.9,860.2,4.5]];
 const inPoly=(p,x,z)=>{let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>z)!==(p[j+1]>z)&&x<(p[j]-p[i])*(z-p[i+1])/(p[j+1]-p[i+1])+p[i])c=!c;return c};
 export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&shore(x,z,1)>m&&shore(x,z,2)>m&&!SPOTS.some(s=>Math.hypot(x-s[0],z-s[1])<(s[3]??s[2]*.6)),S=Object.values(SITE);
   const pick=()=>{if(r()<.55){const s=S[r()*S.length|0],a=r()*6.283,d=200+2600*Math.sqrt(r());return[s[0]+Math.cos(a)*d,s[1]+Math.sin(a)*d]}return[(r()-.5)*O.W*.99,(r()-.5)*O.H*.99]};
@@ -101,6 +103,11 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
     for(const p of plots(n)){let m=1+4.2*q+r();while(m-->1){const[x,z,ry]=p.q,b=15+r()*48,o=(r()-.5)*19,c=Math.cos(ry),s=-Math.sin(ry);kert(x-c*b-s*o,z-s*b+c*o)}}
   // a patincei fürdőtelep és a hétvégi házak fái: a légifotón ligetes, a fák helye szabad
   const liget=(x,z)=>{if(free(x,z,9)&&!taken(x,z,3.4))l.push([r()<.55?'lomb':r()<.6?'oak':'fruit',x,z,.55+r()*.5,1])};let m=Math.round(560*q);while(m-->0)liget(1290+r()*520,-655+r()*840);for(let i=0;i<G.b.w.length;i+=5)if(r()<.8*q+.1){const a=r()*6.283,d=7+r()*11;liget(G.b.w[i]/10+Math.cos(a)*d,G.b.w[i+1]/10+Math.sin(a)*d)}}
+  // a pati iskolapark fái: helyük és koronájuk a 2023-as légi felvételről, a barlang fölé hajló nagy fával. A 6-os típus a megadott időtől látszik
+  for(const[x,z,R]of PARK)l.push([R<3.6?'fruit':'oak',x,z,R<3.6?R/2.9:R/6.4,6,,toS(1936)]);
+  // sövények és örökzöldek az emlékműveknél, két öreg fa az izsai kőhídnál
+  const bk=(x,z,s,y)=>l.push(['bush',x,z,s*(.92+r()*.16),6,,toS(y)]);for(let i=0;i<32;i++){const a=Math.PI*lerp(.41,1.38,(i+.5)/32);bk(3838.2+Math.cos(a)*9.75,80.4+Math.sin(a)*9.75,.44,2006)}for(const s of[-1,1])for(let i=0;i<4;i++)bk(-5022.2+(i%2)*.9,-705+s*(2.2+i*.95),.38+.1*(i%3),1995);for(let i=0;i<15;i++)bk(4218.8+i*1.0,96.2,.42,1970);
+  l.push(['oak',-3230.5,268.5,1.25,6,,toS(1900)],['oak',-3215.9,264.3,1.15,6,,toS(1900)]);
   return billboards(l)}
 // közeli fák a jelenetekben: [fajta,x,z,méret]
 const col=new THREE.Color();
