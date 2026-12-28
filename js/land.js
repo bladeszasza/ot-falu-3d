@@ -16,6 +16,7 @@ function ranks(){RK=new Uint8Array(FW*FH*4);const S=[...Object.values(SITE).filt
     let m=clamp((y-1.6)/7.5+(a-.5)*.28+(b-.5)*.16);if(d1<160)m=Math.min(m,.25+d1/500+(b-.5)*.2);if(z>shoreZ(x))m=clamp(m*1.2+.35);for(const s of SPOTS){const q=Math.hypot(x-s[0],z-s[1]);if(q<150&&d1>30&&d0>40)m=Math.max(m,.86*(1-smooth(70,150,q)))}
     const e=base(x+60,z)-base(x-60,z),f=base(x,z+60)-base(x,z-60),sl=Math.hypot(e,f)/120;let w=.22+a*.45+c*.45-(d0<420?(1-d0/420)*.42:0)-(d1<260?.22:0);if(z>1200&&y>24)w-=.45+Math.min(.3,sl);if(y>16&&z<1200)w+=.18;
     let D=1e9;for(const s of S)D=Math.min(D,Math.hypot(x-s[0],z-s[1]));let q=D/4200+(a-.5)*.34+(b-.5)*.12+Math.max(0,.34-m)*1.1+(d0<110?.5:0)+Math.max(0,sl-.12)*4;if(z>1200&&y>30)q+=.35;
+    for(const s of SPOTS){const e=Math.hypot(x-s[0],z-s[1]);if(e<150)q=Math.max(q,1.02*(1-smooth(75,150,e)))}
     RK[k]=m*255;RK[k+1]=clamp(w)*255;RK[k+2]=clamp(q)*255;RK[k+3]=255}
   const t=new THREE.DataTexture(RK,FW,FH);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t}
 // a bal part z koordinátája x-nél (a töltés és a partfüggő dolgok ehhez igazodnak)
@@ -40,7 +41,7 @@ vec3 fields(vec2 p,vec3 n){float px=max(length(gX),length(gY));float R=mix(760.,
   vec2 gs=vec2(13.+9.*hs(id+5.),210.+140.*hs(id+6.));vec2 s1=r/gs;float h1=hs(floor(s1)+id*31.);vec3 A=crop(h1,n),Am=crop(hs(id+9.),n)*.5+vec3(.24,.215,.09)*.5;float ea=smoothstep(.12,.55,px/gs.x);
   vec2 f1=abs(fract(s1)-.5);float ed=(1.-smoothstep(.5-.9/gs.x-px/gs.x,.5-.2/gs.x,f1.x))*.35+.65;A*=mix(ed,1.,ea);A=mix(A,Am,ea);
   vec2 gb=vec2(260.+200.*hs(id+8.),620.+300.*hs(id+4.));vec2 s2=r/gb;float h2=hs(floor(s2)+id*17.);vec3 B=crop(h2,n);vec2 f2=(.5-abs(fract(s2)-.5))*gb;float e2=min(f2.x,f2.y);B=mix(vec3(.13,.17,.06),B,smoothstep(1.5,4.+px,e2));float tl=sin(r.x*.2618)*.5+.5;B*=1.-.10*smoothstep(.93,1.,tl)*(1.-smoothstep(1.,6.,px));
-  float row=sin(r.x*7.5)*.5+.5;float k=1.-smoothstep(.06,.24,px);vec3 c=mix(A,B,uBig);c*=1.+(row-.5)*.30*k;float bor=smoothstep(.012,.0,(sd-bd)-px/R*.4);return mix(c,vec3(.17,.20,.08),bor*.75);}
+  float row=sin(r.x*7.5)*.5+.5;float k=1.-smoothstep(.06,.24,px);vec3 c=mix(A,B,uBig);c*=1.+(row-.5)*mix(.03,.22,step(gCr.x,.2))*k;float bor=smoothstep(.012,.0,(sd-bd)-px/R*.4);return mix(c,vec3(.17,.20,.08),bor*.75);}
 vec3 gcol(vec2 p,vec3 N,float y){gX=dFdx(p);gY=dFdy(p);vec2 uv=(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${O.H}.);vec2 ed=min(uv,1.-uv);float ins=smoothstep(0.,.02,min(ed.x,ed.y));
   float far=distance(vWp,uCam);vec4 mk=texture2D(uMask,uv,min(1.2,far*.0004))*ins;vec3 rk=mix(vec3(.9,.45,.75),texture2D(uRank,uv).rgb,ins);
   vec3 n0=texture2D(uNoise,p*.00021).rgb,n1=((texture2D(uNoise,p*.0031).rgb+texture2D(uNoise,vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8)*.00117+.37).rgb)*.5-.5)*1.35+.5,n2=texture2D(uNoise,p*.031).rgb,n3=vec3(.5);if(far<900.)n3=textureGrad(uNoise,p*.27,gX*.27,gY*.27).rgb;
@@ -87,7 +88,7 @@ export const coverMat=()=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side
   vertexShader:'attribute float aK,aB;uniform float uDike,uBreach;uniform vec3 uCc;varying float vK,vY;varying vec3 vNw,vWp;void main(){vec3 p=position;vK=aK;vNw=normal;vY=p.y;if(aK>.5){p.y-=(1.-uDike)*9.;p.y-=uBreach*7.*(1.-smoothstep(34.,62.,abs(aB)));}vWp=p;gl_Position=vec4((p.xz-uCc.xy)/uCc.z,-p.y/400.,1.);}',
   fragmentShader:`layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;uniform float uTime,uS,uSnow,uLv;uniform vec3 uCam;uniform sampler2D uNoise;varying vec3 vWp;`+DATA+`void main(){gN=vec2(0.);gCr=vec2(1.);vec3 c=gcol(vWp.xz,normalize(vNw),vWp.y);if(uHoleR>.5){vec2 q=vWp.xz-uHole.xy;float a=cos(uHole.w),s=sin(uHole.w);q=vec2(a*q.x-s*q.y,s*q.x+a*q.y);if(abs(q.x)<uHole.z+.3&&abs(q.y)<uHoleR+.3)gGr=0.;}o0=vec4(sqrt(clamp(c,0.,1.)),clamp(gGr,0.,1.));o1=vec4(vWp.y,0.,0.,clamp(gGh,0.,3.));}`});
 // van-e valódi fű a néző körül
-export const GA={value:0};
+export const GA={value:0,on:false};
 export function landMat(){const m=new THREE.MeshLambertMaterial();return patch(m,{key:'land',leaf:3,un:{...L,uLv:L.uLev,uGa:GA},vpars:'attribute float aK;attribute float aB;uniform float uDike,uBreach;varying float vK,vY;varying vec3 vNw;',
     vert:'vK=aK;vNw=normal;if(aK>.5){transformed.y-=(1.-uDike)*9.;transformed.y-=uBreach*7.*(1.-smoothstep(34.,62.,abs(aB)));}vY=position.y;',fpars:'uniform float uLv;'+NOTILE+DATA,
     frag:`if(uHoleR>.5){vec2 q=vWp.xz-uHole.xy;float c=cos(uHole.w),s=sin(uHole.w);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);if(abs(q.x)<uHole.z&&abs(q.y)<uHoleR)discard;}
@@ -144,8 +145,8 @@ vec4 bank(vec3 p,vec3 r){vec2 d=normalize(r.xz);float te=r.y/max(length(r.xz),.0
 // a képen látható tárgyak tükörképe: a visszavert sugarat a már kész kép mélységén vezetjük végig
 uniform sampler2D tC;uniform highp sampler2D tD;uniform vec2 uNf;uniform mat4 uVP;
 float lz(float d){float z=d*2.-1.;return 2.*uNf.x*uNf.y/(uNf.y+uNf.x-z*(uNf.y-uNf.x));}
-vec4 ssr(vec3 p,vec3 r,float l){float st=.22+l*.010,j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),t=st*(.4+j),t0=0.;for(int i=0;i<20;i++){vec4 c=uVP*vec4(p+r*t,1.);if(c.w<=0.)break;vec2 u=c.xy/c.w*.5+.5;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)break;float zs=lz(textureLod(tD,u,0.).r);
-    if(c.w>zs&&c.w-zs<st*1.7+t*.10){float a=t0,b=t;for(int k=0;k<4;k++){float m=(a+b)*.5;c=uVP*vec4(p+r*m,1.);u=c.xy/c.w*.5+.5;if(c.w>lz(textureLod(tD,u,0.).r))b=m;else a=m;}vec2 e=min(u,1.-u);return vec4(min(textureLod(tC,u,0.).rgb,vec3(3.)),smoothstep(0.,.07,e.x)*smoothstep(0.,.05,e.y)*(1.-smoothstep(90.,150.,t)));}t0=t;t+=st;st*=1.20;}return vec4(0.);}
+vec4 ssr(vec3 p,vec3 r,float l){float st=.22+l*.010,j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),t=st*(.75+.5*j),t0=0.;for(int i=0;i<20;i++){vec4 c=uVP*vec4(p+r*t,1.);if(c.w<=0.)break;vec2 u=c.xy/c.w*.5+.5;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)break;float zs=lz(textureLod(tD,u,0.).r);
+    if(c.w>zs&&c.w-zs<st*1.7+t*.10){float a=t0,b=t;for(int k=0;k<4;k++){float m=(a+b)*.5;c=uVP*vec4(p+r*m,1.);u=c.xy/c.w*.5+.5;if(c.w>lz(textureLod(tD,u,0.).r))b=m;else a=m;}vec2 e=min(u,1.-u);vec2 o=vec2(.9,1.1)/vec2(textureSize(tC,0));vec3 k=textureLod(tC,u+o,0.).rgb+textureLod(tC,u-o,0.).rgb+textureLod(tC,u+vec2(o.x,-o.y),0.).rgb+textureLod(tC,u+vec2(-o.x,o.y),0.).rgb;return vec4(min(k*.25,vec3(3.)),smoothstep(0.,.07,e.x)*smoothstep(0.,.05,e.y)*(1.-smoothstep(90.,150.,t)));}t0=t;t+=st;st*=1.20;}return vec4(0.);}
 #endif
 void main(){vec3 v=uCam-vWp;float l=length(v);v/=l;vec2 p=vWp.xz;vec3 s=sdf(p);vec2 uv=(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${O.H}.);float d=min(s.r,min(s.g,s.b));vec2 e=min(uv,1.-uv);if(min(e.x,e.y)<0.){d=-60.;s.r=-60.;}
   if(uFlood<.5&&d>16.)discard;if(uFlood>.5&&vDep<.004)discard;float riv=smoothstep(4.,-60.,s.r);

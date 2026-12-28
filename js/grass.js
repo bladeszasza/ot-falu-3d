@@ -21,10 +21,10 @@ const VERT=`{float lv=aI.z;vec4 q=uLv4[int(lv+.5)];vec2 cell=aI.xy+aS.xy;uvec2 h
  else{float t=aS.w,a=r2.y*6.2832,gu=textureLod(uNoise,p*.0085-uTime*vec2(.031,.012),0.).r,w=(gu-.30)*1.25*uWind+.05*sin(uTime*2.6+r2.z*20.)*uWind;vec2 ld=vec2(cos(a),sin(a)),bd=normalize(ld*(.35+.5*r2.w)+vec2(.92,.38)*w*1.6+1e-4);float bn=.30+.45*r2.w+abs(w)*.8;
   vec3 b=vec3(p.x,d.x-.015,p.y);vec2 vw=normalize(uCam.xz-p),sd=vec2(-vw.y,vw.x);sd=normalize(mix(sd,vec2(-ld.y,ld.x),.38));
   // vadvirág: a szál közepe kiszélesedik, a virág a csúcs alatt ül; érett gabonánál kalász
-  float ripe=smoothstep(1.35,1.9,d.a)*uGold,fl=step(r2.x,.030*uFl)*step(d.a,1.35)*step(.50,pat)*(1.-uSnow)*step(D,95.);if(fl>.5)t=t<.3?0.:t<.9?.80:1.;float wd=q.w*(1.-.28*t)*(1.+.5*r2.z);if(aS.w>.3&&aS.w<.8){wd*=1.+ripe*.9;}
-  b.xz+=bd*bn*H*t*t;b.y+=H*t*(1.-.32*bn*t)*(1.+fl*.30);b.xz+=sd*aS.z*(fl>.5?(t<.3?wd*.25:.016+D*.00035):wd*.5);transformed=b;
+  float ripe=smoothstep(1.35,1.9,d.a)*uGold,fk=textureLod(uNoise,p*.017+.2,0.).g,fl=step(r2.x,.034*uFl*smoothstep(.50,.78,fk))*step(d.a,1.35)*(1.-uSnow)*step(D,95.);if(fl>.5)t=t<.3?0.:t<.9?.80:1.;float wd=q.w*(1.-.28*t)*(1.+.5*r2.z);if(aS.w>.3&&aS.w<.8){wd*=1.+ripe*.9;}
+  b.xz+=bd*bn*H*t*t;b.y+=H*t*(1.-.32*bn*t)*(1.+fl*.30);b.xz+=sd*aS.z*(fl>.5?(t<.3?wd*.22:.011+D*.00036):wd*.5);transformed=b;
   vec3 g=c.rgb*c.rgb;float l=dot(g,vec3(.33));vec3 tip=mix(g*vec3(1.10,1.16,.86),vec3(l)*vec3(1.75,1.52,.72),.18+.42*r2.z*r2.z);g=mix(g*.80,tip,t);g=mix(g,vec3(.50,.36,.14)*(.7+.5*r2.z),ripe*(.35+.5*t));
-  if(fl>.5&&t>.3){float k=r2.z;g=k<.38?vec3(.78,.76,.68):k<.62?vec3(.74,.56,.07):k<.80?vec3(.62,.07,.04):vec3(.20,.20,.55);}
+  if(fl>.5&&t>.3){float k=fract(floor(textureLod(uNoise,p*.0043+.6,0.).b*9.)*.37+r2.z*.32);g=k<.38?vec3(.78,.76,.68):k<.62?vec3(.74,.56,.07):k<.80?vec3(.62,.07,.04):vec3(.20,.20,.55);}
   g=mix(g,vec3(.52,.47,.36),uSnow*.75);vB=g*(.86+.28*r2.w);vT=t;vGn=normalize(vec3(-bd.x*bn*t+sd.x*aS.z*.45,1.,-bd.y*bn*t+sd.y*aS.z*.45));}}`;
 export class Grass{static dirty=true;
   constructor(ren,ter,q){this.ren=ren;this.q=q;this.g=new THREE.Group();this.c=new THREE.Vector3(1e9,0,E);this.k=[];const rt=this.rt=new THREE.WebGLRenderTarget(N,N,{count:2,depthBuffer:true,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false});rt.textures[1].type=THREE.HalfFloatType;
