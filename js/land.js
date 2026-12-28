@@ -66,7 +66,7 @@ float dc=far;
   float M=1.-smoothstep(uM-.05,uM+.05,rk.r+(n1.g-.5)*.22);M*=Cl;vec3 mc=mix(vec3(.155,.165,.062),vec3(.26,.235,.115),n1.r*.6+n2.g*.4);mc=mix(mc,vec3(.30,.235,.125),uFall*.6+uGold*.2);c=mix(c,mc,M);gGh=mix(gGh,1.9,M);
   gPool=M*smoothstep(.66,.70,n1.b*.75+n0.r*.18+(n2.r-.5)*.06+(uM-rk.r)*.55-.04)*(1.-A);gGr*=1.-gPool;gGr*=1.-.35*mk.b*uWood;
   c=mix(c,c*vec3(.74,.80,.68),mk.b*uWood*(1.-ca));c=mix(c,fc*1.05,mk.b*uWood*ca);gCan=max(gCan*(1.-M),mk.b*uWood*ca);gN=(cp.rg-.5)*2.;
-  float tw=max(V*smoothstep(.2,.5,mk.g),smoothstep(.2,.5,mk.g)*uTown);float pg=smoothstep(.505,.54,mk.g),ph=clamp((mk.g-.55)/.43,0.,1.);vec3 gr=mix(vec3(.145,.195,.062),vec3(.21,.225,.085),n2.g);vec3 yard=mix(mix(gr,vec3(.33,.27,.175),smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.8),mix(gr,mix(mix(mix(vec3(.105,.165,.05),vec3(.20,.145,.09),smoothstep(.28,.36,ph)),vec3(.175,.225,.075),smoothstep(.5,.58,ph)),vec3(.27,.25,.115),smoothstep(.76,.84,ph)),.75),pg);yard*=mix(1.,.86+.28*step(.5,fract(dot(p,vec2(.61,.35)))),pg*(1.-smoothstep(.45,.55,ph))*(1.-smoothstep(100.,300.,dc)));c=mix(c,yard,tw*.9);gCan*=1.-tw;gPool*=1.-tw;gGr=mix(gGr,(1.-smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.95)*(1.-.45*pg*step(ph,.36)),tw);gGh=mix(gGh,.55,tw);
+  float tw=max(V*smoothstep(.2,.5,mk.g),smoothstep(.2,.5,mk.g)*uTown);float pg=smoothstep(.505,.54,mk.g),ph=clamp((mk.g-.55)/.43,0.,1.);vec3 gr=mix(vec3(.145,.195,.062),vec3(.21,.225,.085),n2.g);vec3 yard=mix(mix(gr,vec3(.33,.27,.175),smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.8),mix(gr,mix(mix(mix(vec3(.105,.165,.05),vec3(.20,.145,.09),smoothstep(.28,.36,ph)),vec3(.175,.225,.075),smoothstep(.5,.58,ph)),vec3(.27,.25,.115),smoothstep(.76,.84,ph)),.75),pg);yard*=mix(1.,.90+.18*smoothstep(.25,.75,abs(fract(dot(p,vec2(.61,.35))+n2.g*.35)*2.-1.)),pg*(1.-smoothstep(.29,.35,ph))*(1.-smoothstep(50.,160.,dc)));c=mix(c,yard,tw*.9);gCan*=1.-tw;gPool*=1.-tw;gGr=mix(gGr,(1.-smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.95)*(1.-.45*pg*step(ph,.36)),tw);gGh=mix(gGh,.55,tw);
   float rd=smoothstep(.12,.5,mk.r)*uRoad;vec3 rc=mix(vec3(.40,.325,.215),vec3(.20,.20,.20),smoothstep(.6,1.,uTown)*smoothstep(.2,.8,mk.r));c=mix(c,rc*(.86+.3*n2.r),clamp(rd*(1.-F*.5*(1.-A)),0.,1.));gBare=max(rd,tw*.4);gGr*=1.-smoothstep(.12,.55,rd);
   c=mix(c,vec3(.05,.085,.085),smoothstep(.2,.7,mk.a)*uCan);gPool=max(gPool,smoothstep(.45,.8,mk.a)*uCan);gGr*=1.-smoothstep(.15,.5,mk.a)*uCan;
   vec3 sd=(texture2D(uSdf,uv).rgb*255.-128.)*vec3(1.5,1.,.8);float s0=mix(400.,sd.r,ins),s1=mix(200.,sd.g,ins),s=min(s0,min(s1*2.2,sd.b*3.+20.));float hy=y-uLv;
@@ -77,12 +77,12 @@ float dc=far;
   c*=.80+.40*n2.b*.5+.20*n1.g;
   #ifndef COVER
   // közelről: fűszálas, illetve göröngyös-kavicsos felület, látható ismétlődés nélkül
-  if(dc<340.){float k=1.-smoothstep(90.,340.,dc);vec4 g=notile(p*.31,gX*.31,gY*.31);vec3 n5=textureGrad(uNoise,p*.087+.21,gX*.087,gY*.087).rgb;float tf=mix(g.r,textureGrad(uGrass,p*.083,gX*.083,gY*.083).r,.35)*2.05,so=g.b*2.0;c*=mix(1.,mix(tf,so,gBare),k*.85);gH=mix(g.r,g.a,gBare)*k;
+  if(dc<340.){float k=1.-smoothstep(90.,340.,dc);vec4 g=notile(p*.31,gX*.31,gY*.31);vec3 n5=textureGrad(uNoise,p*.087+.21,gX*.087,gY*.087).rgb;float tf=mix(g.r,textureGrad(uGrass,p*.083,gX*.083,gY*.083).r,.35)*2.05,so=g.b*2.0;c*=mix(1.,mix(tf,so,gBare),k*.85);
     c*=mix(vec3(1.),mix(vec3(.80,.86,.76),vec3(1.16,1.10,.98),smoothstep(.25,.75,n5.g)),k*(1.-gBare*.7));c*=1.-uGa*gGr*.42*(1.-smoothstep(45.,120.,dc));}
   #endif
   return c;}`;
 // ismétlődés nélküli csempézés: a zaj dönti el, melyik eltolt példány látszik
-const NOTILE=`uniform sampler2D uGrass;uniform float uGa;float gH=0.;vec4 notile(vec2 x,vec2 dx,vec2 dy){float k=textureGrad(uNoise,x*.043,dx*.043,dy*.043).r*9.,i=floor(k),f=smoothstep(.2,.8,k-i);vec2 a=sin(vec2(3.,7.)*i),b=sin(vec2(3.,7.)*(i+1.));return mix(textureGrad(uGrass,x+a,dx,dy),textureGrad(uGrass,x+b,dx,dy),f);}`;
+const NOTILE=`uniform sampler2D uGrass;uniform float uGa;vec4 notile(vec2 x,vec2 dx,vec2 dy){float k=textureGrad(uNoise,x*.043,dx*.043,dy*.043).r*9.,i=floor(k),f=smoothstep(.2,.8,k-i);vec2 a=sin(vec2(3.,7.)*i),b=sin(vec2(3.,7.)*(i+1.));return mix(textureGrad(uGrass,x+a,dx,dy),textureGrad(uGrass,x+b,dx,dy),f);}`;
 // a fű ültetéséhez felülről lefényképezett talaj: szín + sűrűség, illetve magasság + fűmagasság
 export const coverMat=()=>new THREE.ShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.DoubleSide,defines:{COVER:1},uniforms:{...U,...L,uLv:L.uLev,uCc:{value:new THREE.Vector3()}},
   vertexShader:'attribute float aK,aB;uniform float uDike,uBreach;uniform vec3 uCc;varying float vK,vY;varying vec3 vNw,vWp;void main(){vec3 p=position;vK=aK;vNw=normal;vY=p.y;if(aK>.5){p.y-=(1.-uDike)*9.;p.y-=uBreach*7.*(1.-smoothstep(34.,62.,abs(aB)));}vWp=p;gl_Position=vec4((p.xz-uCc.xy)/uCc.z,-p.y/400.,1.);}',
@@ -93,7 +93,7 @@ export function landMat(){const m=new THREE.MeshLambertMaterial();return patch(m
     vert:'vK=aK;vNw=normal;if(aK>.5){transformed.y-=(1.-uDike)*9.;transformed.y-=uBreach*7.*(1.-smoothstep(34.,62.,abs(aB)));}vY=position.y;',fpars:'uniform float uLv;'+NOTILE+DATA,
     frag:`if(uHoleR>.5){vec2 q=vWp.xz-uHole.xy;float c=cos(uHole.w),s=sin(uHole.w);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);if(abs(q.x)<uHole.z&&abs(q.y)<uHoleR)discard;}
 diffuseColor.rgb=gcol(vWp.xz,normalize(vNw),vWp.y);`,
-    nrm:'if(gH>.001){vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1);normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(gH)*r1+dFdy(gH)*r2)*.05);}if(gCan>.01)normal=normalize(normal+(viewMatrix*vec4(gN.x,0.,gN.y,0.)).xyz*.9);',
+    nrm:'if(gCan>.01)normal=normalize(normal+(viewMatrix*vec4(gN.x,0.,gN.y,0.)).xyz*.9);',
     post:`if(gPool>.01){vec3 v=normalize(uCam-vWp);vec2 w=(texture2D(uWave,vWp.xz*.05+uTime*.012).rg+texture2D(uWave,vWp.xz*.017-uTime*.006).rg-1.)*.10;vec3 n=normalize(vec3(w.x,1.,w.y));vec3 r=reflect(-v,n);r.y=abs(r.y);float f=.24+.62*pow(1.-max(dot(n,v),0.),3.);vec3 wc=vec3(.030,.042,.034)*(.3+uHor);outgoingLight=mix(outgoingLight,mix(mix(wc,mix(skyc(r),uHor*.9,.5),f)+uSunC*pow(max(dot(r,uSunD),0.),260.)*1.2,vec3(.72,.80,.88)*(.25+uHor*.8),uSnow*.8),gPool);}`})}
 // részletesebb terep a közeli jelenetek helyén: [x,z,sugár]
 let LV=null;

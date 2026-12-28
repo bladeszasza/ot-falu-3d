@@ -2,7 +2,7 @@
 // Ami sehol nem került elő ezen a vidéken, az krétarajzszerű, áttetsző (ghost) anyagot kap.
 import * as THREE from 'three';
 import {Builder} from './builder.js';
-import {ground,DIKE,BREACH,dikeAt,shoreZ} from './land.js';
+import {ground,DIKE,BREACH,dikeAt,shoreZ,GA} from './land.js';
 import {SPOTS,shore} from './geo.js';
 import {Folk} from './folk.js';
 import {trees,scatter,billboards} from './plants.js';
@@ -20,7 +20,7 @@ class Sc{constructor(C,at){this.C=C;[this.X,this.Z]=at;this.B=new Builder(6);thi
   mesh(B,m,d,cast=true){if(!B.i.length)return;const q=new THREE.Mesh(B.geo(),m);q.castShadow=cast;q.receiveShadow=true;if(d)q.customDepthMaterial=d;this.o.add(q);return q}
   folk(L){const F=new Folk(L,this.C.low?.55:1,this.X,this.Z);this.f.push(F);this.g.add(F.g)}
   trees(L){this.g.add(trees(L.map(t=>[t[0],t[1]+this.X,t[2]+this.Z,t[3]]),{seed:L.length+3}))}
-  tufts(n,R,ok,o={}){this.g.add(scatter(o.kind||'tuft',this.X+(o.x||0),this.Z+(o.z||0),R,n,(x,z)=>ok?ok(x-this.X,z-this.Z):1,o))}
+  tufts(n,R,ok,o={}){if(GA.on&&o.ok2)ok=o.ok2;this.g.add(scatter(o.kind||'tuft',this.X+(o.x||0),this.Z+(o.z||0),R,n,(x,z)=>ok?ok(x-this.X,z-this.Z):1,o))}
   fx(L){this.p.push(...L.map(e=>({...e,x:e.x+this.X,z:e.z+this.Z,y:e.y+(e.Y!=null?0:this.y(e.x,e.z))})))}
   tag(x,z,h,key,c){this.n.push({p:[x+this.X,this.y(x,z)+h,z+this.Z],key,c})}
   end(){const M=this.C.M;this.mesh(this.B,M.solid,M.solidD);const h=this.mesh(this.H,M.ghost,null,false);if(h){h.renderOrder=3;h.receiveShadow=false}if(this.p.length)this.g.add(puffs(this.C.T,this.p));return this}
@@ -146,7 +146,7 @@ vis:[314.6,318.6,C=>{const s=new Sc(C,AT.vis),F=[],n=10,R=1.66,cx=3.4,cz=17.6,p=
   F.push(['izm',-3.6,18.6,.9,.97,'#2b3a5a',{}],['izm2',-2.3,19.6,2.7,.96,'#6a2433',{}],['izo',-4.6,20.2,1.5,.94,'#fff',{w:.5}],['izo',-6.0,16.6,1.1,.93,'#fff',{w:.8}],['izf',9.0,18.4,-1.4,1.02,'#f6f1e6'],['izf',10.2,17.2,-1.1,1,'#f6f1e6'],['izfj',9.7,20.0,-1.9,1.03,'#f6f1e6',{}],['ffi20',11.8,18.6,-1.5,1,'#4a453c',{}],['kisl',-1.2,20.6,2.2,.68,'#b8443c'],['gy20',7.4,20.8,-2.4,.7,'#8a7a62']);
   // sétáló lányok összekarolva, és egy érkező pár
   const w=[[-24,25.4],[-9,23.2],[4,22.8],[22,24]];[['izl','#7d1f33'],['izl2','#33507a'],['izl','#2f6a4a']].forEach(([k,c],i)=>F.push([k,0,0,0,.97,c,{path:w.map(q=>[q[0],q[1]+i*.62]),v:.72,t:.35+i*.004,am:.30}]));F.push(['izfj',0,0,0,1.02,'#f6f1e6',{path:[[26,13],[15,14.6],[-6,13.8],[-20,16]],v:.8,t:.1}],['izm2',0,0,0,.96,'#3a5a3a',{path:[[26,13.8],[15,15.4],[-6,14.6],[-20,16.8]],v:.8,t:.1,am:.30}]);
-  s.folk(F);s.tag(3.4,17.6,2.9,'viselet','i');s.trees([['lomb',-13,9,1],['lomb',15,7,1.1],['lomb',24,17,1],['lomb',-22,14,1.05]]);s.tufts(2200,30,(x,z)=>z<11&&abs(x)<26&&(abs(x)>12||z<-7)?.5:0,{});return s}],
+  s.folk(F);s.tag(3.4,17.6,2.9,'viselet','i');s.trees([['lomb',-13,9,1],['lomb',15,7,1.1],['lomb',24,17,1],['lomb',-22,14,1.05]]);s.tufts(2200,30,(x,z)=>z<11&&abs(x)<26&&(abs(x)>12||z<-7)?.5:0,{ok2:(x,z)=>z<9.6&&abs(x)<12&&z>-7?0:1,s0:.7,s1:.95});return s}],
 viza:[175.3,176.55,C=>{const s=new Sc(C,AT.viza),B=s.B,hi=!C.low,F=[];// vizafogás az izsai parton: a gát formája általános leírás nyomán, a helye és mérete saját választás
   const wl=6.5;P.weir(B,[[17,3.5],[17,13],[17,21]]);P.weir(B,[[17,21],[15.2,24.4]]);P.weir(B,[[17,30],[15.2,26.8]]);P.weir(B,[[17,21],[10,18.5],[4,20.5],[2,26],[5,31.5],[11,33],[17,30]]);P.weir(B,[[17,30],[18,42],[20,54]],{deep:-8.4});
   if(hi)P.weir(B,[[12.4,21.4],[10.4,25],[12,29]],{h:1.5});B.t([.70,.62,.52],()=>{for(const[a,b]of[[[17,4],[17,21]],[[17,30],[18,42]]])B.beam('wood',[a[0]+.2,.95,a[1]],[b[0]+.2,.95,b[1]],.34,.06)});
@@ -184,7 +184,7 @@ bal:[236,263.4,C=>{const s=new Sc(C,AT.bal),B=s.B,F=[],Q=(cx,cz,R,w,n=26)=>{cons
   const tx=0,tz=1.2;s.at(tx,tz,.2,B=>B.t(wood,()=>{B.box('wood',-.95,.70,-.55,.95,.76,.55);for(const x of[-.8,.8])for(const z of[-.42,.42])B.box('wood',x-.05,-.1,z-.05,x+.05,.70,z+.05)}));F.push(['cehm',tx,tz,2.9,1.03,'#23304a',{y:.76}]);
   F.push(['zenh',-4.4,9.4,2.75,1,'#efe6d2'],['zenh',-2.9,10.0,2.95,1.02,'#f3ecdc'],['zenb',-1.3,10.2,3.1,1.01,'#efe6d2'],['asszk',-12.4,2.4,1.7,.95,'#7a2f33'],['assz2',-12.0,3.8,1.6,.94,'#3b3040'],['parp',-11.6,5.2,1.8,1,'#e6dcc6'],['szur',12.6,2.6,-1.7,1.02,'#e3d8c2'],['paraszt',12.2,4.4,-1.8,1,'#efe6d2'],['lany',-10.8,1.2,1.5,.66,'#c8433a'],['fiu',11.0,8.4,-2.3,.68,'#e9dfca'],['kutya',-9.6,8.4,2.4,1]);
   for(const[x,z,q]of[[-12.9,3.2,1.65],[12.9,3.5,1.45]])s.at(x,z,q,B=>B.t(wood,()=>{B.box('wood',-1.3,.40,-.16,1.3,.45,.16);for(const u of[-1.1,1.1])B.box('wood',u-.05,-.1,-.13,u+.05,.40,.13)}));
-  s.folk(F);s.tag(tx,tz,4.0,'molnarbal','i');s.trees([['lomb',-17,10,1.1],['lomb',17,9,1.15],['fruit',-18,-6,1],['bush',19,-4,1]]);s.tufts(2600,26,(x,z)=>Math.hypot(x/1.15,z-1.5)>8.6?.6:.10);return s}],
+  s.folk(F);s.tag(tx,tz,4.0,'molnarbal','i');s.trees([['lomb',-17,10,1.1],['lomb',17,9,1.15],['fruit',-18,-6,1],['bush',19,-4,1]]);s.tufts(2600,26,(x,z)=>Math.hypot(x/1.15,z-1.5)>8.6?.6:.10,{ok2:(x,z)=>.55+.45*Math.min(1,Math.max(0,(Math.hypot(x/1.15,z-1.5)-4)/7)),s0:.6,s1:.8});return s}],
 // tetejes sírkeresztek az izsai temetőben; halottak napja előtt fehérre festik őket
 kereszt:[366,386,C=>{const s=new Sc(C,AT.kereszt),B=s.B,r=rng(23),N=[];for(let j=0;j<6;j++)for(let i=0;i<9;i++){const x=(i-4)*2.7+(r()-.5)*.4,z=(j-2.6)*3.4+(r()-.5)*.3;if(abs(x)<1.2&&1||r()<.12)continue;N.push([x,z]);const y=s.y(x,z);P.mound(B,x,y,z+.2,PI/2,2.0,.95,.26,[.50,.45,.36]);P.roofcross(B,x,y,z-1.0,(r()-.5)*.08,.92+r()*.16);if(r()<.75)for(let k=0;k<(C.low?4:8);k++){const c=[[.98,.96,.92],[.95,.80,.30],[.80,.42,.55],[.98,.96,.92]][r()*4|0];B.t(c,()=>B.ball('cloth',x+(r()-.5)*.6,y+.30+r()*.08,z-.25+(r()-.5)*.6,.075,.06,.075,6))}if(r()<.7)B.t([.75,.12,.10],()=>B.cyl('plain',x+.24,y+.26,z+.55,.035,.04,.13,8))}
   const K0=N.reduce((a,b)=>Math.hypot(b[0]+2.7,b[1]+1)<Math.hypot(a[0]+2.7,a[1]+1)?b:a);
@@ -265,5 +265,5 @@ export class Scenes{constructor(C){this.C=C;this.m={};this.g=new THREE.Group();t
     this.C.L.uHoleR.value=hole?hole[3]:0;if(hole)this.C.L.uHole.value.set(hole[0],hole[1],hole[2],hole[4])}}
 export const WIN=Object.fromEntries(Object.entries(S).map(([k,v])=>[k,[v[0],v[1]]]));
 // égő és összedőlő házak füstje, pora: csak ott, ahol az adattábla tüzet vagy rengést ír
-export function disasters(C,list){const L=[],r=rng(31);for(const h of list){if(h.e>9000)continue;const[x,z]=h.p,y=ground(x,z);if(h.k===2){L.push({x,y:y+2,z,r:2.4,n:C.low?3:9,s0:C.low?5:3.4,s1:17,up:27,life:9,wind:[22,-9],col:'#8b837b',a:.62,S:[h.e-.4,h.e+7]});L.push({x,y:y+2.2,z,r:3.7,n:C.low?5:11,s0:C.low?2.3:1.8,s1:.5,up:3.4,life:1.1,a:C.low?.7:.6,fire:1,S:[h.e-.6,h.e+3.4]})}else if(h.k===4)L.push({x,y:y+1,z,r:3,n:4,s0:3,s1:13,up:7,life:5,wind:[5,2],col:'#b8a786',a:.45,S:[h.e-.2,h.e+4]})}return puffs(C.T,L)}
+export function disasters(C,list){const L=[],r=rng(31);for(const h of list){if(h.e>9000)continue;const[x,z]=h.p,y=ground(x,z);if(h.k===2){L.push({x,y:y+2,z,r:2.4,n:C.low?3:9,s0:C.low?5:3.4,s1:17,up:27,life:9,wind:[22,-9],col:'#8b837b',a:.62,S:[h.e-.4,h.e+7]});L.push({x,y:y+1.1,z,r:3.0,n:C.low?6:14,s0:C.low?3.0:2.7,s1:1.3,up:3.4,life:1.3,a:.8,fire:1,S:[h.e-.6,h.e+3.4]})}else if(h.k===4)L.push({x,y:y+1,z,r:3,n:4,s0:3,s1:13,up:7,life:5,wind:[5,2],col:'#b8a786',a:.45,S:[h.e-.2,h.e+4]})}return puffs(C.T,L)}
 void oldw;void linen;void iron;void DIKE;void billboards;void plots;
