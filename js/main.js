@@ -5,6 +5,7 @@ import {t,setLang,guess} from './i18n.js';
 import {UI} from './ui.js';
 import {CH,SKY,chapterAt} from './story.js';
 import {toS,toY,S0,S1} from './time.js';
+import {ORDER} from './data.js';
 const Q=new URLSearchParams(location.search),coarse=matchMedia('(pointer:coarse)').matches,low=Q.has('low')?Q.get('low')==='1':coarse||innerWidth<760,calm=matchMedia('(prefers-reduced-motion:reduce)').matches||Q.get('calm')==='1';
 const $=s=>document.querySelector(s),cv=$('#view'),tick=()=>new Promise(r=>setTimeout(r,0));
 await setLang(guess());for(const e of document.querySelectorAll('#load [data-t]'))e.textContent=t(e.dataset.t);const lap=[];const prog=p=>{lap.push(p+':'+Math.round(performance.now()));$('#load b').style.width=p+'%';return tick()};
@@ -24,7 +25,7 @@ A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A
 A.step=d=>{if(A.m==='free')return A.goto(clamp(chapterAt(A.S)+(d>0?1:0),1,CH.length-1));A.goto(A.ch+d)};
 A.play=()=>{A.playing=!A.playing;ui.setPlay(A.playing);if(A.playing&&A.m==='free')A.goto(chapterAt(A.S));A.pt=0};
 const stop=()=>{if(A.playing){A.playing=false;ui.setPlay(false)}};
-A.mode=m=>{if(m===A.m)return;if(m==='story')return A.goto(chapterAt(A.S));stop();A.m='free';seq=null;rew=0;ui.setMode('free');ui.vill.hidden=true;ui.free();layout();url();if(!G)return;freeS(2);const v=A.rig.v;if(v.d<900)A.rig.fly({x:v.x,z:v.z,d:small()?3600:2600,az:v.az,el:26},2.4)};
+A.mode=(m,keep)=>{if(m===A.m)return;if(m==='story')return A.goto(chapterAt(A.S));stop();A.m='free';seq=null;rew=0;ui.setMode('free');ui.vill.hidden=true;ui.free();layout();url();if(!G)return;freeS(2);const v=A.rig.v;A.rig.drift=0;if(v.d<900&&!keep)A.rig.fly({x:v.x,z:v.z,d:small()?3600:2600,az:v.az,el:26},2.4)};
 A.scrub=S=>{stop();A.scr=true;seq=null;rew=0;A.S=S;if(A.m==='story'){ui.now&&0}else freeS()};
 // szabad nézetben egy fejezeten belül is válthat az évszak (saját évszakú beállítás)
 const seaAt=(c,S)=>CH[c].sh.find(h=>h[10]&&S>=h[6]-.3&&S<=h[7]+.4),freeS=s=>{const c=chapterAt(A.S),h=seaAt(c,A.S),k=h?c+.5:c;if(s||k!==A.fc){A.fc=k;setSky(h?h[9]:CH[c].sky,h?h[10]:CH[c].sea,s||1.2)}};
@@ -34,10 +35,16 @@ A.when=(v,S)=>{A.village(v);if(!G){return}const s0=A.S;G.ahead(S-2,S+2);vfree={a
 // egy közös csapás messziről: mind az öt falu egyszerre látszik
 A.joint=j=>{stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.vill.hidden=true;ui.vv=null;ui.free();layout();url();if(!G)return;const b=lerp(j.s[0],j.s[1],.45);A.S=Math.max(S0,j.s[0]-3);vfree={a:A.S,b,t:0,sec:6};G.ahead(A.S,b);const f=small()?[900,-200,14200,97,36]:[2700,0,10800,113,24];A.rig.fly({x:f[0],z:f[1],d:f[2]*(A.rig.pk||1)*(small()?.8:1),az:f[3],el:f[4]},3);A.rig.drift=.4};
 A.closeVillage=()=>{layout()};
+// dupla kattintás: odarepülünk. Messziről közelebb is megyünk, távoli pontra csak átmegyünk, közeli pontnál közelítünk
+const near=(x,z,m=900)=>{let b=null;for(const v of ORDER){const[a,c]=G.site(v,toY(A.S)),l=Math.hypot(a-x,c-z);if(l<m){m=l;b=v}}return b};
+A.fly=(x,z)=>{stop();const r=A.rig,v=r.v;if(A.m!=='free')A.mode('free',1);const L=Math.hypot(x-v.x,z-v.z),o=L>900&&near(x,z,420);if(o)[x,z]=G.site(o,toY(A.S));const d=v.d>2600?clamp(v.d*.42,900,2600):L>v.d*.9?clamp(v.d,L>400?160:v.d,1050):Math.max(Math.min(v.d,14),v.d*.5);r.fly({x,z,d,az:v.az,el:clamp(v.el,d<150?8:d<700?13:18,d<150?24:d<700?36:48)},calm?0:clamp(1+L/1500,1.1,3.6));r.drift=0;const n=!ui.vill.hidden&&near(x,z);if(n&&n!==ui.vv){ui.village(n);layout()}};
 A.lang=async l=>{await setLang(l);try{localStorage.setItem('ot-falu-lang',l)}catch{}const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u);const v=ui.vv;ui.paint();if(v&&!ui.vill.hidden){ui.free();ui.village(v)}else if(A.m==='story')ui.chapter(A.ch);else ui.free();ui.setPlay(A.playing);if(ui.dlg.open)ui.dlg.close()};
 // a kép közepe a kártyától szabadon maradó rész közepére kerül
 function layout(){const r=A.rig;if(!r)return;const w=innerWidth,h=innerHeight,p=ui.vill.hidden?ui.card:ui.vill;if(small()){const c=clamp(p.offsetHeight||h*.36,60,h*.56);r.oy=-(c+30)/2/h*.92;r.ox=0;r.pk=clamp(.70*h/w,1,1.75)}else{r.ox=Math.min(.17,(p.offsetWidth+18)/2/w);r.oy=-.025;r.pk=clamp(1.5/(w/h),1,1.5)}}
-addEventListener('keydown',e=>{if(e.target.matches('input,select')||ui?.dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();A.step(1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();A.step(-1)}else if(k==='Home')A.goto(0);else if(k===' '&&!e.target.matches('button,summary,a')){e.preventDefault();A.play()}else if(k==='Escape'&&!ui.vill.hidden)ui.vill.querySelector('.x').click()});
+// szabad bejárásnál a nyilak (és W, A, S, D) a tájon visznek, a történetben fejezetet lapoznak
+const KEY={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1],a:[-1,0],d:[1,0],w:[0,1],s:[0,-1]},held=new Set(),keys=()=>{if(!A.rig)return;let x=0,y=0;for(const k of held){x+=KEY[k][0];y+=KEY[k][1]}A.rig.key=[Math.sign(x),Math.sign(y)]},rel=k=>{if(held.delete(k))keys()};
+addEventListener('keyup',e=>{rel(e.key);rel(e.key.toLowerCase())});addEventListener('blur',()=>{held.clear();keys()});
+addEventListener('keydown',e=>{if(e.target.matches('input,select')||ui?.dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,m=KEY[k]?k:KEY[k.toLowerCase()]?k.toLowerCase():'';if(m&&A.m==='free'&&A.rig){e.preventDefault();if(!e.repeat){A.rig.grab();held.add(m);keys();const k=A.rig.key;A.rig.kv=[k[0]*.6,k[1]*.6]}return}if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();A.step(1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();A.step(-1)}else if(k==='Home')A.goto(0);else if(k===' '&&!e.target.matches('button,summary,a')){e.preventDefault();A.play()}else if(k==='Escape'&&!ui.vill.hidden)ui.vill.querySelector('.x').click()});
 ui=new UI(A);ui.v3=new THREE.Vector3();ui.paint();ui.setPlay(false);
 const first=()=>{const c=CH.findIndex(c=>c.id===Q.get('ch')),y=parseFloat(Q.get('ev'));if(isFinite(y)){A.S=clamp(toS(y),S0,S1);A.goto(0,{now:1});A.S=clamp(toS(y),S0,S1);A.m='x';A.mode('free')}else A.goto(c>0?c:0,{now:1})};
 async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U,CAST},{Sky},LD,PL,{villages},{applyEra,core,count:eraCount},{Scenes,landmarks,disasters},{Rig},{Life},{Grass},{Post}]=await Promise.all(['geo','textures','materials','sky','land','plants','houses','era','scenes','rig','life','grass','post'].map(m=>import(`./${m}.js`)));const{L,ground,SITE}=LD;
@@ -47,10 +54,10 @@ async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U
   // szálankénti fű csak ott, ahol a grafikus kártya biztosan tudja; máshol marad a fűcsomó
   let grass=null;if(Q.get('grass')!=='0'&&(ren.extensions.has('EXT_color_buffer_float')||ren.extensions.has('EXT_color_buffer_half_float')))try{grass=new Grass(ren,ter,low?.5:1,ground);LD.GA.on=true;scene.add(grass.g)}catch(e){console.warn('fű',e);grass=null;LD.GA.value=0}await prog(84);const vil=villages(M,low);scene.add(vil);await prog(90);
   const C={M,T,L,U,low,S:()=>A.S};scene.add(landmarks(C));const sc=new Scenes(C);scene.add(sc.g);const dis=disasters(C,vil.userData.list);scene.add(dis);const life=new Life(C,vil.userData.list,calm);scene.add(life.g);await prog(95);
-  const rig=A.rig=new Rig(cam,cv);rig.onUser=()=>{if(seq)seq.user=1;stop()};
+  const rig=A.rig=new Rig(cam,cv);rig.onUser=()=>{if(seq)seq.user=1;stop()};rig.onDouble=(x,y)=>{const p=rig.pick(x,y);if(!p)return;ui.ring(x,y);A.fly(...p)};
   G={where:k=>k==='c'?[0,0]:k==='zitf'?[3915,85]:sc.pos(k)||SITE[k],site:(v,y)=>{const k=v==='pat'&&y<1762?'pat0':v,c=core(k,eraCount(k,y));return c?[c[0],c[1]]:SITE[k]},need:c=>{for(const s of c.sh)sc.pos(s[0])&&s[0]!=='zitf'&&s[0]!=='c'&&sc.has(s[0])&&sc.need(s[0])},ahead:(a,b)=>sc.ahead(a,b)};
   const size=()=>{const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;layout();ui.paint();if(A.m==='story'&&ui.i!==w){ui.chapter(A.ch)}};let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,120)});ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;
-  cv.addEventListener('click',()=>{});const v3=new THREE.Vector3();let time=0,idle=0,ms=16,nf=0,up=0,ups=0;if(calm)U.uWind.value=.12;
+  const v3=new THREE.Vector3();let time=0,idle=0,ms=16,nf=0,up=0,ups=0;if(calm)U.uWind.value=.12;
   const wide=()=>rig.v.d*rig.k>430;
   function upd(dt){time+=dt;U.uTime.value=time;if(!calm){U.uCs.value.x=time*.00042;U.uCs.value.y=time*.00016}const s=seq;if(s){s.t+=dt;const e=s.t-s.sec,q=s.q;if(rew){const u=clamp(s.t/s.sec);A.S=lerp(s.from,q.a,u*u*(3-2*u));if(u>=1)rew=0}else if(!s.keep){if(e<0)A.S=lerp(s.from,q.a,clamp(s.t/s.sec));else A.S=lerp(q.a,q.b,clamp(e/Math.min(q.h,9)))}
       if(e>=0&&!s.user&&!rig.f){rig.drift=q.d>3000?.55:q.d>300?1.0:q.d>45?1.5:1.5*Math.cos(e*.11);if(e>q.h&&s.i<CH[s.c].sh.length-1){const n=CH[s.c].sh[s.i+1],p=CH[s.c].sh[s.i],far=Math.hypot(n[1]-p[1],n[2]-p[2])+(n[0]!==p[0]?900:0);run(s.c,s.i+1,clamp(3+far/1500,3.4,5.5))}}

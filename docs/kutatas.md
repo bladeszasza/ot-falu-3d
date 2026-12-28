@@ -384,7 +384,75 @@ A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA]
 
 ---
 
-## 12. Nyitott kérdések
+## 12. Látnivalók ma
+
+Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk mellett a forrással. A képük saját rajz, a községi honlapok és az adatbázisok fényképeit csak megnéztük, nem vettük át. Magánszemélyek (adományozók, kőfaragók) nevét nem írjuk ki.
+
+**A hely jele.** *OSM*: az OpenStreetMap pontja vagy épülete. *Légi fotó*: saját leolvasás a 2023-as szlovák légi felvételről (© GKÚ, NLC, CC BY 4.0). *Nincs*: a pontos helyét nem találtuk, ezért nincs a térképen.
+
+### Pat
+
+| Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
+|---|---|---|---|---|
+| Szent Vendel-templom | Középkori eredetű; szakaszai az 5. és 7. fejezetben. Szent Vendel a pásztorok és az állattartók védőszentje | OSM | 🟦 | [műemlékek][op_pam_hu], [Pat község][op_hist] |
+| Fakereszt a templom mellett | 1996-ban hozták ide a Mákosok nevű határrészről; az itteni régebbi keresztet az árvíz tönkretette | a templom mellett | 🟦 | [Pat község][op_hist] |
+| **Lourdes-i barlang** | **1933**, terméskőből, a volt iskola előtt. **Hogy miért építették, egyik forrásban sem találtuk.** | légi fotó és két fénykép alapján, kb. 10 m-re pontos | 🟦 | lásd a táblázat alatt |
+| Hősök emlékműve | 1940, a két világháború pati áldozatainak nevével. 1914–18: 56 bevonult férfiból 17, a második háborúban 14 pati halt meg. A táblát 1945 után egészítették ki. Az oszlopon turulmadár | légi fotó | 🟦 | [Pat község][op_hist_hu]. 2018-ban külön első világháborús emlékmű is készült ([visitdanube.eu][vd_ww1]); annak a helyét nem ismerjük |
+| Árvízi emlékmű az iskolaparkban | Az 1965-ös árvíz után; betonlapokon a Duna hullámai és egy virág, a hátoldalon a segítő járások: Senica, Hodonín, Praha-východ | légi fotó, a park hátsó része | 🟦 | [Pat község][op_hist], [visitdanube.eu][vd_pov]. Az évét nem írják. A magyar nyelvű oldal „Szenc járást" ír, de a szlovák szöveg és a pati utcanevek (Senická, Hodonínska, Pražská) szerint Senica a helyes |
+| Emlékkő a gátszakadásnál | két álló kő, „PATINCE" felirattal és 1965 júniusának dátumával; „ott áll, ahol Pathon átszakadt a gát" | nincs | 🟦 | [műemlékek][op_pam_hu] |
+| Kereszt a főútnál (Mákosok) | 1996, műkő, öntöttvas korpusszal; a templom mellé vitt fakereszt helyén | OSM | 🟦 | [Pat község][op_hist] |
+| Korlátos kőgát | 1901, a Duna szabályozásakor épült | légi fotó, a volt iskola előtt, a töltésen | 🟦 | [Pat község][op_hist] („a mai óvoda mellett") |
+| Gőzszivattyú-telep | 1897, a vidék víztelenítésére | OSM | 🟦 | [Pat község][op_hist] |
+| Termálfürdő | 1958-ban új kutat fúrtak, utána épült ki a fürdő; az 1965-ös árvíz elöntötte | OSM | 🟦 | [Pat község][op_hist] |
+
+**A pati Lourdes-i barlangról, forrásonként:**
+
+- A községi honlap [műemlékoldala][op_pam_hu]: „épült 1933-ban", alatta a barlang táblájának imája Szűz Máriához, amely a bűnök feloldásáért könyörög. A fényképen terméskőből rakott, lépcsősen keskenyedő fal, zöld keretes, üvegezett, íves fülke, benne a lourdes-i Mária és a térdelő Bernadett szobra, alatta ovális kőtábla.
+- A honlap [szlovák története][op_hist]: a barlang az **iskola előtt** áll, kőből épült 1933-ban, van benne hálaadó tábla, és az eredeti Mária-szobor áll a nyílásban.
+- A honlap [magyar története][op_hist_hu] a hálaadó táblát a **templom belsejében** lévő kis lourdes-i barlangoknál említi, a szabadtérit nem. A két nyelvű szöveg tehát eltér.
+- A [Szakrális Kisemlék Archívum][szka_pat] (Liszka József, 2010) kőből és betonból készültnek, jó állapotúnak írja, és a **19. századra** teszi. Az oldalon a község által megadott 1933 szerepel.
+- Az építés okát egyik sem írja le. Azt, hogy „hálából épült", a hálaadó táblából csak sejteni lehetne, ezért az oldalon nem állítjuk.
+
+### Izsa
+
+| Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
+|---|---|---|---|---|
+| Szent Mihály-templom | 16. századi eredet, 1721 körüli újjáépítés, földrengéskárok 1763-ban és 1773-ban | OSM | 🟦 | [Izsa község][iza_kos]. A honlap szerint „véglegesen 1744-ben" állították helyre; ez nem illik a későbbi földrengésekhez, ezért nem vettük át |
+| Nepomuki Szent János szobra | homokkő, süttői márvány talapzaton; évszámot a község nem ír, az archívum a 19. századra teszi | OSM | 🟦 | [Izsa község][iza_poz], [Szakrális Kisemlék Archívum][szka_iza] |
+| Református templom | 1871, felújítva 1995-ben | OSM | 🟦 | [Izsa község][iza_kos] |
+| Evangélikus templom | alapkő: 1997. július 19., a szlovákok áttelepítésének 50. évfordulóján; felszentelés: 2012. június 16. | OSM | 🟦 | [Izsa község][iza_kos] |
+| Árvízi emlékmű | az 1965-ös árvíz után: három márványoszlop, a három segítő járás (Uherské Hradiště, Trenčín, Šumperk) és a Duna hullámai. 1995-ben hozták mai helyére a református templom elől | OSM | 🟦 | [Izsa község][iza_kri] |
+| A temető nagykeresztje | 1788, süttői márvány, barokk; a temető legmagasabb pontján, a kápolna mögött. A másik nagykereszt 1878-as | OSM (a kápolna) | 🟦 | [Izsa község][iza_poz] |
+| Út menti kereszt Pat felé | 1950, műkő; „PAX, BÉKE" | OSM | 🟦 | [Izsa község][iza_kri] |
+| Török híd | kis íves híd a szivattyútelepnél; „azt mondják", török kori | OSM | 🟥 | [Izsa község][iza_poz] |
+| Római és néprajzi múzeum | a leányvári erőd leletei és a falu néprajza | OSM | 🟦 | [visitdanube.eu][vd_muz] |
+
+### Virt
+
+| Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
+|---|---|---|---|---|
+| Szentháromság-templom | 18. század első fele, barokk; eredetileg temetőkápolna | OSM | 🟦 | [Virt község][virt_o] |
+| Baróti Szabó Dávid sírja | költő, nyelvújító, jezsuita (1739–1819); 1799-től haláláig Virten élt egykori tanítványánál. A sír nemzeti kulturális emlék | a temető; a sír helyét nem ismerjük | 🟦 | [Virt község][virt_o]. A faluban mellszobra is áll; a helyét és az évét nem találtuk. (A Köztérkép 19742-es lapja a székelyföldi Barót szobráról szól, nem a virtiről.) |
+| Pyber-kastély | 18. század eleje, barokk; a Zsitva-parti kúriák közül egyedül ez maradt meg | OSM | 🟦 | [Virt község][virt_o] |
+
+### Zsitvatő
+
+| Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
+|---|---|---|---|---|
+| A zsitvatoroki béke emlékműve | 2006, az 1606-os béke 400. évfordulójára. Kerek mészkőasztal fölött három lábú acélív hat haranggal: a két hadviselő fél és a közvetítő | OSM | 🟦 | [Köztérkép][kt_beke] |
+| Második világháborús emlékmű | 1945 márciusában itt szállt partra a szovjet flottilla | OSM | 🟦 | [Dunaradvány község][rad_o] |
+
+### Dunaradvány
+
+| Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
+|---|---|---|---|---|
+| Református templom | 17. század első fele; átépítve 1790-ben és 1925-ben | OSM | 🟦 | [Dunaradvány község][rad_o]; [Borovszky][bk7] 1697-es átalakítást említ |
+| Magyarok Nagyasszonya-templom | 1893-ban kápolna, 1900-ban templommá bővítették | OSM | 🟦 | [Dunaradvány község][rad_o]. A [Pamiatky na Slovensku][pam_rad] 1833-at ír. A magyar név az OpenStreetMapről való; a község Szűz Mária-templomnak írja |
+| A második világháború áldozatainak emlékoszlopa | 1994, a református templom mellett, a Duna-parton | OSM | 🟦 | [vets.cz][vets_rad] |
+
+---
+
+## 13. Nyitott kérdések
 
 1. Melyik évben terelték át a Zsitvát, és mikor zárult le a dunai torkolat?
 2. Hol húzódott pontosan az 1965-ös elöntés határa Dunaradvány, Virt és Zsitvatő felé, és volt-e ott házveszteség?
@@ -401,12 +469,14 @@ A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA]
 13. Mikori a molnárveszedelem, és meddig táncolták Dunaradványon?
 14. Mi áll az izsai lakodalomról 1935-ben és a dunaradványi lakodalomról 1976-ban közölt néprajzi írásokban? Csak a címüket találtuk meg, a szövegüket nem.
 15. Áll-e még tetejes fakereszt az izsai temetőben?
+16. Kik és miért építették 1933-ban a pati Lourdes-i barlangot, és mi áll a hálaadó tábláján?
+17. Hol áll pontosan a pati gátszakadás emlékköve és a 2018-as első világháborús emlékmű?
 
 **Amit kihagytunk:** azt az állítást, hogy a vidék a 9. században lett a Magyar Királyság része. Ez téves, a királyság 1000 körül jött létre.
 
 ---
 
-## 13. Az oldalhoz használt nyílt adatok
+## 14. Az oldalhoz használt nyílt adatok
 
 - **OpenStreetMap** (folyók, tavak, utak, belterületek, folyamkilométerek): © OpenStreetMap közreműködői, [ODbL](https://www.openstreetmap.org/copyright).
 - **Terrain Tiles** (AWS Open Data, Mapzen/Tilezen): a magasság alapja, erősen simítva. Forrásadat: SRTM (NASA/USGS) és EU-DEM (az Európai Unió Copernicus-programja). [Részletek](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
@@ -414,6 +484,21 @@ A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA]
 
 [op_hist]: https://www.obecpatince.sk/obec-2/historia-1/
 [op_pam]: https://www.obecpatince.sk/obec-2/pamiatky/
+[op_pam_hu]: https://www.obecpatince.sk/kozsegunk/muemlekeink/
+[op_hist_hu]: https://www.obecpatince.sk/kozsegunk/tortenelmunk/
+[szka_pat]: https://szka.adatbank.sk/szakralis-kisemlek/pat-patince/
+[szka_iza]: https://szka.adatbank.sk/?site_section=sacralarchive&searchsettl=Izsa%20%5BI%C5%BEa%5D
+[vd_ww1]: https://visitdanube.eu/zaujimavost/pamatnik-obetiam-i-svetovej-vojny-3/
+[vd_pov]: https://visitdanube.eu/zaujimavost/pamatnik-povodne/
+[vd_muz]: https://visitdanube.eu/zaujimavost/rimske-a-narodopisne-muzeum-kelemantia/
+[iza_kos]: https://www.iza.sk/obec-2/pamiatky/kostoly/
+[iza_poz]: https://www.iza.sk/obec-2/pamiatky/pozoruhodnosti/
+[iza_kri]: https://www.iza.sk/obec-2/pamiatky/kamenne-krize-a-pamiatky/
+[virt_o]: https://www.obecvirt.sk/obec-kozseg/o-obci-rolunk/
+[rad_o]: https://www.radvannaddunajom.sk/obec/
+[pam_rad]: https://www.pamiatkynaslovensku.sk/radvan-nad-dunajom-kostol-panny-marie
+[vets_rad]: https://www.vets.cz/vpm/mista/obec/3478-radvan-nad-dunajom/
+[kt_beke]: https://www.kozterkep.hu/22544/zsitvatoroki-bekekotes-emlekmuve
 [pat_eo]: https://www.e-obce.sk/obec/patince/2-historia.html
 [iza_eo]: https://www.e-obce.sk/obec/iza/2-historia.html
 [iza_sk]: https://www.slovensko.sk/sk/institucie/o-institucii/informacie-o-obci/_42887f11-6c31-44d4-af46-566c32b9a728
