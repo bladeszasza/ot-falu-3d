@@ -427,7 +427,7 @@ A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA]
 
 Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk mellett a forrással. A képük saját rajz, a községi honlapok és az adatbázisok fényképeit csak megnéztük, nem vettük át. Magánszemélyek (adományozók, kőfaragók) nevét nem írjuk ki.
 
-Az oldalon mind a 27 látnivalónak saját lapja van: a falu lapján a „Látnivalók ma" fülön, az utolsó fejezetben és a szabad bejárásban a tájra tett jelekre kattintva. Közvetlen cím is adható, például `?hely=pbar` a pati barlang.
+Az oldalon mind a 29 látnivalónak saját lapja van. Ezeket a falu lapján a „Látnivalók ma” fülről, az utolsó fejezetből vagy a szabad bejárásban a tájra tett jelekre kattintva lehet megnyitni. Közvetlen cím is adható, például `?hely=pbar` a pati barlang.
 
 **A hely jele.** *OSM*: az OpenStreetMap pontja vagy épülete. *Légi fotó*: saját leolvasás a 2023-as szlovák légi felvételről (© GKÚ, NLC, CC BY 4.0). *Nincs*: a pontos helyét nem találtuk, ezért nincs a térképen.
 
@@ -437,7 +437,7 @@ Az oldalon mind a 27 látnivalónak saját lapja van: a falu lapján a „Látni
 
 | Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
 |---|---|---|---|---|
-| Szent Vendel-templom | Középkori eredetű; szakaszai az 5. és 7. fejezetben. Szent Vendel a pásztorok és az állattartók védőszentje | OSM | 🟦 | [műemlékek][op_pam_hu], [Pat község][op_hist] |
+| Szent Vendel-templom | Középkori eredetű; szakaszai az 5. és 7. fejezetben. Szent Vendel a pásztorok és az állattartók védőszentje | OSM | 🟦 | [műemlékek][op_pam_hu], [Pat község][op_hist], [Apsida, 2026](https://vvvw.apsida.sk/c/14207/patince) |
 | Fakereszt a templom mellett | 1996-ban hozták ide a Mákosok nevű határrészről; az itteni régebbi keresztet az árvíz tönkretette. **Néhány éve kikorhadt, ma már nem áll** (helyi lakos közlése, 2026); a képen meghagytuk, a lapja megírja | a templom mellett | 🟦 | [Pat község][op_hist], helyi közlés |
 | **Lourdes-i barlang** | **1933**, terméskőből, a volt iskola előtt. **Hogy miért építették, egyik forrásban sem találtuk.** | légi fotó és két fénykép alapján, kb. 10 m-re pontos | 🟦 | lásd a táblázat alatt |
 | Hősök emlékműve | 1940, a két világháború pati áldozatainak nevével. 1914–18: 56 bevonult férfiból 17, a második háborúban 14 pati halt meg. A táblát 1945 után egészítették ki. Az oszlopon turulmadár | légi fotó | 🟦 | [Pat község][op_hist_hu]. 2018-ban külön első világháborús emlékmű is készült ([visitdanube.eu][vd_ww1]); annak a helyét nem ismerjük |
@@ -445,8 +445,8 @@ Az oldalon mind a 27 látnivalónak saját lapja van: a falu lapján a „Látni
 | Emlékkő a gátszakadásnál | két álló kő, „PATINCE" felirattal és 1965 júniusának dátumával; „ott áll, ahol Pathon átszakadt a gát" | nincs | 🟦 | [műemlékek][op_pam_hu] |
 | Kereszt a főútnál (Mákosok) | 1996, műkő, öntöttvas korpusszal; a templom mellé vitt fakereszt helyén | OSM | 🟦 | [Pat község][op_hist] |
 | Korlátos kőgát | 1901, a Duna szabályozásakor épült | légi fotó, a volt iskola előtt, a töltésen | 🟦 | [Pat község][op_hist] („a mai óvoda mellett") |
-| Gőzszivattyú-telep | 1897, a vidék víztelenítésére | OSM | 🟦 | [Pat község][op_hist] |
-| Termálfürdő | 1958-ban új kutat fúrtak, utána épült ki a fürdő; az 1965-ös árvíz elöntötte | OSM | 🟦 | [Pat község][op_hist] |
+| Gőzszivattyú-telep | 1897, a vidék víztelenítésére | OSM | 🟦 | [Pat község][op_hist], [a telep és a kémény fényképei](https://www.planetslovakia.sk/pamiatky/precerpavacia-stanica-patince) |
+| Termálfürdő | 1958-ban új kutat fúrtak, utána épült ki a fürdő. Az 1965-ös árvíz elöntötte | légi fotó | 🟦 | [Pat község][op_hist], [a fürdő mai képei](https://wellnesspatince.sk/thermal-park/) |
 
 **A pati Lourdes-i barlangról, forrásonként:**
 
@@ -471,13 +471,17 @@ Az oldalon mind a 27 látnivalónak saját lapja van: a falu lapján a „Látni
 | Út menti kereszt Pat felé | 1950, műkő; „PAX, BÉKE" | OSM | 🟦 | [Izsa község][iza_kri] |
 | Török híd | kis íves híd a szivattyútelepnél; „azt mondják", török kori | OSM | 🟥 | [Izsa község][iza_poz] |
 | Római erőd (Leányvár, Kelemantia) | 2–4. század. Ma egész évben nyitott szabadtéri bemutató: a déli erődítés jelzett vonala a déli kapuval, köztes és saroktornyokkal; az északi kapu és az északi saroktornyok alaprajza; barakk, kút, víztartó, ismertető táblák. 1990 óta nemzeti kulturális emlék, 2021 óta a világörökség része | OSM | 🟩 | [Régészeti Intézet, SAV][sav_kel], [Dunai limes][ldl], [UNESCO][whc]. A maradványok rajza egyszerűsített, a leírás alapján |
-| Római és néprajzi múzeum | 2013-ban nyílt; a leányvári erőd leletei, a falu néprajza és az izsai hímzés | OSM | 🟦 | [visitdanube.eu][vd_muz] |
+| Kelemantia Római Kori és Néprajzi Múzeum | 2013-ban nyílt. A leányvári erőd leleteit és az izsai hímzéseket is bemutatja. Az udvarban 2021-ben tizenhat kézműves műhely nyílt | OSM | 🟦 | [visitdanube.eu][vd_muz], [Izsa község][iza_inv] |
+| Nyugati őrtorony | 2021-ben átadott, római mintájú kilátó Komárom felől | légi fotó | 🟦 | [Izsa község][iza_inv], [fénykép, 2025](https://hiking.dennikn.sk/ga/74300/rimska_strazna_veza_v_izi.html) |
+| Keleti őrtorony | 2021-ben átadott kilátó Pat felől, az árvízvédelmi töltés mellett | légi fotó | 🟦 | [Izsa község][iza_inv] |
+
+A múzeum és a két kilátó alaprajzához a 2023-as légi felvételt használtuk. A magasságokat fényképek alapján becsültük. A rajzon az egyszerűsített töltés miatt a keleti torony mintegy 1,6 méterrel, a kerékpáros pihenő mintegy 7,5 méterrel került közelebb az úthoz.
 
 ### Virt
 
 | Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
 |---|---|---|---|---|
-| Szentháromság-templom | 18. század első fele, barokk; eredetileg temetőkápolna | OSM | 🟦 | [Virt község][virt_o] |
+| Szentháromság-templom | 18. századi barokk temetőkápolna. A tornyot 1945 után építették hozzá. A modellben 1946-tól látható, az építés pontos évét nem ismerjük | OSM | 🟦 | [Virt község][virt_o], [Pamiatky na Slovensku](https://www.pamiatkynaslovensku.sk/virt-kostol-najsvatejsej-trojice) |
 | Baróti Szabó Dávid sírja | költő, nyelvújító, jezsuita (1739–1819); 1799-től haláláig Virten élt egykori tanítványánál. A sír nemzeti kulturális emlék | a temető; a sír helyét nem ismerjük | 🟦 | [Virt község][virt_o]. A faluban mellszobra is áll; a helyét és az évét nem találtuk. (A Köztérkép 19742-es lapja a székelyföldi Barót szobráról szól, nem a virtiről.) |
 | Pyber-kastély | 18. század eleje, barokk; a Zsitva-parti kúriák közül egyedül ez maradt meg | OSM | 🟦 | [Virt község][virt_o] |
 
@@ -541,6 +545,7 @@ Az oldalon mind a 27 látnivalónak saját lapja van: a falu lapján a „Látni
 [bern]: https://aleteia.org/2023/12/07/st-bernadette-was-canonized-90-years-ago-on-december-8/
 [sav_kel]: https://archeol.sav.sk/kelemantia/pamiatkakelen.htm
 [whc]: https://whc.unesco.org/en/list/1608
+[iza_inv]: https://www.iza.sk/kozseg/beruhazasok/
 [vd_muz]: https://visitdanube.eu/zaujimavost/rimske-a-narodopisne-muzeum-kelemantia/
 [iza_kos]: https://www.iza.sk/obec-2/pamiatky/kostoly/
 [iza_poz]: https://www.iza.sk/obec-2/pamiatky/pozoruhodnosti/
