@@ -28,9 +28,10 @@ All pictures are reconstructions drawn by the site itself.
 
 ## Using it
 
-- **Story:** 22 chapters. Step with the arrow keys, by swiping the text card, or with the buttons. The play button runs through them.
+- **Story** runs for about 13 minutes across 22 chapters and 70 camera shots. Choose Start on the cover to play the story. Step between chapters with the arrow keys, by swiping the text card, or with the buttons.
+- **Share a scene** by pausing playback and copying the address. The link opens at the start of that shot and waits for Play. The `kep` parameter counts from 1 within each chapter. Try [the monk by the fishing village](https://bladeszasza.github.io/ot-falu-3d/?ch=hal&kep=2) or [the embankment construction](https://bladeszasza.github.io/ot-falu-3d/?ch=ice&kep=3).
 - **Explore:** drag the time bar and click a village. Double-click any spot to fly there, or use the village buttons and the arrow keys. Drag with the right mouse button, or with two fingers, to move across the map.
-- **Sights today:** 27 churches, crosses, memorials and other places at their real positions, each with a short note on when and why it was built, and where that information comes from. Open them from a village card, or click a marker in the landscape. Every sight has its own link, for example `?hely=pbar` for the Lourdes grotto of Patince.
+- **Sights today** includes 29 places, each with a short history, sources and a note on location accuracy. Open a village card or click a marker in the landscape. In Iža, visit the [museum](https://bladeszasza.github.io/ot-falu-3d/?hely=imuz), [western watchtower](https://bladeszasza.github.io/ot-falu-3d/?hely=itorw) and [eastern watchtower](https://bladeszasza.github.io/ot-falu-3d/?hely=itore).
 - **Compare:** estimated house counts, disasters, building materials and first mentions of the five villages side by side. A separate table shows which disaster struck which villages at the same time; click a year to see it in the landscape.
 - **Look closer:** drag to turn, zoom with the mouse wheel or two fingers. You can get within about two metres of the people.
 
