@@ -64,9 +64,9 @@ async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U
   const size=()=>{const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;layout();ui.paint();if(A.m==='story'&&ui.i!==w){ui.chapter(A.ch)}};let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,120)});ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;
   const v3=new THREE.Vector3();let time=0,idle=0,ms=16,nf=0,up=0,ups=0;if(calm)U.uWind.value=.12;
   const wide=()=>rig.v.d*rig.k>430;
-  function upd(dt){time+=dt;U.uTime.value=time;if(!calm){U.uCs.value.x=time*.00042;U.uCs.value.y=time*.00016}const s=seq;if(s){s.t+=dt;const e=s.t-s.sec,q=s.q;if(rew){const u=clamp(s.t/s.sec);A.S=lerp(s.from,q.a,u*u*(3-2*u));if(u>=1)rew=0}else if(!s.keep){if(e<0)A.S=lerp(s.from,q.a,clamp(s.t/s.sec));else A.S=lerp(q.a,q.b,clamp(e/Math.min(q.h,9)))}
+  function upd(dt){time+=dt;U.uTime.value=time;if(!calm){U.uCs.value.x=time*.00042;U.uCs.value.y=time*.00016}const s=seq;if(s){s.t+=dt;const e=s.t-s.sec,q=s.q;if(rew){const u=clamp(s.t/s.sec);A.S=lerp(s.from,q.a,u*u*(3-2*u));if(u>=1)rew=0}else if(!s.keep){if(e<0)A.S=lerp(s.from,q.a,clamp(s.t/s.sec));else A.S=lerp(q.a,q.b,clamp(e/Math.min(q.h,14)))}
       if(e>=0&&!s.user&&!rig.f){rig.drift=q.d>3000?.55:q.d>300?1.0:q.d>45?1.5:1.5*Math.cos(e*.11);if(e>q.h&&s.i<CH[s.c].sh.length-1){const n=CH[s.c].sh[s.i+1],p=CH[s.c].sh[s.i],far=Math.hypot(n[1]-p[1],n[2]-p[2])+(n[0]!==p[0]?900:0);run(s.c,s.i+1,clamp(3+far/1500,3.4,5.5))}}
-      if(A.playing&&e>0){A.pt=(A.pt||0)+dt;const need=CH[s.c].veg||10;/* az utolsó kép ennyi másodpercig látszik lejátszáskor */if(s.i===CH[s.c].sh.length-1&&A.pt>need){A.pt=0;if(A.ch<CH.length-1)A.goto(A.ch+1);else stop()}}}
+      if(A.playing&&e>0){A.pt=(A.pt||0)+dt;const need=q.h;if(s.i===CH[s.c].sh.length-1&&A.pt>need){A.pt=0;if(A.ch<CH.length-1)A.goto(A.ch+1);else stop()}}}
     if(vfree){vfree.t+=dt/(vfree.sec||2.6);A.S=lerp(vfree.a,vfree.b,clamp(vfree.t));if(vfree.t>=1){vfree=null;url()}freeS()}
     const S=A.S,Y=toY(S);U.uS.value=S;applyEra(S,Y);if(rew){L.uFl.value.set(-1,-1,-1);L.uIce.value=0}dis.visible=life.g.visible=!rew;
     if(skyT<1||skyN){skyN=0;skyT=Math.min(1,skyT+dt/skySec);const m=mixs(skyA,skyB,skyT);sky.apply(m);L.uGold.value=m.gold;L.uFall.value=m.fall;PL.PU.uLeaf.value=m.leaf>.5?1:0;LD.LEAFW.value=m.leaf}
