@@ -61,7 +61,7 @@ float dc=far;
   float bm=min(ed.x*${O.W}.,ed.y*${O.H}.),inr=smoothstep(-350.,350.,bm-420.+(n0.r-.5)*2200.+(n0.g-.5)*1200.);vec3 rk=mix(vec3(.9,.45,.75),texture2D(uRank,uv).rgb,inr);rk.g=mix(rk.g,n0.r*.7+.2-smoothstep(30.,60.,y)*.4,1.-inr);
   vec3 mead=mix(vec3(.128,.204,.054),vec3(.222,.246,.080),clamp(n1.r*.7+n0.g*.6-.15,0.,1.));mead=mix(mead,vec3(.36,.30,.14),clamp(uGold*.55+(n1.g-.5)*.5,0.,1.)*.75);mead=mix(mead,vec3(.26,.21,.115),uFall*.6);
   vec3 c=mead;gBare=0.;gGr=1.;gGh=.72+.65*n1.b;
-  float Cl=uClear.z>1.?smoothstep(uClear.z*.9,uClear.z*1.05,distance(p,uClear.xy)+(n1.g-.5)*60.):1.;float F=1.-smoothstep(uF-.05,uF+.05,rk.g+(n1.g-.5)*.16);F*=Cl;
+  float Cl=uClear.z>1.?smoothstep(uClear.z*.9,uClear.z*1.05,distance(p,uClear.xy)+(n1.g-.5)*60.):1.;float uf=mix(max(uF,.04),uF,inr),F=1.-smoothstep(uf-.05,uf+.05,rk.g+(n1.g-.5)*.16);F*=Cl;
 #ifdef COVER
   float ca=0.,cw=0.;
 #else
