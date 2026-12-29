@@ -47,7 +47,7 @@ Biztosság: **erős** (szakmai közlés vagy több független forrás), **közep
 
 **Nem tudjuk**, pontosan merre folyt a Duna és a Zsitva az egyes korokban. A 3D táj a mai Duna-medret, a virti tavat és a régi Zsitva-ág ma is látható nyomát használja. A mocsarak és a mellékágak kiterjedése ⬜ saját rekonstrukció.
 
-A mai erdők és tavak helye az OpenStreetMap szerinti. A fák fajtája, mérete és pontos helye ⬜ saját rekonstrukció; a sűrű erdő csak a szabad bejárásban, a mai időben látszik. Hét magasabban fekvő kis tavat a talajra rajzoltunk, mert a vizük szintjét nem ismerjük. A korukat sem ismerjük: az oldalon a csatornákkal együtt, 1900 körül jelennek meg, de ez nem keltezés.
+A mai erdők és tavak helye az OpenStreetMap szerinti, a térkép kb. 20 × 10 km-es részletes területén; azon túl a táj vázlatos. A korábbi korok erdeinek helye és kiterjedése ⬜ saját becslés. A mai erdők 1900 és 1990 között fokozatosan veszik át a helyüket, és ez sem keltezés. A fák fajtája, mérete és pontos helye ⬜ saját rekonstrukció; a sűrű erdő csak a szabad bejárásban, a mai időben látszik. Hét magasabban fekvő kis tavat a talajra rajzoltunk, mert a vizük szintjét nem ismerjük. A korukat sem ismerjük: az oldalon a csatornákkal együtt, 1900 körül jelennek meg, de ez nem keltezés.
 
 ---
 
