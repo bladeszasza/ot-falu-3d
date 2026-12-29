@@ -112,7 +112,7 @@ fort:[66.5,82,C=>{const s=new Sc(C,AT.fort),B=s.B,h=5.6,R=86,st=[1.0,.96,.88],tr
   for(let g=0;g<3;g++)for(let i=0;i<4;i++)for(const q of[-1,1])men.push(['leg',0,0,0,1,i%2?'#94352b':'#8c2f27',{path:so[q],v:1.1,loop:1,ph:.1,t:((.262-i*.0235+g/3)+1)%1}]);
   s.folk([['leg',17.8,88.9,.14,1,'#8c2f27'],['leg',7.5,90.3,.14,1,'#8c2f27'],['cent',14.6,96.6,-1.25,1.02,'#8c2f27'],...men,['civ',9,118,1.0,1,'#a99168',{c:'beszel',t:0}],['gerf',10.1,118.75,-2.14,1.02,'#7a6b4a',{c:'beszel',t:.5}],['lo',17.2,122.8,1.87,1,'#7a5034'],['kutya',8,121,2,1]]);
   s.at(13,124,.3,B=>P.cart(B,{load:'sack'}));s.tag(0,-60,15,'fort','f');s.tufts(2600,60,(x,z)=>z>92&&Math.abs(x)>4?1:0,{z:112});return s}],
-fortrom:[82,308,C=>{const s=new Sc(C,AT.fort),B=s.B,r=rng(4);s.at(0,0,.14,B=>{for(let k=0;k<4;k++)B.at(0,0,0,k*PI/2,()=>{for(let i=0;i<34;i++){const x=lerp(-84,84,(i+.5)/34);if(Math.abs(x)<5)continue;const h=.4+r()*r()*2.6;B.t([.92,.88,.80],()=>B.box('stone',x-2.5,-1,-86-r()*.5,x+2.5,h,-84.2+r()*.8,{bev:.15}))}for(let i=0;i<60;i++){const x=(r()-.5)*170,z=-84+(r()-.5)*8;B.t([.88,.84,.76],()=>B.ball('stone',x,.1,z,.5+r()*.7,.3+r()*.35,.45+r()*.5,6))}})});s.tag(0,-80,8,'fortrom','f');return s}],
+fortrom:[82,308,C=>{const s=new Sc(C,AT.fort),B=s.B,r=rng(4);s.at(0,0,.14,B=>{for(let k=0;k<4;k++)B.at(0,0,0,k*PI/2,()=>{for(let i=0;i<34;i++){const x=lerp(-84,84,(i+.5)/34);if(Math.abs(x)<5)continue;const h=.4+r()*r()*2.6;B.t([.92,.88,.80],()=>B.box('stone',x-2.5,-1,-86-r()*.5,x+2.5,h,-84.2+r()*.8,{bev:.15}))}for(let i=0;i<60;i++){const x=(r()-.5)*170,z=-84+(r()-.5)*8;B.t([.88,.84,.76],()=>B.ball('stone',x,.1,z,.5+r()*.7,.3+r()*.35,.45+r()*.5,6))}})});s.tag(12,84,5.6,'fortrom','f');return s}],
 avar:[84.5,101,C=>{const s=new Sc(C,AT.avar),B=s.B,r=rng(8);for(let j=0;j<7;j++)for(let i=0;i<9;i++){const x=(i-4)*4.4+(r()-.5)*1.4+(j%2)*1.6,z=-34+j*5+(r()-.5)*1.2;if(r()<.10||(Math.abs(x-3)<4&&Math.abs(z+3)<4))continue;P.mound(B,x,s.y(x,z),z,PI/2+(r()-.5)*.18,2.3,1.1,.34)}
   P.pit(B,3,s.y(3,-3),-3,1.25,PI/2+.1);s.at(1.0,-5.2,.2,B=>P.pot(B,'korso',0,0,0,1.1,[.46,.36,.30]));P.pot(B,'fazek',5.0,s.y(5,-4.4),-4.4,1.1,[.5,.38,.3]);s.at(5.4,-1.6,.5,B=>B.t([.62,.42,.28],()=>B.ball('wood',0,.12,0,.3,.12,.3,10)));
   // az egyetlen feltárt házrészlet: kemence és a gödör széle szilárd, a tető feltételezett
@@ -349,7 +349,7 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
   {const[x,z]=AT.fort,q=.14,y0=ground(x,z)-.05;e(B=>E.erod(B,(u,v)=>ground(x+u*cos(q)+v*sin(q),z+v*cos(q)-u*sin(q))-y0),x,z,q,1990,1700,4)}
   g.userData.tick=(cam,S)=>{for(const m of g.children){const[x,z,d,s0,s1]=m.userData.s;m.visible=S>s0&&S<s1&&(d>1e8||Math.hypot(cam.x-x,cam.y,cam.z-z)<d)}};
   return g}
-const POS={reng:AT.ch,gat77:[300,1032],breach:BREACH,virtg:[2790,-330]};
+const POS={fortrom:AT.fort,reng:AT.ch,gat77:[300,1032],breach:BREACH,virtg:[2790,-330]};
 export class Scenes{constructor(C){this.C=C;this.m={};this.g=new THREE.Group();this.tags=[]}
   has(k){return!!S[k]}
   pos(k){return AT[k]||POS[k]}
