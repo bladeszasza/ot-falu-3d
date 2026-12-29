@@ -40,7 +40,7 @@ ev:{z1075:'Opátstvo dostáva jedenásť rybárov',z1158:'Vyberá sa mýto, v ro
 si:{
  pbar:['Lurdská jaskyňa','Postavili ju z lomového kameňa pred školou. Stojí v nej Panna Mária, vedľa nej kľačí Bernadeta. Pripomína jaskyňu vo francúzskych Lurdoch, kde Bernadeta v roku 1858 podľa svojich videní uvidela Máriu. Kto a prečo ju v Patinciach postavil, sme v žiadnom prameni nenašli. Na tabuľke pod výklenkom je modlitba za odpustenie hriechov. Bernadetu vyhlásili za svätú práve v decembri 1933; či to bol dôvod, nevieme.'],
  pch:['Kostol svätého Vendelína','Najstaršia budova obce, z 12. storočia. Istý čas bola v ruinách a viackrát ju obnovili. Svätý Vendelín je patrónom pastierov.','12. storočie'],
- pkf:['Drevený kríž pri kostole','Priniesli ho sem z časti chotára zvanej Mákosok. Starší kríž na tomto mieste zničila povodeň. Pred niekoľkými rokmi spráchnivel a dnes už nestojí: aj on patrí minulosti. Na obraze ho ešte vidieť.'],
+ pkf:['Drevený kríž pri kostole','Priniesli ho sem z časti chotára zvanej Mákosok. Starší kríž na tomto mieste zničila povodeň. Prinesený kríž pred niekoľkými rokmi spráchnivel a dnes už nestojí: aj on patrí minulosti. Na obraze ho ešte vidieť.'],
  phos:['Pamätník padlým','Pripomína obyvateľov Patiniec, ktorí zahynuli v oboch svetových vojnách: v prvej 17, v druhej 14. Na vrchole stĺpa sedí vták turul.'],
  parv:['Pamätník povodne','Pamiatka na povodeň z roku 1965 v školskom parku: na betónovej doske sú vlny Dunaja a kvet. Na zadnej strane sú okresy, ktoré pomohli: Senica, Hodonín a Praha-východ.','po roku 1965'],
  pgat:['Kamenná hrádza so zábradlím','Vznikla pri regulácii Dunaja, vedľa dnešnej materskej školy.'],

@@ -40,7 +40,7 @@ ev:{z1075:'Tizenegy halászt kap az apátság',z1158:'Vámot szednek, 1373-ban r
 si:{
  pbar:['Lourdes-i barlang','Terméskőből rakták az iskola elé. Benne Szűz Mária áll, mellette Bernadett térdel. A franciaországi Lourdes barlangját idézi, ahol Bernadett 1858-ban, a látomásai szerint, Máriát látta. Hogy Paton kik és miért építették, egyik forrásban sem találtuk. A fülke alatti táblán imádság áll a bűnök bocsánatáért. Bernadettet éppen 1933 decemberében avatták szentté; hogy ez volt-e az ok, nem tudjuk.'],
  pch:['Szent Vendel-templom','A falu legrégebbi épülete, a 12. századból. Romként is állt, többször újjáépítették. Szent Vendel a pásztorok védőszentje.','12. század'],
- pkf:['Fakereszt a templomnál','A Mákosok nevű határrészről hozták ide. Az itteni régebbi keresztet az árvíz tönkretette. Néhány éve kikorhadt, ma már nem áll: ez is a múlt része lett. A képen még látható.'],
+ pkf:['Fakereszt a templomnál','A Mákosok nevű határrészről hozták ide. Az itteni régebbi keresztet az árvíz tönkretette. Az idehozott kereszt néhány éve kikorhadt, ma már nem áll: ez is a múlt része lett. A képen még látható.'],
  phos:['Hősök emlékműve','A két világháború pati halottaira emlékeztet: az elsőben 17, a másodikban 14 falubeli halt meg. Az oszlop tetején turulmadár ül.'],
  parv:['Árvízi emlékmű','Az 1965-ös árvíz emléke az iskolaparkban: betonlapon a Duna hullámai és egy virág. A hátoldalán azok a járások állnak, amelyek segítettek: Senica, Hodonín és Praha-východ.','1965 után'],
  pgat:['Korlátos kőgát','A Duna szabályozásakor épült, a mai óvoda mellett.'],
