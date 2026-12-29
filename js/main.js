@@ -50,7 +50,14 @@ A.scrubEnd=S=>{A.scr=false;if(A.m==='story'){const c=chapterAt(S);if(c!==A.ch){A
 A.village=(v,tab)=>{stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.free();ui.village(v,tab);layout();url();if(!G)return;const n=toY(A.S)>=1990&&NOW[v],[x,z]=n||G.site(v,toY(A.S));A.rig.fly({x,z,d:small()?1500:n?n[2]:1050,az:196,el:27},3);A.rig.drift=.8;A.fc=-1;freeS()};
 A.when=(v,S)=>{A.village(v,'e');if(!G){return}const s0=A.S;G.ahead(S-2,S+2);vfree={a:s0,b:clamp(S,S0,S1),t:0};const[x,z]=G.site(v,toY(S));A.rig.fly({x,z,d:small()?1300:900,az:200,el:25},3);A.rig.drift=.8};
 // egy látnivaló: a mai képen odarepülünk, és megnyílik a lapja
-A.sight=(k,now)=>{const s=SIGHTS.find(q=>q.k===k);if(!s)return;stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.free();ui.sight(k);layout();url();if(!G)return;const r=A.rig,L=Math.hypot(s.x-r.v.x,s.z-r.v.z),[d,az,el,up=0]=s.c;if(A.S<S1-1){G.ahead(S1-1,S1);vfree={a:A.S,b:S1,t:0,sec:now?.01:2.6}}r.fly({x:s.x,z:s.z,y:G.y(s.x,s.z)+up,d:d*(small()?(r.pk||1)*.9:r.pk||1),az,el},calm||now?0:clamp(1.8+L/1900,2,4.8));r.drift=0;A.fc=-1;freeS()};
+// Álló képernyőn az adatlap fölötti szabad terület és a kép szélessége is határt szab.
+function sightScale(r,icon){
+  if(!small())return r.pk||1;
+  const wide=icon==='bath'||icon==='museum'||icon==='fort';
+  const height=Math.max(.35,1+2*r.oy-60/innerHeight);
+  return clamp(Math.max((wide?.92:.72)*innerHeight/innerWidth,.98/height),1,2.6)
+}
+A.sight=(k,now)=>{const s=SIGHTS.find(q=>q.k===k);if(!s)return;stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.free();ui.sight(k);layout();url();if(!G)return;const r=A.rig,L=Math.hypot(s.x-r.v.x,s.z-r.v.z),[d,az,el,up=0]=s.c;if(A.S<S1-1){G.ahead(S1-1,S1);vfree={a:A.S,b:S1,t:0,sec:now?.01:2.6}}r.fly({x:s.x,z:s.z,y:G.y(s.x,s.z)+up,d:d*sightScale(r,s.i),az,el},calm||now?0:clamp(1.8+L/1900,2,4.8));r.drift=0;A.fc=-1;freeS()};
 // egy közös csapás messziről: mind az öt falu egyszerre látszik
 A.joint=j=>{stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.vill.hidden=true;ui.vv=null;ui.free();layout();url();if(!G)return;const b=lerp(j.s[0],j.s[1],.45);A.S=Math.max(S0,j.s[0]-3);vfree={a:A.S,b,t:0,sec:6};G.ahead(A.S,b);const f=small()?[900,-200,14200,97,36]:[2700,0,10800,113,24];A.rig.fly({x:f[0],z:f[1],d:f[2]*(A.rig.pk||1)*(small()?.8:1),az:f[3],el:f[4]},3);A.rig.drift=.4};
 A.closeVillage=()=>{layout();url()};
