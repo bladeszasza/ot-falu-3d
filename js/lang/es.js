@@ -40,7 +40,7 @@ ev:{z1075:'La abadía recibe once pescadores',z1158:'Se cobra peaje; en 1373 hay
 si:{
  pbar:['Gruta de Lourdes','Se levantó con piedra tosca delante de la escuela. Dentro está la Virgen María y a su lado se arrodilla Bernadette. Recuerda la gruta de Lourdes, en Francia, donde Bernadette dijo ver a María en 1858. Quién la construyó en Patince y por qué no lo hemos encontrado en ninguna fuente. La placa bajo la hornacina lleva una oración por el perdón de los pecados. Bernadette fue canonizada en diciembre de 1933; si ese fue el motivo, no lo sabemos.'],
  pch:['Iglesia de San Wendelino','El edificio más antiguo del pueblo, del siglo XII. Estuvo un tiempo en ruinas y se reconstruyó varias veces. San Wendelino es el patrón de los pastores.','siglo XII'],
- pkf:['Cruz de madera junto a la iglesia','La trajeron de los campos llamados Mákosok. La inundación destruyó la cruz anterior de este lugar.'],
+ pkf:['Cruz de madera junto a la iglesia','La trajeron de los campos llamados Mákosok. La inundación destruyó la cruz anterior de este lugar. Hace unos años se pudrió y ya no está en pie: también ella forma parte del pasado. En la imagen todavía se ve.'],
  phos:['Monumento a los caídos','Recuerda a los vecinos muertos en las dos guerras mundiales: 17 en la primera y 14 en la segunda. En lo alto de la columna hay un turul, un ave legendaria.'],
  parv:['Monumento de la inundación','En el parque de la escuela, en memoria de la inundación de 1965: olas del Danubio y una flor sobre una losa de hormigón. Detrás figuran los distritos que ayudaron: Senica, Hodonín y Praha-východ.','después de 1965'],
  pgat:['Dique de piedra con barandilla','Se construyó al regular el Danubio, junto a la actual guardería.'],

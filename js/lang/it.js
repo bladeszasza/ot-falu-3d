@@ -40,7 +40,7 @@ ev:{z1075:'L’abbazia riceve undici pescatori',z1158:'Si riscuote il pedaggio; 
 si:{
  pbar:['Grotta di Lourdes','Costruita in pietra grezza davanti alla scuola. Dentro c’è la Vergine Maria e accanto a lei è inginocchiata Bernadette. Ricorda la grotta di Lourdes, in Francia, dove Bernadette disse di vedere Maria nel 1858. Chi l’abbia costruita a Patince, e perché, non l’abbiamo trovato in nessuna fonte. La targa sotto la nicchia porta una preghiera per il perdono dei peccati. Bernadette fu proclamata santa nel dicembre 1933; se fosse questo il motivo, non lo sappiamo.'],
  pch:['Chiesa di San Vendelino','L’edificio più antico del paese, del XII secolo. Per un periodo fu in rovina e venne ricostruito più volte. San Vendelino è il patrono dei pastori.','XII secolo'],
- pkf:['Croce di legno presso la chiesa','Fu portata qui dai campi chiamati Mákosok. L’alluvione distrusse la croce più antica che stava in questo punto.'],
+ pkf:['Croce di legno presso la chiesa','Fu portata qui dai campi chiamati Mákosok. L’alluvione distrusse la croce più antica che stava in questo punto. Qualche anno fa è marcita e oggi non c’è più: anche questa croce appartiene ormai al passato. Nell’immagine si vede ancora.'],
  phos:['Monumento ai caduti','Ricorda gli abitanti morti nelle due guerre mondiali: 17 nella prima e 14 nella seconda. In cima alla colonna c’è un turul, un uccello leggendario.'],
  parv:['Monumento dell’alluvione','Nel parco della scuola, in ricordo dell’alluvione del 1965: onde del Danubio e un fiore su una lastra di cemento. Sul retro ci sono i distretti che aiutarono: Senica, Hodonín e Praha-východ.','dopo il 1965'],
  pgat:['Argine di pietra con ringhiera','Costruito durante la regolazione del Danubio, accanto all’asilo di oggi.'],

@@ -40,7 +40,7 @@ ev:{z1075:'Die Abtei erhält elf Fischer',z1158:'Zoll wird erhoben, 1373 auch ei
 si:{
  pbar:['Lourdes-Grotte','Aus Bruchstein vor der Schule gebaut. Innen steht die Jungfrau Maria, neben ihr kniet Bernadette. Die Grotte erinnert an Lourdes in Frankreich, wo Bernadette 1858 nach ihren Visionen Maria sah. Wer sie in Patince gebaut hat und warum, haben wir in keiner Quelle gefunden. Auf der Tafel unter der Nische steht ein Gebet um Vergebung der Sünden. Bernadette wurde im Dezember 1933 heiliggesprochen; ob das der Grund war, wissen wir nicht.'],
  pch:['Kirche St. Wendelin','Das älteste Gebäude des Dorfes, aus dem 12. Jahrhundert. Es war zeitweise eine Ruine und wurde mehrmals wieder aufgebaut. Der heilige Wendelin ist der Schutzpatron der Hirten.','12. Jahrhundert'],
- pkf:['Holzkreuz bei der Kirche','Es wurde aus der Flur Mákosok hierher gebracht. Das ältere Kreuz an dieser Stelle zerstörte das Hochwasser.'],
+ pkf:['Holzkreuz bei der Kirche','Es wurde aus der Flur Mákosok hierher gebracht. Das ältere Kreuz an dieser Stelle zerstörte das Hochwasser. Vor einigen Jahren ist es verfault und steht heute nicht mehr: auch es gehört nun zur Vergangenheit. Im Bild ist es noch zu sehen.'],
  phos:['Kriegerdenkmal','Es erinnert an die Toten des Dorfes in den beiden Weltkriegen: 17 im ersten, 14 im zweiten. Auf der Säule sitzt ein Turul, ein Sagenvogel.'],
  parv:['Hochwasserdenkmal','Im Schulpark, zur Erinnerung an das Hochwasser von 1965: Wellen der Donau und eine Blume auf einer Betonplatte. Auf der Rückseite stehen die Bezirke, die geholfen haben: Senica, Hodonín und Praha-východ.','nach 1965'],
  pgat:['Steindamm mit Geländer','Bei der Regulierung der Donau gebaut, neben dem heutigen Kindergarten.'],
