@@ -526,7 +526,7 @@ Az oldalon mind a 27 látnivalónak saját lapja van: a falu lapján a „Látni
 
 - **OpenStreetMap** (folyók, tavak, erdők, utak, belterületek, folyamkilométerek, épületek, temetők, pályák, töltés): © OpenStreetMap közreműködői, [ODbL](https://www.openstreetmap.org/copyright).
 - **Terrain Tiles** (AWS Open Data, Mapzen/Tilezen): a magasság alapja, erősen simítva. Forrásadat: SRTM (NASA/USGS) és EU-DEM (az Európai Unió Copernicus-programja). [Részletek](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
-- **Szlovák légi felvétel, 2023** (© GKÚ, NLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): csak megnéztük. Innen való a nagyobb épületek szintszáma, tetőformája és tetőszíne, és néhány látnivaló helye. A kép maga nincs az oldalon.
+- **Szlovák légi felvétel, 2023** (© GKÚ, NLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): csak megnéztük. A pati szálló, a fürdő medencéi és csúszdái, az izsai múzeum és a két őrtorony formáját is ezen néztük meg; a magasságok és a homlokzatok részletei becslések, a szálló nyitásának évét nem találtuk. Innen való a nagyobb épületek szintszáma, tetőformája és tetőszíne, és néhány látnivaló helye. A kép maga nincs az oldalon.
 - Múzeumi, levéltári vagy weboldali képet, térképet, alaprajzot nem vettünk át. Minden kép saját rajz vagy modell.
 
 [op_hist]: https://www.obecpatince.sk/obec-2/historia-1/

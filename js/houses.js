@@ -124,6 +124,8 @@ export function villages(M,low){const g=new THREE.Group(),L=[['pat0',V.pat.old],
 export function blocks(M){const g=new THREE.Group(),by={},D=Math.PI/1800,S0=toS(1978);for(const q of G.b.x){let x=0,z=0,n=0;for(let i=3;i<q.length;i+=q[1]?5:2){x+=q[i]/10;z+=q[i+1]/10;n++}x/=n;z/=n;(by[x<-3e3?'iza':x<-9e2||x>7e3?'w':x<1200?'pat':x<1950?'spa':x<3200?'virt':'rad']||=[]).push([x,z,q])}
   for(const k in by){const L=by[k],cx=L.reduce((a,b)=>a+b[0],0)/L.length,cz=L.reduce((a,b)=>a+b[1],0)/L.length,cy=Math.min(...L.map(b=>ground(b[0],b[1]))),B=new Builder(8),r=rng(L.length*31+7);
     for(const[x,z,q]of L){const fl=q[0],ty=q[1],C=col(PAST[r()*PAST.length|0]),h=.7+fl*2.95+(fl>1?0:.35);
+      // a pati wellness szállónak saját modellje van (pat-hotel.js)
+      if(x>1440&&x<1570&&z>-275&&z<-175)continue;
       // ablaksorok egy falon: a fal két végpontja és kifelé mutató irány
       const wall=(a,b,y,nx,nz,main)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.3)return;const ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l,N=[nx,0,nz];B.with({w:0,tint:C},()=>B.quad('render',[a[0],y-1,a[1]],[b[0],y-1,b[1]],[b[0],y+h,b[1]],[a[0],y+h,a[1]],[[0,-1],[l,-1],[l,h],[0,h]],N,[C.map(v=>v*.7),C.map(v=>v*.7),C,C]));
         const P=(u,v,d)=>[a[0]+ux*u+nx*d,y+v,a[1]+uz*u+nz*d],Q=(m,u,v,w,hh,d,t)=>B.with({w:0,tint:t},()=>B.quad(m,P(u-w/2,v,d),P(u+w/2,v,d),P(u+w/2,v+hh,d),P(u-w/2,v+hh,d),[[0,0],[w,0],[w,hh],[0,hh]],N));

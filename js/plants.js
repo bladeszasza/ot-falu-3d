@@ -131,6 +131,16 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
       const u=x+4829.4,v=z+444.9;
       if(Math.abs(.94*u+.343*v)<12.6&&Math.abs(.94*v-.343*u+4)<21)return false;
     }
+    if(x>1440&&x<1575&&z>-280&&z<-170){// a szálló csarnoka és két szárnya
+      const u=.9786*(x-1548.7)+.2063*(z+230.9),v=.9786*(z+230.9)-.2063*(x-1548.7);
+      if(u>-66&&u<20&&Math.abs(v)<20||Math.hypot(x-1534,z+215)<11||x<1486&&z>-250||Math.abs(.8527*x+.5225*z-1137.3)<13&&z<-215)return false;
+    }
+    if(x>1620&&x<1730&&z>-30&&z<90){// a délkeleti medencék
+      const u=.949*(x-1650.4)-.3146*(z-17.4),v=.3146*(x-1650.4)+.949*(z-17.4);
+      if(Math.abs(u)<21&&v>-34&&v<60)return false;
+      const a=.884*(x-1711.9)-.467*(z-49.9),b=.467*(x-1711.9)+.884*(z-49.9);
+      if(Math.abs(a)<17&&b>-32&&b<24)return false;
+    }
     if(Math.abs(x-1574)<76&&Math.abs(z+148)<76){
       const u=.946*(x-1574)-.324*(z+148),v=.324*(x-1574)+.946*(z+148);
       if(u>-43&&u<9&&v>-40&&v<41||u>-1&&u<31&&v>16&&v<47||Math.hypot(u+6.6,v+52.8)<10)return false;

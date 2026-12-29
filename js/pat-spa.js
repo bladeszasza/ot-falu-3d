@@ -4,7 +4,7 @@ import * as THREE from 'three';
 const {cos,sin,PI}=Math;
 const box=(B,c,...p)=>B.t(c,()=>B.box('plain',...p));
 const stone='#cfc3aa',white='#e9e9dc',chrome='#b2c5c6';
-function shade(B,x,z,y,i){
+export function shade(B,x,z,y,i){
   const tone=i%3===0?'#208895':'#cc6940';
   B.t(chrome,()=>B.cyl('plain',x,y,z,.045,.045,2.52,6));
   for(let j=0;j<10;j++){
@@ -17,15 +17,16 @@ function shade(B,x,z,y,i){
     B.t(white,()=>B.beam('plain',[x+s,y+.28,z+.45],[x+s,y+.78,z+1.16],.70,.10));
   }
 }
-function pool(B,x,z,L,W,y,water,lanes=0){
+// open: az északi perem hiányzik, ott a medence kiszélesedik
+export function pool(B,x,z,L,W,y,water,lanes=0,{steps=4,open=0}={}){
   B.at(x,y,z,0,()=>{
     const a=L*.5,b=W*.5;
     // 9-es jelű, világosra burkolt vízfelület. A medenceperem kissé fölé emelkedik.
     B.t(water,()=>B.with({w:9},()=>B.quad('plain',[-a,.05,b],[a,.05,b],[a,.05,-b],[-a,.05,-b],[[0,0],[L,0],[L,W],[0,W]])));
     for(const s of [-1,1]){
-      box(B,white,-a-.34,.00,s*b-.18,a+.34,.135,s*b+.18);
+      if(!open||s>0)box(B,white,-a-.34,.00,s*b-.18,a+.34,.135,s*b+.18);
       box(B,white,s*a-.18,.00,-b,s*a+.18,.135,b);
-      if(s>0)for(let j=1;j<=4;j++)box(B,'#85c4cd',a-j*.46,.05,-b+.18,a-j*.46+.20,.063,b-.18);
+      if(s>0)for(let j=1;j<=steps;j++)box(B,'#85c4cd',a-j*.46,.05,-b+.18,a-j*.46+.20,.063,b-.18);
       for(const q of [-1,1]){
         const X=s*(a-1.6)+q*.32;
         B.t(chrome,()=>{B.pole('plain',[X,0,b+.43],[X,.83,b+.43],.04);B.pole('plain',[X,.83,b+.43],[X,.83,b-.38],.04);B.pole('plain',[X,.83,b-.38],[X,.035,b-.38],.04)});
@@ -37,6 +38,14 @@ function pool(B,x,z,L,W,y,water,lanes=0){
       for(const s of [-1,1])box(B,'#f8f6df',X-.08,.067,s*(b-1)-.84,X+.08,.08,s*(b-1)+.84);
     }
   });
+}
+// homorú csúszdavályú a megadott pontokon át, tartóoszlopokkal
+export function chute(B,pts,R,color,n,posts,foot){
+  const path=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal'),len=path.getLength();
+  const rim=(u,v)=>{const A=path.getPointAt(u),D=path.getTangentAt(u),a=PI*(v-.5),h=Math.hypot(D.x,D.z)||1;return[A.x+D.z/h*R*sin(a),A.y+R*.95*(1-cos(a)),A.z-D.x/h*R*sin(a)]};
+  B.t(color,()=>{B.surf('plain',rim,n,8,{uv:[len,R*3]});B.surf('plain',(u,v)=>{const p=rim(u,v);p[1]-=.05;return p},n,8,{uv:[len,R*3],flip:true})});
+  B.t(white,()=>{for(const t of[0,1])for(let i=0;i<n;i++)B.beam('plain',rim(i/n,t),rim((i+1)/n,t),.08)});
+  B.t('#79929a',()=>{for(const t of posts){const p=rim(t,.5);B.pole('plain',[p[0],foot,p[2]],[p[0],p[1]-.04,p[2]],.11)}});
 }
 function slide(B){
   // Folytonos, homorú vályú, a kanyarokban közös tartóoszloppal.

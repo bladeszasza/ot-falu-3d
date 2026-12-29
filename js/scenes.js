@@ -10,6 +10,7 @@ import {puffs,birds,rapids} from './fx.js';
 import {TYPES,roof,walls,door,win,side,church,manor,single,CH} from './houses.js';
 import * as E from './sights.js';
 import {thermalPark} from './pat-spa.js';
+import {hotel,park,HOTEL,PARK} from './pat-hotel.js';
 import {vendel,szivattyu} from './patince.js';
 import {museum,workshops} from './iza-museum.js';
 import {izaTower,izaTowers} from './iza-towers.js';
@@ -341,6 +342,7 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
   opened(workshops,-4816.4,-483.5,-.33,2021,3800,9);
   for(const {x,z,ry,k} of izaTowers)opened(B=>izaTower(B,k),x,z,ry,2021,2600,10);
   opened(thermalPark,1574,-148,.33,2023,3500,7);
+  opened(park,...PARK,0,2023,3500,9);opened(hotel,...HOTEL,0,2023,5200,14);
   // Zsitvatő és Dunaradvány: béke-emlékmű, partraszállási obeliszk (évét nem találtuk), kopjafa
   e(E.beke,3838.2,80.4,0,2006,1200);e(E.partra,4226,90,PI,1970,1400,8);e(E.kopjafa,6192,-120,PI,1994);
   // a római erőd mai maradványai: a talajt követik
