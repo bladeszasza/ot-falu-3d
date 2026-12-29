@@ -1,6 +1,6 @@
 // Öt falu a Duna mentén: a jelenet összerakása és a bemutató vezérlése.
 import * as THREE from 'three';
-import {clamp,lerp} from './util.js';
+import {clamp,lerp,smooth} from './util.js';
 import {t,setLang,guess} from './i18n.js';
 import {UI} from './ui.js';
 import {CH,SKY,chapterAt} from './story.js';
@@ -16,17 +16,34 @@ let skyO=null,skyP='title',skyN=1,seq=null,rew=0,skyA=null,skyB=null,skyT=1,skyS
 const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h,,,y]=CH[c].sh[i],[x,z,q=0]=G?G.where(k):[0,0],at=(o,u,v,d,az,el,up)=>{Object.assign(o,{x:x+u*Math.cos(q)+v*Math.sin(q),z:z+v*Math.cos(q)-u*Math.sin(q),d,az:(az+q*57.2958+360)%360,el});if(up&&G)o.y=G.y(o.x,o.z)+up;return o};const o=at({a,b,h,y},dx,dz,d,az,el),m=small()&&CH[c].mob?.[i];if(m)at(o,...m);else if(small()&&d<130)o.d=d*.84;return o};
 function setSky(n,s,sec){const to={gold:.35,fall:0,leaf:1,...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skyN=1;skySec=Math.max(.01,sec);skyP=n;if(skyO)skyO.clouds(n,sec>0?Math.max(sec,1.2):0)}
 const mixs=(a,b,u)=>{const o={};for(const k in b)o[k]=lerp(a[k],b[k],u);o.az=a.az+(((b.az-a.az+540)%360)-180)*u;return o};
-function run(c,i,sec){A.pt=0;const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,y:q.y,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sh[i][10]||CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
-A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A.m='story';ui.setMode('story');ui.chapter(i);url();if(!G)return;const q=shot(i,0),dS=Math.abs(q.a-A.S),tok=A.tok={};layout();G.need(CH[i]);
+// Minden kép a megérkezés után kapja meg a saját idejét. Vágásoknál is
+// legalább kb. 165 szó/perc jusson a kártya elolvasására a választott nyelven.
+function run(c,i,sec){
+  const q=shot(c,i),prevS=A.S,shots=CH[c].sh;
+  const read=1+t('ch.'+c+'.p').trim().split(/\s+/).length/2.75;
+  const hold=shots.reduce((n,h)=>n+h[8],0);
+  q.h+=Math.max(0,read-hold-(calm?0:sec+2*(shots.length-1)))/shots.length;A.rig.fly({x:q.x,z:q.z,y:q.y,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sh[i][10]||CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
+A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A.m='story';seq=null;rew=0;vfree=null;A.paused=false;
+  $('#veil').classList.remove('on');ui.setMode('story');ui.chapter(i);url();if(!G)return;const q=shot(i,0),dS=Math.abs(q.a-A.S),tok=A.tok={};layout();G.need(CH[i]);
   if(o.now){A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);run(i,0,0);return}
-  if(was===0&&i===1&&wasM==='story'&&!calm){rew=1;setSky(CH[i].sky,CH[i].sea,6);run(i,0,6.5);return}
+  if(was===0&&i===1&&wasM==='story'&&!calm){rew=1;setSky(CH[i].sky,CH[i].sea,3);run(i,0,3);return}
   if(dS>44||calm){$('#veil').classList.add('on');await new Promise(r=>setTimeout(r,400));if(A.tok!==tok)return;A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);A.rig.fly({x:q.x,z:q.z,d:q.d*(A.rig.pk||1)*1.5,az:q.az-16,el:q.el+7},0);run(i,0,calm?0:2.6);setTimeout(()=>$('#veil').classList.remove('on'),120);return}
-  setSky(CH[i].sky,CH[i].sea,3.2);const L=Math.hypot(q.x-A.rig.v.x,q.z-A.rig.v.z);run(i,0,clamp(2.4+L/2600,2.6,5.2))};
+  setSky(CH[i].sky,CH[i].sea,3.2);const L=Math.hypot(q.x-A.rig.v.x,q.z-A.rig.v.z);run(i,0,clamp(1.95+L/2800,2.1,4.35))};
 A.step=d=>{if(A.m==='free')return A.goto(clamp(chapterAt(A.S)+(d>0?1:0),1,CH.length-1));A.goto(A.ch+d)};
-A.play=()=>{A.playing=!A.playing;ui.setPlay(A.playing);if(A.playing&&A.m==='free')A.goto(chapterAt(A.S));A.pt=0};
+A.startStory=()=>{A.playing=!!G;ui.setPlay(A.playing);A.goto(1)};
+A.play=()=>{
+  if(A.m==='story'&&A.ch===0)return A.startStory();
+  if(!G)return;
+  A.playing=!A.playing;ui.setPlay(A.playing);
+  A.paused=!A.playing;
+  if(!A.playing)return;
+  if(A.m==='free'||!seq)return A.goto(chapterAt(A.S));
+  if(seq.user||seq.keep)return run(A.ch,seq.i,calm?0:1.6);
+  if(seq.i===CH[A.ch].sh.length-1&&seq.t>=seq.sec+seq.q.h)run(A.ch,0,calm?0:1.6);
+};
 const stop=()=>{if(A.playing){A.playing=false;ui.setPlay(false)}};
 A.mode=(m,keep)=>{if(m===A.m)return;if(m==='story')return A.goto(chapterAt(A.S));stop();A.m='free';seq=null;rew=0;ui.setMode('free');ui.vill.hidden=true;ui.free();layout();url();if(!G)return;freeS(2);const v=A.rig.v;A.rig.drift=0;if(v.d<900&&!keep)A.rig.fly({x:v.x,z:v.z,d:small()?3600:2600,az:v.az,el:26},2.4)};
-A.scrub=S=>{stop();A.scr=true;seq=null;rew=0;A.S=S;if(A.m==='story'){ui.now&&0}else freeS()};
+A.scrub=S=>{stop();A.paused=false;A.scr=true;seq=null;rew=0;A.S=S;if(A.m==='story'){ui.now&&0}else freeS()};
 // szabad nézetben egy fejezeten belül is válthat az évszak (saját évszakú beállítás)
 const seaAt=(c,S)=>CH[c].sh.find(h=>h[10]&&S>=h[6]-.3&&S<=h[7]+.4),freeS=s=>{const c=chapterAt(A.S),h=seaAt(c,A.S),k=h?c+.5:c;if(s||k!==A.fc){A.fc=k;setSky(h?h[9]:CH[c].sky,h?h[10]:CH[c].sea,s||1.2)}};
 A.scrubEnd=S=>{A.scr=false;if(A.m==='story'){const c=chapterAt(S);if(c!==A.ch){A.ch=c;ui.chapter(c);url();if(G){setSky(CH[c].sky,CH[c].sea,1.5);const q=shot(c,0);run(c,0,3);seq.keep=1;A.rig.drift=0;void q}}}else url()};
@@ -59,24 +76,40 @@ async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U
   // szálankénti fű csak ott, ahol a grafikus kártya biztosan tudja; máshol marad a fűcsomó
   let grass=null;if(Q.get('grass')!=='0'&&(ren.extensions.has('EXT_color_buffer_float')||ren.extensions.has('EXT_color_buffer_half_float')))try{grass=new Grass(ren,ter,low?.5:1,ground);LD.GA.on=true;scene.add(grass.g)}catch(e){console.warn('fű',e);grass=null;LD.GA.value=0}await prog(84);const vil=villages(M,low);scene.add(vil);const blk=blocks(M);scene.add(blk);await prog(90);
   const C={M,T,L,U,low,S:()=>A.S},lm=landmarks(C);scene.add(lm);const sc=new Scenes(C);scene.add(sc.g);const dis=disasters(C,vil.userData.list);scene.add(dis);const life=new Life(C,vil.userData.list,calm);scene.add(life.g);await prog(95);
-  const rig=A.rig=new Rig(cam,cv);rig.onUser=()=>{if(seq)seq.user=1;stop()};rig.onDouble=(x,y)=>{const p=rig.pick(x,y);if(!p)return;ui.ring(x,y);A.fly(...p,rig.side(x,y))};
+  const rig=A.rig=new Rig(cam,cv);rig.onUser=()=>{if(seq)seq.user=1;A.paused=false;stop()};rig.onDouble=(x,y)=>{const p=rig.pick(x,y);if(!p)return;ui.ring(x,y);A.fly(...p,rig.side(x,y))};
   G={where:k=>k==='c'?[0,0]:k==='zitf'?[3915,85]:sc.pos(k)||SITE[k],site:(v,y)=>{const k=v==='pat'&&y<1762?'pat0':v,c=core(k,eraCount(k,y));return c?[c[0],c[1]]:SITE[k]},y:(x,z)=>ground(x,z),need:c=>{for(const s of c.sh)sc.pos(s[0])&&s[0]!=='zitf'&&s[0]!=='c'&&sc.has(s[0])&&sc.need(s[0])},ahead:(a,b)=>sc.ahead(a,b)};
   const size=()=>{const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;layout();ui.paint();if(A.m==='story'&&ui.i!==w){ui.chapter(A.ch)}};let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,120)});ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;
   const v3=new THREE.Vector3();let time=0,idle=0,ms=16,nf=0,up=0,ups=0;if(calm)U.uWind.value=.12;
   const wide=()=>rig.v.d*rig.k>430;
-  function upd(dt){time+=dt;U.uTime.value=time;if(!calm){U.uCs.value.x=time*.00042;U.uCs.value.y=time*.00016}const s=seq;if(s){s.t+=dt;const e=s.t-s.sec,q=s.q;if(rew){const u=clamp(s.t/s.sec);A.S=lerp(s.from,q.a,u*u*(3-2*u));if(u>=1)rew=0}else if(!s.keep){if(e<0)A.S=lerp(s.from,q.a,clamp(s.t/s.sec));else A.S=lerp(q.a,q.b,clamp(e/Math.min(q.h,14)))}
-      if(e>=0&&!s.user&&!rig.f){rig.drift=q.d>3000?.55:q.d>300?1.0:q.d>45?1.5:1.5*Math.cos(e*.11);if(e>q.h&&s.i<CH[s.c].sh.length-1){const n=CH[s.c].sh[s.i+1],p=CH[s.c].sh[s.i],far=Math.hypot(n[1]-p[1],n[2]-p[2])+(n[0]!==p[0]?900:0);run(s.c,s.i+1,clamp(3+far/1500,3.4,5.5))}}
-      if(A.playing&&e>0){A.pt=(A.pt||0)+dt;const need=q.h;if(s.i===CH[s.c].sh.length-1&&A.pt>need){A.pt=0;if(A.ch<CH.length-1)A.goto(A.ch+1);else stop()}}}
+  function upd(dt){time+=dt;U.uTime.value=time;if(!calm){U.uCs.value.x=time*.00042;U.uCs.value.y=time*.00016}const s=seq,paused=!!s&&(A.paused||ui.dlg.open);if(s&&!paused){s.t+=dt;const e=s.t-s.sec,q=s.q;if(rew){const u=clamp(s.t/s.sec);A.S=lerp(s.from,q.a,u*u*(3-2*u));if(u>=1)rew=0}else if(!s.keep){if(e<0)A.S=lerp(s.from,q.a,clamp(s.t/s.sec));else A.S=lerp(q.a,q.b,clamp(e/Math.min(q.h,14)))}
+      if(e>=0&&!s.user&&!rig.f){
+        rig.drift=(q.d>3000?.55:q.d>300?1:1.5)*smooth(0,.8,e)*(1-smooth(q.h-.8,q.h,e));
+        if(e>=q.h){
+          if(s.i+1<CH[s.c].sh.length){
+            const next=shot(s.c,s.i+1),dist=Math.hypot(q.x-next.x,q.z-next.z);
+            run(s.c,s.i+1,calm?0:clamp(2.05+dist/2600,2.15,4.4));
+          }else if(A.playing){
+            if(A.ch<CH.length-1)A.goto(A.ch+1);else stop();
+          }
+        }
+      }
+    }
     if(vfree){vfree.t+=dt/(vfree.sec||2.6);A.S=lerp(vfree.a,vfree.b,clamp(vfree.t));if(vfree.t>=1){vfree=null;url()}freeS()}
     const S=A.S,Y=toY(S);U.uS.value=S;applyEra(S,Y);if(rew){L.uFl.value.set(-1,-1,-1);L.uIce.value=0}dis.visible=life.g.visible=!rew;
     if(skyT<1||skyN){skyN=0;skyT=Math.min(1,skyT+dt/skySec);const m=mixs(skyA,skyB,skyT);sky.apply(m);L.uGold.value=m.gold;L.uFall.value=m.fall;PL.PU.uLeaf.value=m.leaf>.5?1:0;LD.LEAFW.value=m.leaf}
-    rig.tick(dt,calm);life.tick(dt,S,rig,calm);U.uCam.value.copy(cam.position);sky.follow(v3.set(rig.v.x,rig.v.y,rig.v.z),rig.v.d*rig.k);sky.tick(dt,calm?0:time);PL.syncPlants(sky);wood.userData.tick(rig.v,cam.position,rig.v.d*rig.k,A.m!=='story',calm?9:dt);near.userData.tick(cam.position,S);ter.userData.tick(cam.position);wat.userData.tick();{const r=rig.v.d*rig.k<2600?Math.max(14,rig.v.d*rig.k*.75):9e9;vil.userData.tick(cam,S,rig.v,r);blk.userData.tick(S,r)}lm.userData.tick(cam.position,S);sc.lodD=clamp(ren.domElement.height*.017,13,24);sc.tick(rew?0:dt,S,cam);if(rew)sc.g.visible=false;else sc.g.visible=true;cam.updateMatrixWorld();grass?.tick(cam,S,time,calm);
+    rig.tick(paused?0:dt,calm);life.tick(dt,S,rig,calm);U.uCam.value.copy(cam.position);sky.follow(v3.set(rig.v.x,rig.v.y,rig.v.z),rig.v.d*rig.k);sky.tick(dt,calm?0:time);PL.syncPlants(sky);wood.userData.tick(rig.v,cam.position,rig.v.d*rig.k,A.m!=='story',calm?9:dt);near.userData.tick(cam.position,S);ter.userData.tick(cam.position);wat.userData.tick();{const r=rig.v.d*rig.k<2600?Math.max(14,rig.v.d*rig.k*.75):9e9;vil.userData.tick(cam,S,rig.v,r);blk.userData.tick(S,r)}lm.userData.tick(cam.position,S);sc.lodD=clamp(ren.domElement.height*.017,13,24);sc.tick(rew?0:dt,S,cam);if(rew)sc.g.visible=false;else sc.g.visible=true;cam.updateMatrixWorld();grass?.tick(cam,S,time,calm);
     if(!s&&!rew&&(idle+=dt)>.4){idle=0;sc.ahead(S-1,S+3)}else if(s&&!rew&&!rig.f&&(idle+=dt)>.2){idle=0;sc.warm([1,2].flatMap(k=>CH[s.c+k]?.sh.map(h=>h[0])||[]))}}
   const view=()=>{if(!post)return ren.render(scene,cam);const d=rig.v.d*rig.k;post.render(scene,cam,cv.width,cv.height,{time,bloom:.10,vig:.15,focus:d,blur:d<60?.42*(1-d/60)+.08:0,ao:.95,haze:1/2600})};
   const draw=()=>{sky.before();view();sky.after();ui.tick(A.S,toY(A.S),cam,Object.assign(v=>{const[x,z]=G.site(v,toY(A.S));return[x,z,ground(x,z)+12]},{y:(x,z)=>ground(x,z)+12}),rew?[]:flood(sc.tags),A.m==='story'?(CH[A.ch].v.length<5?CH[A.ch].v:[]):[],wide())};
   // nagy vízfelületnél jelöljük, hogy a kiterjedése vázlat
   const flood=l=>{const f=L.uFl.value,k=f.x>.5?0:f.y>.5?1:f.z>.5?2:-1;if(k<0||rig.v.d<430)return l;const v=rig.v,a=v.az*Math.PI/180,s=v.d*(k?.2:-.05),x=v.x+Math.sin(a)*s+Math.cos(a)*s*.35,z=v.z-Math.cos(a)*s+Math.sin(a)*s*.35;return[...l,{key:'flood',c:'r',p:[x,14,z]}]};
-  let last=0;const loop=now=>{const raw=(now-last)/1000;last=now;upd(Math.min(.06,raw));draw();if(raw<.25){ms=ms*.95+raw*50;if(++nf>(post&&time<12?28:60)){nf=0;if(post){
+  let last=0;
+  // Lassú gépen a 60 ms-os korlát a lejátszást is lelassította. Az órát
+  // a látható idő vezérli, visszatéréskor nem ugrunk át egyetlen képet sem.
+  document.addEventListener('visibilitychange',()=>{last=0});
+  const loop=now=>{const raw=last?Math.max(0,(now-last)/1000):.016;last=now;
+    if(document.hidden)return;
+    upd(Math.min(.5,raw));draw();if(raw<.25){ms=ms*.95+raw*50;if(++nf>(post&&time<12?28:60)){nf=0;if(post){
     // a belső felbontás igazodik a géphez; a vászon mérete közben nem változik
     if(ms>20.5&&post.scale>.62){post.scale=Math.max(.62,post.scale*clamp(Math.sqrt(17.5/ms),.80,.95));if(up<0)ups++;up=0}else if(ms<17.6&&post.scale<1&&ups<4&&++up>5){post.scale=Math.min(1,post.scale*1.08);up=-3}return}if(ms>30&&grass&&grass.cut>.5){grass.cut=.5}else if(ms>34&&pr>.85){pr*=.84;ren.setPixelRatio(pr);ren.setSize(innerWidth,innerHeight,false)}else if(ms>46&&sky.sun.shadow.mapSize.x>512&&low){sky.sun.shadow.mapSize.set(512,512);sky.sun.shadow.map?.dispose();sky.sun.shadow.map=null}}}};
   first();upd(.016);
