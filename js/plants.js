@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {U,patch,depthMat,HAZE,CLOUDSH} from './materials.js';
 import {L,GA,rank,ground,wooded,SITE,SPOTS,shoreZ} from './land.js';
 import {SIGHTS} from './data.js';
+import {izaTowers} from './iza-towers.js';
 import {grassMask} from './grass.js';
 import {O,G,shore,pond,height} from './geo.js';
 import {plots,taken} from './plots.js';
@@ -122,7 +123,20 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
   // sövények és örökzöldek az emlékműveknél, két öreg fa az izsai kőhídnál
   const bk=(x,z,s,y)=>l.push(['bush',x,z,s*(.92+r()*.16),6,,toS(y)]);for(let i=0;i<32;i++){const a=Math.PI*lerp(.41,1.38,(i+.5)/32);bk(3838.2+Math.cos(a)*9.75,80.4+Math.sin(a)*9.75,.44,2006)}for(const s of[-1,1])for(let i=0;i<4;i++)bk(-5022.2+(i%2)*.9,-705+s*(2.2+i*.95),.38+.1*(i%3),1995);for(let i=0;i<15;i++)bk(4218.8+i*1.0,96.2,.42,1970);
   l.push(['oak',-3230.5,268.5,1.25,6,,toS(1900)],['oak',-3215.9,264.3,1.15,6,,toS(1900)]);
-  return billboards(l)}
+  // Az új kilátók, a múzeum udvara és a fürdő szabadon maradnak. Utólag szűrünk,
+  // hogy a véletlen számsor és a többi falu fái ne változzanak meg.
+  return billboards(l.filter(([,x,z])=>{
+    if(izaTowers.some(t=>Math.abs(x-t.x)<15&&Math.abs(z-t.z)<15))return false;
+    if(Math.abs(x+4827)<22&&Math.abs(z+449)<30){
+      const u=x+4829.4,v=z+444.9;
+      if(Math.abs(.94*u+.343*v)<12.6&&Math.abs(.94*v-.343*u+4)<21)return false;
+    }
+    if(Math.abs(x-1574)<76&&Math.abs(z+148)<76){
+      const u=.946*(x-1574)-.324*(z+148),v=.324*(x-1574)+.946*(z+148);
+      if(u>-43&&u<9&&v>-40&&v<41||u>-1&&u<31&&v>16&&v<47||Math.hypot(u+6.6,v+52.8)<10)return false;
+    }
+    return true;
+  }))}
 // közeli fák a jelenetekben: [fajta,x,z,méret]
 const col=new THREE.Color();
 export function trees(list,{seed=3,y=ground}={}){const g=new THREE.Group(),r=rng(seed),by={};for(const t of list){const c=CELL[t[0]]+Math.floor(r()*KIND[t[0]].vr);(by[c]||=[]).push(t)}for(const k in by){const a=by[k],W=new THREE.InstancedMesh(GEOS[k].wood,M.solid,a.length),F=new THREE.InstancedMesh(GEOS[k].leaf,LEAF,a.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();a.forEach((t,i)=>{const s=t[3]||1;e.set((r()-.5)*.07,r()*6.28,(r()-.5)*.07);m.compose(new THREE.Vector3(t[1],y(t[1],t[2])-.1,t[2]),q.setFromEuler(e),new THREE.Vector3(s,s*(.92+r()*.16),s));W.setMatrixAt(i,m);F.setMatrixAt(i,m);const v=.88+r()*.24;F.setColorAt(i,col.setRGB(v*(.95+r()*.12),v,v*.95))});

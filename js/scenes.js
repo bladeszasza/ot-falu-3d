@@ -9,6 +9,10 @@ import {trees,scatter,billboards} from './plants.js';
 import {puffs,birds,rapids} from './fx.js';
 import {TYPES,roof,walls,door,win,side,church,manor,single,CH} from './houses.js';
 import * as E from './sights.js';
+import {thermalPark} from './pat-spa.js';
+import {vendel,szivattyu} from './patince.js';
+import {museum,workshops} from './iza-museum.js';
+import {izaTower,izaTowers} from './iza-towers.js';
 import {COVER} from './grass.js';
 import {plots} from './plots.js';
 import {toS} from './time.js';
@@ -21,6 +25,7 @@ const PI=Math.PI,{cos,sin,abs,sqrt}=Math,{wood,oldw,linen,iron}=P;
 export const AT={neo:[-1924,462],rez:[-4560,-640],fort:[-6667,93],camp:[3240,-190],avar:[4150,60],pit:[-1924,462],hal:[3880,338],r1303:[6312,-192,3.36],old:[-760,470],beke:[3560,300],uj:[262,770],ch:[-4642.4,-556.1,-.0876],mill:[6260,-128],utca:[500.6,771.2,-1.326],jeg:[500.6,771.2,-1.326],iza99:[-4740,-568],iza47:[-4740,-568],viz:[500.6,771.2,-1.326],epit:[-482.6,206.3,-.649],ma:[690,735],gat:[690,1021],rom:[3960,62],viza:[-4600,198],jegviza:[6800,-350],bal:[6235,-203],kereszt:[-4447,-863],part:[300,1228],vis:[-4642.4,-556.1,-.0876]};
 SPOTS.push([...AT.neo,150,130],[...AT.rez,70,0],[...AT.fort,170,150],[...AT.avar,90,62],[...AT.hal,70,40],[AT.r1303[0],AT.r1303[1],74,0],[...AT.old,80,0],[...AT.beke,110,95],[...AT.uj,50,27],[AT.ch[0],AT.ch[1],70,0],[...AT.mill,60,34],[AT.utca[0],AT.utca[1],90,0],[AT.epit[0],AT.epit[1],40,0],[...AT.iza99,80,0],[...AT.ma,80,40],[...AT.gat,60,26],[...AT.rom,60,0],[...AT.part,62,0],[...AT.viza,46,30],[...AT.bal,24,24],[...AT.kereszt,26,30],[6238,-122,1,48]);
 // a látnivalók körül nem nő fa
+SPOTS.push(...izaTowers.map(({x,z})=>[x,z,35,10]));
 SPOTS.push([221,823,0,5],[192.6,823,0,6],[189.5,784,0,6],[991,574,0,10],[-4638,-557,0,24],[-4644,-577,0,9],[-4965,-700,0,16],[-5023,-705,0,11],[-4572,-670,0,17],[-4038,-282,0,10],[-4490,-849,0,13],[-3222,274,0,17],[3838,80,0,14],[4226,88,0,18],[6192,-120,0,10],[6165,-125,0,16],[6700,-414,0,13],[2256,-869,0,16]);
 HOLD.push([...AT.uj,24,218],[...AT.bal,20,264],[...AT.mill,30,323],[6238,-122,36,323],[AT.epit[0],AT.epit[1],12,373.5]);
 // a harmadik szám elfordítja a jelenetet: a pati utcaképek a régi főutcán, az 1967-es építkezés a három járás építette utcában áll
@@ -308,18 +313,34 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
   e=(fn,x,z,ry,y0,d=700,H=6)=>{const m=a(fn,x,z,ry,y0,9999,'pit','#ffffff',{H});m.userData.s[2]=C.low?d*.7:d;m.frustumCulled=true;COVER.add(m);return m};
   // Izsa: a rengésig a korábbi templom, utána a mai; a torony a keleti homlokzaton áll
   a(B=>church(B,{L:18,W:8.4,h:6,r:4.2,tw:4.4,th:11,sp:.4,onion:0}),AT.ch[0],AT.ch[1],PI+AT.ch[2],1725,1763.45,'quake','#efe6d2');a(E.mihaly,-4637.9,-556.8,3.035,1766,9999,'pit','#f3dfb4');
-  a(E.izref,-4964.8,-700,1.274,1871,9999,'pit','#f4f0e6');a(E.evang,-4572.6,-669.8,0,2010,9999,'pit','#f1e9d8');a(E.radref,6164.75,-127.3,-1.134,1790,9999,'pit','#f4f0e6');a(E.nagyasszony,6700.2,-414.5,.464,1900,9999,'pit','#f3ecd8');a(E.virtt,2255.65,-868.7,.719,1740,9999,'pit','#f3e8cc');
+  a(E.izref,-4964.8,-700,1.274,1871,9999,'pit','#f4f0e6');a(E.evang,-4572.6,-669.8,0,2010,9999,'pit','#f1e9d8');a(E.radref,6164.75,-127.3,-1.134,1790,9999,'pit','#f4f0e6');a(E.nagyasszony,6700.2,-414.5,.464,1900,9999,'pit','#f3ecd8');// A virti torony 1945 után épült. A váltás éve közelítés.
+  const chapel=a(B=>E.virtt(B,false),2255.65,-868.7,.719,1740,9999,'pit','#f3e8cc');
+  chapel.userData.s[4]=toS(1946);
+  const trinity=a(E.virtt,2255.65,-868.7,.719,1946,9999,'pit','#f3e8cc');
+  trinity.userData.s[3]=toS(1946)-.0001;
+  trinity.geometry.getAttribute('aT').setX(0,toS(1946)-2.61);
   // a pati templom: kváderkövekből, romként is állt. Mai mérete és iránya a térképről: a szentély kelet-északkeletre néz
-  const pat=o=>B=>church(B,{L:7.1,W:5.5,h:4.85,r:3.2,tw:0,wall:'ash',wn:2,ww:.3,sd:1,base:0,wt:[1,.98,.92],...o}),[px,pz]=CH.pat,pq=.3;a(pat({rf:'shingle',rt:[.8,.78,.74]}),px,pz,pq,1130,1532,'fire','#ffffff');a(pat({ruin:1}),px,pz,pq,1532.4,1724,'pit','#e6ddcc');a(pat({wall:'plaster',rf:'tile',ww:.7}),px,pz,pq,1725,1905,'pit','#f3efe4');a(pat({wall:'plaster',rf:'tile',ww:.7,tur:1,wt:[1,.86,.52]}),px,pz,pq,1905,2017,'pit','#f3e2b4');a(B=>E.cs(B,5,()=>pat({rf:'tile'})(B)),px,pz,pq,2017,9999,'pit','#ffffff');
+  const pat=o=>B=>church(B,{L:7.1,W:5.5,h:4.85,r:3.2,tw:0,wall:'ash',wn:2,ww:.3,sd:1,base:0,wt:[1,.98,.92],...o}),[px,pz]=CH.pat,pq=.3;a(pat({rf:'shingle',rt:[.8,.78,.74]}),px,pz,pq,1130,1532,'fire','#ffffff');a(pat({ruin:1}),px,pz,pq,1532.4,1724,'pit','#e6ddcc');a(pat({wall:'plaster',rf:'tile',ww:.7}),px,pz,pq,1725,1905,'pit','#f3efe4');a(pat({wall:'plaster',rf:'tile',ww:.7,tur:1,wt:[1,.86,.52]}),px,pz,pq,1905,2017,'pit','#f3e2b4');a(B=>E.cs(B,5,()=>vendel(B)),px,pz,pq,2017,9999,'pit','#ffffff');
   a(B=>church(B,{L:15,W:7.4,h:7,r:5.4,tw:4.2,th:12,sp:7,arch:2,rf:'shingle',rt:[.8,.78,.74],wall:'ash'}),3960,40,0,1420,1572,'fire','#efe6d2');a(B=>church(B,{L:15,W:7.4,h:3.4,r:0,tw:4.2,th:5,ruin:1,wall:'stone',wn:0}),3960,40,0,1572.4,1830,'pit','#d9cfbc');
   a(manor,2411,-649,.82,1720,9999,'pit','#f2dfa8');
   // pati gőzszivattyú-telep, 1897
-  a(B=>{walls(B,'brick',{L:15,W:9,h:5.4,r:3,t:[1.05,.98,.92],w:0,base:.8});roof(B,'tile',{L:15,W:9,h:5.4,r:3,ov:.4,t:[.95,.85,.8]});for(let i=0;i<4;i++)win(B,side(15,9,'s'),-5.2+i*3.5,1.4,1.3,2.4,{t:[.9,.9,.86]});door(B,15,9,'f',0,1.8,2.8);B.with({w:0,o:.5,tint:[1,.92,.86]},()=>B.lathe('brick',-10,0,[[1.5,-.5],[1.4,2.5],[1.05,3],[.72,21],[.86,21.2],[.86,21.8],[.6,21.8]],12))},2818,284,-.89,1897,9999,'pit','#ffffff');
+  a(szivattyu,2818,284,-.89,1897,9999,'pit','#ffffff');
   // Pat: Lourdes-i barlang, emlékművek, keresztek, kőgát
   e(E.barlang,219,824,0,1933,900);e(E.turul,192.6,823.1,0,1940,900);e(E.arvizpat,189.5,783.9,0,1970);e(E.fakereszt,680.4,722.6,.3,1996);e(E.utkereszt,991,574,.06,1996);
   {const x=172,z=853,y0=ground(x,z)-.05;e(B=>E.kogat(B,[[-42,3],[-20,1.4],[2,-.4],[22,-2],[42,-3.5]],(u,v)=>ground(x+u,z+v)-y0),x,z,0,1901,1100,3)}
   // Izsa: szobor, árvízi emlékmű, keresztek, temetőkápolna, kőhíd. A kápolna, a szobor és a híd évét nem ismerjük, a kezdetük saját választás
   e(E.nepomuk,-4644,-577,-2.75,1850);e(E.arviziza,-5023,-705,-1.57,1995,1000);e(E.kereszt50,-4038,-282,-.555,1950);e(E.kapolna,-4489.7,-852.3,-1.76,1900,1500,8);e(E.nagykereszt,-4490.4,-844.3,-.19,1788);e(E.hid,-3222,274,.35,1800,1200,4);
+  // A mai épületek teljesen készen jelennek meg az átadás évében.
+  // Az általános 2,6 S hosszú építkezés a legutolsó évtizedben több mint hat évig tartana.
+  const opened=(fn,x,z,ry,year,d,H)=>{
+    const m=e(fn,x,z,ry,year,d,H),s=toS(year);
+    m.userData.s[3]=s-.0001;
+    m.geometry.getAttribute('aT').setX(0,s-2.61);
+  };
+  opened(museum,-4829.4,-444.9,-.35,2013,3800,14);
+  opened(workshops,-4816.4,-483.5,-.33,2021,3800,9);
+  for(const {x,z,ry,k} of izaTowers)opened(B=>izaTower(B,k),x,z,ry,2021,2600,10);
+  opened(thermalPark,1574,-148,.33,2023,3500,7);
   // Zsitvatő és Dunaradvány: béke-emlékmű, partraszállási obeliszk (évét nem találtuk), kopjafa
   e(E.beke,3838.2,80.4,0,2006,1200);e(E.partra,4226,90,PI,1970,1400,8);e(E.kopjafa,6192,-120,PI,1994);
   // a római erőd mai maradványai: a talajt követik

@@ -16,6 +16,8 @@ const bin=async u=>new Int16Array(await(await get(u)).arrayBuffer()),get=async u
 async function rgb(u,w,h){const b=await createImageBitmap(await(await get(u)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);return x.getImageData(0,0,w,h).data}
 export async function loadGeo(tick=()=>{}){let n=0;const t=p=>p.then(v=>(tick(++n/6),v));const[h,far,w,f,map,b]=await Promise.all([t(bin('height.bin')),t(bin('far.bin')),t(rgb('water.png',WW,WH)),t(rgb('flood.png',FW,FH)),t(get('map.json').then(r=>r.json())),t(get('houses.json').then(r=>r.json()))]);
   G.h=Float32Array.from(h,v=>v/50);G.far=Float32Array.from(far,v=>v/20);G.w=w;G.f=f;G.map=map;G.b=b;
+  // A nyugati izsai kilátó mögötti fasorok körvonala az ortofotó alapján (© GKÚ, NLC, 2023).
+  G.map.wood.push([-6130,-1292,-6023,-1207,-5976,-1161,-5990,-1097,-5987,-1075,-6020,-1008,-6079,-748,-6207,-789,-6262,-991,-6147,-1279]);
   G.p=new Uint8Array(WW*WH);for(let k=0;k<WW*WH;k++)G.p[k]=w[k*4+2];for(const[x,z,r]of HIGH)near(x,z,r+108,k=>{w[k*4+2]=255})}
 // Magasabban fekvő apró tavak [x, z, sugár]: a vizük nem a Duna szintjén áll, a bevágott meder 20-30 m mély gödör volna. A talajra rajzolva látszanak (masks), meder nélkül.
 export const HIGH=[[2157,-3701,61],[2268,-3054,204],[2323,-3190,95],[-68,-4956,33],[4352,-326,25],[4827,-3266,81],[56,-4568,137]];

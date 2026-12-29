@@ -103,10 +103,42 @@ export function arviziza(B){const r=rng(31),G=[.50,.49,.48];B.with({w:0,tint:[.6
 const racs=(B,P,a,w,n=3,e=.36,v=.019)=>{const C=cos(a),S=sin(a),m=P.length,N=P.map((_,i)=>{const q=P[min(m-1,i+1)],o=P[max(0,i-1)],l=hypot(q[0]-o[0],q[1]-o[1]);return[-(q[1]-o[1])/l,(q[0]-o[0])/l]}),W=(i,k)=>{const r=P[i][0]+N[i][0]*k,y=P[i][1]+N[i][1]*k;return[C*r,y,S*r]};for(let c=0;c<n;c++){const k=(c/(n-1)-.5)*w;for(let i=0;i<m-1;i++)B.pole('plain',W(i,k),W(i+1,k),v,v,5)}let L=e*.5;for(let i=0;i<m-1;i++){const l=hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);while(L<l){const t=L/l,f=k=>W(i,k).map((q,j)=>lerp(q,W(i+1,k)[j],t));B.beam('plain',f(-w*.62),f(w*.62),.035,.022);L+=e}L-=l}};
 const iveles=(K,n)=>{const o=[],g=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);for(let i=0;i<K.length-1;i++){const p=[K[max(0,i-1)],K[i],K[i+1],K[min(K.length-1,i+2)]];for(let j=0;j<n;j++)o.push([0,1].map(k=>g(p[0][k],p[1][k],p[2][k],p[3][k],j/n)))}o.push(K[K.length-1]);return o};
 // a zsitvatoroki béke emlékműve (2006): kerek mészkőasztal fölött háromlábú, rácsos acélív hat haranggal, a csúcsán félhold. A lábak iránya a légi felvételről
-export function beke(B){const KO=[.95,.80,.70];B.with({w:0,tint:KO},()=>{B.lathe('render',0,0,[[1.32,-.5],[1.32,.03],[1.22,.05],[1.22,.13],[1.30,.16],[1.30,.38],[1.26,.42],[0,.42]],36);B.lathe('render',0,0,[[.50,.42],[.50,.52],[.46,.54],[0,.54]],24)});
-  B.with({w:0,tint:VAS},()=>{const oszlop=iveles([[4.25,0],[4.02,1.45],[3.92,2.95]],5),felso=iveles([[4.62,3.03],[3.6,2.95],[2.6,2.95],[1.55,3.28],[.76,3.98],[.30,4.70],[.12,5.20]],4),iv=iveles([[4.20,.05],[3.62,1.25],[2.86,2.28],[1.94,2.97],[.95,3.29],[.12,3.38]],4),kis=iveles([[.72,3.62],[.36,3.98],[.10,4.42]],3),Y=iveles([[.72,3.27],[.34,3.10],[.05,2.74]],4);for(const g of[-52,70,188]){const a=g*PI/180;racs(B,oszlop,a,.17);racs(B,felso,a,.17);racs(B,iv,a,.19);racs(B,kis,a,.10,2);for(let i=0;i<Y.length-1;i++){const p=q=>[cos(a)*q[0],q[1],sin(a)*q[0]];B.pole('plain',p(Y[i]),p(Y[i+1]),.035,.035,6)}B.lathe('plain',cos(a)*4.24,sin(a)*4.24,[[.13,-.2],[.13,.16],[0,.17]],10)}
-    B.pole('plain',[0,.5,0],[0,3.3,0],.05,.05,8);B.box('plain',-.095,3.26,-.095,.095,5.22,.095,{bev:.015});B.lathe('plain',0,0,[[.05,5.2],[.075,5.27],[.13,5.40],[.12,5.49],[.05,5.60],[.02,5.66]],12);for(const[y,R]of[[2.98,.56],[2.62,.10],[2.02,.46]])for(let k=0;k<3;k++){const a=k/3*2*PI+PI/2.2;B.beam('plain',[0,y,0],[cos(a)*R,y+.03,sin(a)*R],.035,.03);if(R>.2)B.pole('plain',[cos(a)*R,y+.03,sin(a)*R],[cos(a)*R,y-(R>.5?.46:.12),sin(a)*R],.014,.014,4)}});
-  B.with({w:0,tint:[.70,.50,.22]},()=>{for(let k=0;k<6;k++){const f=k<3,a=(k%3)/3*2*PI+PI/2.2,R=f?.56:.46,s=f?1:.82,x=cos(a)*R,z=sin(a)*R,y=f?2.10:1.56;B.lathe('plain',x,z,[[.185*s,y],[.150*s,y+.055*s],[.108*s,y+.23*s],[.085*s,y+.33*s],[.03,y+.385*s],[0,y+.39*s]],14);B.ball('plain',x,y-.01,z,.035,.045,.035,6)}});
+export function beke(B){const KO=[.95,.80,.70];B.with({w:0,tint:KO},()=>{B.lathe('render',0,0,[[1.02,-.5],[1.02,.04],[.92,.06],[.92,.13],[1,.16],[1,.39],[.99,.41],[0,.41]],36);B.lathe('render',0,0,[[.41,.41],[.41,.49],[.40,.50],[0,.50]],24)});
+  B.with({w:0,tint:VAS},()=>{const oszlop=iveles([[4.25,0],[4.02,1.45],[3.92,2.95]],5),felso=iveles([[4.62,3.03],[3.6,2.95],[2.6,2.95],[1.55,3.28],[.76,3.98],[.30,4.70],[.12,5.20]],4),iv=iveles([[4.20,.05],[3.62,1.25],[2.86,2.28],[1.94,2.97],[.95,3.29],[.12,3.38]],4),kis=iveles([[.72,3.62],[.36,3.98],[.10,4.42]],3),Y=iveles([[.88,3.29],[.46,3.25],[.05,3.08]],4);for(const g of[-52,70,188]){const a=g*PI/180;racs(B,oszlop,a,.17);racs(B,felso,a,.17);racs(B,iv,a,.19);racs(B,kis,a,.10,2);for(let i=0;i<Y.length-1;i++){const p=q=>[cos(a)*q[0],q[1],sin(a)*q[0]];B.pole('plain',p(Y[i]),p(Y[i+1]),.035,.035,6)}B.lathe('plain',cos(a)*4.24,sin(a)*4.24,[[.13,-.2],[.13,.16],[0,.17]],10)}
+    // Az acélváz a harangok fölött ér véget, alatta szabadon áll a kőasztal.
+    B.box('plain',-.095,3.26,-.095,.095,5.22,.095,{bev:.015});
+    B.lathe('plain',0,0,[[.05,5.2],[.075,5.27],[.13,5.40],[.12,5.49],[.05,5.60],[.02,5.66]],12);
+    B.lathe('plain',0,0,[[.05,3.04],[.065,3.21],[.13,3.25],[.13,3.38]],8)
+  });
+  // Két hármas csoport. A harangokat a hullámosan hajlított vasak tartják.
+  B.with({w:0},()=>{
+    const pont=(i,R,y)=>{const a=i*PI/3+PI*.38;return[cos(a)*R,y,sin(a)*R]};
+    for(let i=0;i<6;i+=2){
+      const p=pont(i+1,.32,3.02);
+      B.t(VAS,()=>{
+        B.beam('plain',[0,3.11,0],p,.031);
+        B.beam('plain',p,pont(i+1,.32,1.77),.022);
+        B.beam('plain',[0,3.27,0],pont(i+1,.32,3.04),.024)
+      });
+      for(const [y,R,s] of [[2.55,.59,1],[1.94,.52,.9]]){
+        const [x,,z]=pont(i,R,y),a=pont(i-1,.32,y-.13),b=pont(i+1,.32,y-.13);
+        B.t(VAS,()=>{
+          const q=k=>{const t=k/8;return[lerp(a[0],b[0],t)+(x-(a[0]+b[0])/2)*sin(t*PI),y-.13+.13*sin(t*PI),lerp(a[2],b[2],t)+(z-(a[2]+b[2])/2)*sin(t*PI)]};
+          for(let k=0;k<8;k++)B.beam('plain',q(k),q(k+1),.027,.023);
+          B.pole('plain',[x,y-.085,z],[x,y+.025,z],.029,.025)
+        });
+        B.at(x,y-.07-.31*s,z,0,()=>{
+          const palast=P=>B.lathe('plain',0,0,P.map(([u,v])=>[u*s,v*s]),16);
+          B.t([.76,.48,.17],()=>palast([[.193,0],[.19,.019],[.16,.045],[.125,.115],[.105,.269],[.096,.284],[.032,.31],[0,.31]]));
+          B.t([.42,.25,.085],()=>palast([[.15,.058],[.155,.068],[.148,.074],[.14,.085]]));
+          B.t([.225,.125,.055],()=>{
+            palast([[0,.274],[.074,.243],[.094,.12],[.168,.002],[.193,0]]);
+            B.lathe('plain',0,0,[[.014,-.067],[.023,-.053],[.023,.025],[.012,.045],[.012,.28]],7)
+          })
+        })
+      }
+    }
+  });
   // félhold
   B.with({w:0,tint:[1.04,1.05,1.06]},()=>{const n=18,P=i=>{const u=i/n,a=PI+PI*u;return[[cos(a)*.40,6.04+sin(a)*.38],[cos(a)*.40*(1-.0*u),6.06+sin(a)*.20]]};for(let i=0;i<n;i++){const[a,b]=P(i),[c,d]=P(i+1);for(const s of[1,-1])B.quad('plain',...(s>0?[a,c,d,b]:[b,d,c,a]).map(p=>[p[0],p[1],s*.018]),[[0,0],[.1,0],[.1,.1],[0,.1]])}});
   // körben padok; a félkör alakú sövény a js/plants.js cserjéi közt van
@@ -160,12 +192,206 @@ export function mihaly(B){const L=27,W=13.4,h=9.4,r=5.4,C=[1,1,1];walls(B,'plast
 // izsai református templom (1871): torony a déli végén, sötétszürke tető
 export function izref(B){const L=17.4,W=11.2,h=6.8,r=4.4,C=[1,1,1];walls(B,'plaster',{L,W,h,r:0,t:C,w:1,base:.7,bt:[.64,.60,.55]});cs(B,3,()=>roof(B,'tile',{L,W,h,r,ov:.35,th:.1,hip:.55}));for(const k of'sn'){const f=side(L,W,k);for(const u of[-3.6,.8,5.2])ivab(B,f,u,2.3,1.25,3.2)}torony(B,-L/2+1.6,4.7,14.6,{t:C,par:[6.6,11.0,14.3],ab:[11.7,1.0,2.0],fed:()=>{const w=4.7,f=side(w,w,'b');door(B,w,w,'b',0,1.5,2.6,[.36,.27,.19],.1);ivab(B,f,0,4.0,.9,1.6);gula(B,'plain',w/2+.26,14.58,1.5,[.44,.42,.40]);hasabTorony(B,1.55,.0,15.0,22.8);csk(B,0,22.7,0,.6,'z')}})}
 const hasabTorony=(B,a,b,y0,y1)=>B.with({w:0,tint:[.44,.42,.40],o:.9},()=>B.lathe('plain',0,0,[[a,y0],[max(.03,b),y1]],8,{smooth:false}));
-// dunaradványi református templom: torony északon, sokszögű szentély délen
-export function radref(B){const L=14.6,W=9.1,h=5.9,r=4.1,C=[1,1,1];walls(B,'plaster',{L,W,h,r,t:C,w:1,base:.6,bt:[.62,.58,.52]});B.with({tint:C,w:1,o:.25},()=>B.lathe('plaster',L/2,0,[[W/2*.99,-.7],[W/2*.99,h]],4,{a0:-PI/2,a1:PI/2,smooth:false}));cs(B,2,()=>{roof(B,'tile',{L,W,h,r,ov:.3,ovx:.02,th:.1});B.with({w:0,o:.6},()=>B.lathe('tile',L/2-.2,0,[[W/2+.32,h-.16],[.02,h+r]],4,{a0:-PI/2,a1:PI/2,smooth:false}))});for(const k of'sn'){const f=side(L,W,k);for(const u of[-2.6,1.4,5.2])ivab(B,f,u,2.0,1.1,2.8)}torony(B,-L/2+1.5,4.3,13.6,{t:C,par:[5.7,10.2,13.3],ab:[10.8,.95,1.8],fed:()=>{const w=4.3;door(B,w,w,'b',0,1.4,2.5,[.36,.27,.19],.1);cs(B,2,()=>gula(B,'tile',w/2+.2,13.58,6.6,[1,1,1]));csk(B,0,20.1,0,.6,'z')}})}
-// virti Szentháromság-templom
-export const virtt=B=>cs(B,2,()=>church(B,{L:14.1,W:9.3,h:5.4,r:4.3,tw:3.8,th:11.4,sp:4.0,apse:0,wn:3,rt:[1,.95,.9]}));
-// Magyarok Nagyasszonya-templom, Dunaradvány: oromfalas homlokzat, fölötte kis huszártorony, félköríves szentély
-export function nagyasszony(B){const L=8.6,W=5.8,h=4.1,r=3.1;cs(B,2,()=>church(B,{L,W,h,r,tw:0,apse:1,tur:1,wn:2,ww:.75,rt:[1,.95,.9]}));door(B,L,W,'b',0,1.25,2.35,[.38,.28,.20],.05);iv(B,side(L,W,'b'),0,4.4,.6,.9);cs(B,2,()=>B.at(3.2,0,-W/2-1.2,0,()=>{walls(B,'plaster',{L:2.8,W:2.6,h:2.5,t:[1,1,1],w:1,base:.4});roof(B,'tile',{L:2.8,W:2.6,h:2.5,r:.9,ov:.15,th:.08,q:.3})}));csk(B,-L*.30,h+r+2.45,0,.55,'z')}
+// Íves ablak kőkerettel, osztókkal vagy fa zsalugáterrel. Az ív lehet lapos szegmens is.
+function egyhaziAblak(B,f,u,v,w,h,ivh=w/2,zsalu=0){
+  const fej=(a,b,t)=>{const p=[[u-a,v-t],[u+a,v-t]];for(let i=0;i<=10;i++)p.push([u+a*cos(i*PI/10),v+h-ivh+b*sin(i*PI/10)]);return p};
+  B.with({w:0},()=>{
+    B.t(FEH,()=>lap(B,'plaster',f,fej(w/2+.065,ivh+.075,.065),.03));
+    B.t([1,1,1],()=>lap(B,zsalu?'dark':'glass',f,fej(w/2,ivh,0),.048));
+    B.t([.13,.105,.085],()=>{
+      const vonal=(x0,y0,x1,y1,q)=>B.beam('plain',f(u+x0,v+y0,.072),f(u+x1,v+y1,.072),q,q);
+      if(zsalu){
+        for(let i=0;i<zsalu;i++){const y=h*(i+.54)/zsalu,a=w*.5*sqrt(1-Math.pow(max(0,(y-h+ivh)/ivh),2));vonal(-a,y,a,y,min(.075,h/zsalu*.48))}
+      }else{
+        vonal(0,0,0,h,.046);
+        for(let i=1;i<=3;i++)vonal(-w/2,(h-ivh)*i/3,w/2,(h-ivh)*i/3,.038);
+        for(const s of[-1,1])vonal(0,h-ivh,s*w*.35,h-ivh*.3,.035)
+      }
+    })
+  })
+}
+const toronyParkany=(B,w,h)=>B.with({w:0,tint:FEH},()=>{
+  for(const [d,y,t] of [[.06,-.32,.11],[.145,-.21,.13],[.23,-.08,.08]]){
+    const a=w/2+d;B.box('plaster',-a,h+y,-a,a,h+y+t,a)
+  }
+});
+function eresz(B,L,W,h,t=[.27,.23,.20]){
+  B.with({w:0},()=>{for(const s of[-1,1]){
+    const z=s*(W/2+.18);
+    B.t(FEH,()=>B.box('plaster',-L/2-.02,h-.32,z-.204,L/2+.02,h-.16,z+.204));
+    B.t(t,()=>{
+      B.pole('plain',[-L/2,h-.17,z],[L/2,h-.17,z],.085,.085,6);
+      const x=(L/2-.19)*s;B.pole('plain',[x,.16,z],[x,h-.18,z],.065,.065,7);
+      B.pole('plain',[x,.21,z],[x,.08,z+s*.24],.064,.064,6)
+    })
+  }})
+}
+// Dunaradvány, református templom. A torony északon áll, a déli vég sokszögű.
+export function radref(B){
+  const L=14.6,W=9.1,h=6.6,r=3.35,C=[1,.94,.76],alap=[.81,.72,.61],eros=[.94,.83,.62];
+  walls(B,'plaster',{L,W,h,r,t:C,w:1,base:.99,bt:alap});
+  const veg={a0:-PI/2,a1:PI/2,smooth:false};
+  B.with({tint:C,w:1,o:.25},()=>B.lathe('plaster',L/2,0,[[W/2,-.7],[W/2,h]],4,veg));
+  B.with({tint:alap,w:0},()=>B.lathe('plaster',L/2,0,[[W/2+.04,-.7],[W/2+.04,.99],[W/2,.99]],4,veg));
+  B.with({tint:FEH,w:0},()=>B.lathe('plaster',L/2,0,[[W/2,h-.35],[W/2+.25,h-.22],[W/2+.25,h]],4,veg));
+  cs(B,2,()=>{
+    roof(B,'tile',{L,W,h,r,ov:.3,ovx:0,th:.1,t:[.88,.89,.92]});
+    B.with({w:0,o:.6,tint:[.88,.89,.92]},()=>B.lathe('tile',L/2,0,[[W/2+.30,h-.12],[.01,h+r+.1]],4,veg))
+  });
+  eresz(B,L,W,h);
+  for(const s of[-1,1]){
+    const f=side(L,W,s>0?'s':'n');
+    for(const u of[-4.8,0,4.8])egyhaziAblak(B,f,u,2.1,1.08,2.91);
+    B.at(0,0,0,s>0?0:PI,()=>B.with({w:0},()=>{
+      for(const x of[-6.93,-2.4,2.4,6.93]){
+        B.t(eros,()=>B.box('plaster',x-.28,.99,W/2-.02,x+.28,h-.77,W/2+.13));
+        B.t(FEH,()=>B.box('plaster',x-.32,h-.77,W/2,x+.32,h-.69,W/2+.19))
+      }
+      B.t(FEH,()=>B.box('plaster',-L/2,h-.58,W/2,L/2,h-.5,W/2+.11))
+    }))
+  }
+  // Ablakok az oldalfal folytatásában, a két ferdén álló falszakaszon.
+  for(const s of[-1,1]){
+    const a=s*3*PI/8,R=W/2*cos(PI/8);
+    egyhaziAblak(B,(u,v,d)=>[L/2+(R+d)*cos(a)-u*sin(a),v,(R+d)*sin(a)+u*cos(a)],0,2.1,1.08,2.91)
+  }
+  const w=4.3,H=13.7;
+  torony(B,-L/2+1.5,w,H,{t:C,fed:()=>{
+    door(B,w,w,'b',0,1.55,2.56,[.32,.22,.15],.18);
+    B.with({w:0,tint:[.73,.63,.54]},()=>{
+      for(const s of[-1,1])B.box('plaster',-2.33,.16,s*.93-.09,-2.13,2.83,s*.93+.09);
+      B.box('plaster',-2.34,2.8,-1.03,-2.14,2.97,1.03);
+      B.box('render',-2.74,-.45,-1.06,-2.14,.18,1.06)
+    });
+    for(const k of 'fbsn')egyhaziAblak(B,side(w,w,k),0,10.47,1.13,2.19,.56,10);
+    toronyParkany(B,w,H);
+    B.with({w:0,tint:FEH},()=>{for(const sx of[-1,1])for(const sz of[-1,1])B.box('plaster',sx*2.08-.11,h-.22,sz*2.08-.11,sx*2.08+.11,H-.3,sz*2.08+.11)});
+    // Világos bádogsisak keskeny, nyolcszögű csúccsal és gömbdísszel.
+    B.with({w:0,tint:[.51,.49,.48]},()=>hasab(B,'plain',2.37,1.44,H,H+.57));
+    B.with({w:0,tint:[.79,.79,.80]},()=>B.lathe('plain',0,0,[[1.55,H+.46],[1.53,H+.73],[.15,H+4.4]],8,{smooth:false}));
+    B.with({w:0,tint:[.33,.29,.22]},()=>B.lathe('plain',0,0,[[.2,H+4.34],[.24,H+4.48],[.055,H+4.55],[.055,H+4.75],[.23,H+4.89],[.24,H+5.06],[.055,H+5.22],[.025,H+5.57]],10))
+  }})
+}
+// Virt, Szentháromság-templom. A ma látható, oldalról nyitott tornyot 1945 után építették hozzá.
+export function virtt(B,mai=true){
+  const C=[.94,.93,.91],alap=[.96,.97,.99],fem=[.38,.38,.38],L=8.5,W=8.6,h=5.75,r=3.6,X=-5.15;
+  const epulet=(x,z,L,W,h,r,konty=0)=>B.at(x,0,z,0,()=>{
+    walls(B,'render',{L,W,h,r,hip:konty,t:C,w:1,base:.58,bt:alap});
+    cs(B,2,()=>roof(B,'tile',{L,W,h,r,ov:.29,ovx:.15,th:.105,hip:konty,t:[1,.94,.87]}));
+    eresz(B,L,W,h,fem)
+  });
+  epulet(X+L/2,0,L,W,h,r);
+  epulet(5.58,0,4.84,6.8,5.48,2.92);
+  for(const s of[-1,1])egyhaziAblak(B,side(L,W,s>0?'s':'n'),-1.08,2,1.26,2.05,.21);
+  // A sekrestye és a kisebb mellékkápolna a két oldalon.
+  epulet(4.39,4.51,3.98,2.75,3.32,1.36,.96);
+  egyhaziAblak(B,side(16,6.8,'f'),0,2,.81,1.31,.16);
+  egyhaziAblak(B,side(12.76,2.75,'f'),4.63,1.24,.53,1.1,.12);
+  if(!mai){door(B,-2*X,W,'b',0,1.46,2.43);csk(B,X+.28,h+r,0,.65);return}
+  epulet(4.9,-4.23,3.74,2.15,3.6,1.03,.86);
+  egyhaziAblak(B,side(3.74,10.61,'n'),4.88,1.35,.86,1.36,.14);
+  // A sekrestye falának világos mezője a háromszögbe foglalt jelekkel.
+  B.with({w:0,tint:FEH},()=>{
+    B.box('plaster',3.57,1.02,5.88,5.24,2.65,5.91);
+    B.t([.76,.62,.34],()=>{for(const s of[-1,1])B.beam('plain',[4.405,2.51,5.92],[4.405+s*.71,1.16,5.92],.045);B.beam('plain',[3.7,1.16,5.92],[5.11,1.16,5.92],.045)});
+    B.t([.31,.27,.25],()=>{B.box('plain',3.99,1.24,5.92,4.025,1.71,5.94);B.box('plain',3.87,1.54,5.92,4.14,1.58,5.94);
+      for(const [a,b,R,n] of [[4.4,2.05,.14,16],[4.8,1.5,.15,8]])for(let i=0;i<n;i++){
+        const p=j=>[a+cos(j*PI/8)*R,b+(n===16?1:-1)*sin(j*PI/8)*R,5.93];B.beam('plain',p(i),p(i+1),.023)
+      }
+    })
+  });
+  const w=3.4,H=11.6;
+  // A torony mögötti íves vállak.
+  for(const s of[-1,1]){
+    const P=[[1.63,8.48],[2.12,8.48],[2.12,8.05],[2.21,7.53],[2.45,7.12],[2.86,6.82],[3.46,6.69],[4.28,6.69]];
+    for(let i=1;i<P.length;i++){
+      const [a,b]=P[i-1],[u,v]=P[i];
+      B.with({w:1,tint:C},()=>{if(a!==u)for(const d of[-.19,.23])lap(B,'render',(z,y,t)=>[X+d+Math.sign(d)*t,y,z],[[s*a,h-.16],[s*u,h-.16],[s*u,v],[s*a,b]],0)});
+      B.with({w:0,tint:fem},()=>B.beam('plain',[X,b,s*a],[X,v,s*u],.54,.085))
+    }
+    B.with({w:1,tint:C},()=>B.box('render',X-.195,h-.14,s*3.94-.36,X+.22,6.68,s*3.94+.36))
+  }
+  B.at(X-w/2+.03,0,0,0,()=>{
+    walls(B,'render',{L:w,W:w,h:H,t:C,w:1,y0:2.86});toronyParkany(B,w,H);
+    for(const k of 'fbsn')egyhaziAblak(B,side(w,w,k),0,10.17,.98,.79,.18,4);
+    egyhaziAblak(B,side(w,w,'b'),0,5.62,.93,.85,.16,3);
+    // A kapurács mögött mély, boltíves előtér van.
+    const f=side(w,w,'s'),a=.81,d=1.7,y0=2.47;
+    B.with({w:1,tint:C},()=>{
+      for(const s of[-1,1]){
+        const u=s<0?-d:a,v=s<0?-a:d;
+        B.box('render',u,-.7,-d,v,2.86,d);
+        B.t(alap,()=>B.box('render',u+(s<0?-.026:0),-.7,-d-.026,v+(s>0?.026:0),.58,d+.026))
+      }
+      B.box('render',-a,-.7,-d,a,2.86,.34);
+      B.t(alap,()=>B.box('render',-a,-.7,-d-.026,a,.58,-d));
+      const p=i=>[a*cos(i*PI/12),y0+.28*sin(i*PI/12)];
+      for(let i=0;i<12;i++){
+        const [u,h0]=p(i),[v,h1]=p(i+1);
+        lap(B,'render',f,[[u,h0],[v,h1],[v,2.86],[u,2.86]],0);
+        B.t([.56,.54,.51],()=>B.quad('render',[u,h0,.34],[u,h0,d],[v,h1,d],[v,h1,.34],[[u,.34],[u,d],[v,d],[v,.34]]))
+      }
+      B.t([.26,.24,.20],()=>B.box('wood',-.71,.08,.32,.71,2.35,.37,{long:1}))
+    });
+    B.with({w:0,tint:FEH},()=>{
+      for(const s of[-1,1])B.box('plaster',s*.845-.035,0,1.687,s*.845+.035,y0,1.742);
+      const p=i=>[.843*cos(i*PI/12),y0+.31*sin(i*PI/12),1.713];
+      for(let i=0;i<12;i++)B.beam('plaster',p(i),p(i+1),.072,.066);
+      B.t(VAS,()=>{for(let i=-5;i<=5;i++)B.beam('plain',f(i*.141,.09,-.12),f(i*.141,2.46+.26*sqrt(1-(i*.141/.81)**2),-.12),.026);for(const y of[.35,1.41,2.35])B.beam('plain',f(-.82,y,-.1),f(.82,y,-.1),.041)});
+      B.box('render',-1,-.38,.31,1,.088,2.48)
+    });
+    gula(B,'plain',1.93,H,3.42,[.39,.12,.08]);csk(B,0,H+3.4,0,.72,'z',[.35,.34,.31])
+  })
+}
+// Dunaradvány, Magyarok Nagyasszonya-templom. A homlokzat három íve fölött kis harangtorony.
+export function nagyasszony(B){
+  const L=8.6,W=5.8,h=4.2,r=2.83,f=side(L,W,'b'),fem=[.31,.135,.105],sz=[.82,.73,.60];
+  cs(B,2,()=>church(B,{L,W,h,r,tw:0,apse:1,tur:0,wn:2,ww:.75,rt:[1,.95,.9]}));
+  B.at(3.2,0,-W/2-1.2,0,()=>{
+    walls(B,'plaster',{L:2.8,W:2.6,h:2.5,r:.9,t:[1,1,1],w:1,base:.4});
+    cs(B,2,()=>roof(B,'tile',{L:2.8,W:2.6,h:2.5,r:.9,ov:.15,th:.08,q:.3}));
+    win(B,side(2.8,2.6,'n'),0,1.03,.62,.94)
+  });
+  B.with({w:0},()=>{
+    for(const s of[-1,1]){
+      iv(B,f,1.65*s,.52,1.17,2.73,'plaster',[.56,.54,.51],.05);
+      iv(B,f,1.65*s,.54,1.08,2.61,'plaster',[.98,.97,.96],.072);
+      B.t(sz,()=>B.box('plaster',-4.46,0,.81*s-.11,-4.28,2.54,.81*s+.11));
+      B.t(fem,()=>{
+        B.beam('plain',f(s*3.11,h-.15,.37),f(0,h+r+.18,.37),.12,.1);
+        B.pole('plain',f(s*2.83,h-.02,.34),f(s*2.83,h+.41,.34),.043,.05)
+      })
+    }
+    B.t(sz,()=>B.box('plaster',-4.46,2.49,-.93,-4.28,2.66,.93));
+    B.t(FEH,()=>B.box('plaster',-4.63,h-.28,-3.04,-4.28,h-.11,3.04));
+    B.t(fem,()=>B.box('plain',-4.73,h-.16,-3.12,-4.28,h-.07,3.12));
+    B.t([.57,.47,.33],()=>B.box('plaster',-4.38,2.72,-.44,-4.29,3.01,.44));
+    B.at(-4.38,0,0,-PI/2,()=>sorok(B,-.4,.4,2.76,2.98,.004,4,[.18,.13,.09]));
+    // Félköríves, osztott ablak, alatta a bejárat bádog előteteje.
+    B.t(FEH,()=>lap(B,'plaster',f,kor(0,3.15,.62,24).slice(0,13),.04));
+    B.t([1,1,1],()=>lap(B,'glass',f,kor(0,3.15,.55,24).slice(0,13),.062));
+    B.t(VAS,()=>{for(const u of[-.205,.205])B.beam('plain',f(u,3.15,.08),f(u,3.66,.08),.035)});
+    B.t(fem,()=>{B.beam('plain',f(0,3.125,.03),f(0,2.76,1.02),2.54,.073);
+      for(const s of[-1,1])B.beam('plain',f(s*1.08,2.43,.04),f(s*1.08,2.79,.9),.048)});
+    B.t([.67,.65,.61],()=>{
+      B.box('render',-5.5,-.4,-1.23,-4.24,.14,1.23);
+      B.box('render',-5.18,.14,-1.12,-4.24,.25,1.12)
+    })
+  });
+  door(B,L,W,'b',0,1.37,2.18,[.27,.19,.15],.25);
+  B.at(-3.11,0,0,0,()=>{
+    const w=2.25,H=8.82;
+    walls(B,'plaster',{L:w,W:w,h:H,t:[1,1,1],w:1,y0:5.72});toronyParkany(B,w,H);
+    for(const k of 'fbsn'){
+      const g=side(w,w,k);
+      B.with({w:0,tint:[.065,.052,.04]},()=>{
+        lap(B,'plain',g,[[-.32,7.28],[.32,7.28],[.32,8.27],[-.32,8.27]],.041);
+        B.t([.28,.19,.15],()=>{for(let i=0;i<5;i++)B.beam('wood',g(-.32,7.33+i*.206,.07),g(.32,7.33+i*.206,.07),.13,.07)})
+      })
+    }
+    gula(B,'plain',1.35,H,.35,fem);gula(B,'plain',.86,H+.12,2.27,fem);csk(B,0,H+2.35,0,.58,'z',[.69,.67,.62])
+  })
+}
 // izsai evangélikus templom (1997–2012): lekerekített középrész, hosszú keleti szárny, lapos torony ferde tetővel. Itt x kelet, z dél
 export function evang(B){const C=[1,1,1];cs(B,1,()=>{B.at(-5.3,0,-.9,.14,()=>{walls(B,'render',{L:8.6,W:7.8,h:4.3,r:4.6,t:C,w:1,base:.5});roof(B,'tile',{L:8.6,W:7.8,h:4.3,r:4.6,ov:.45,th:.12});for(const k of'sn'){const f=side(8.6,7.8,k);for(const u of[-2.4,0,2.4])win(B,f,u,1.2,.8,2.2,{t:[.42,.30,.22],cross:0})}});
     B.with({w:1,tint:C},()=>B.lathe('render',.4,-.2,[[4.7,-.7],[4.7,4.6]],22));B.with({w:0,o:.6},()=>B.lathe('tile',.4,-.2,[[5.2,4.35],[1.1,9.4],[.0,9.7]],22));

@@ -68,7 +68,11 @@ float dc=far;
   float ca=smoothstep(170.,800.,dc),hc=smoothstep(25.,95.,uCam.y-y),rq=distance(p,uRing.xy),ri=uRing.w*(1.-smoothstep(uRing.z*.80,uRing.z*.96,rq)),cw=mix(smoothstep(mix(170.,50.,hc),mix(800.,260.,hc),dc),1.,uRing.w)*(1.-ri);
 #endif
   vec4 cp=vec4(.5,.5,.5,.6);if(ca+cw>.001){mat2 ro=mat2(.77,.64,-.64,.77);cp=n1.b<.5?textureGrad(uCanopy,p*.0062,gX*.0062,gY*.0062):textureGrad(uCanopy,ro*p*.0071+.4,ro*gX*.0071,ro*gY*.0071);}vec3 fc=mix(vec3(.060,.092,.028),vec3(.150,.175,.055),n1.b*.35+cp.b*.65);fc=mix(fc,mix(vec3(.30,.17,.045),vec3(.23,.19,.06),cp.b),uFall*.8);fc*=.22+1.15*cp.a;gCan=0.;
-  float A=1.-smoothstep(uA-.03,uA+.03,rk.b+(n1.r-.5)*.07);A*=Cl;float V=0.;for(int i=0;i<7;i++){float d=distance(p,uV[i].xy);V=max(V,1.-smoothstep(uV[i].z*.72,uV[i].z*1.12+1.,d+(n1.r-.5)*uV[i].z*.6));}A*=1.-smoothstep(.35,.55,V+(n2.g-.5)*.25);
+  float A=1.-smoothstep(uA-.03,uA+.03,rk.b+(n1.r-.5)*.07);A*=Cl;
+  // A pati szivattyútelep gyepes területét ne fedje a folyóparti szántó.
+  vec2 sz=abs(mat2(.63,-.777,.777,.63)*(p-vec2(2813.,288.)))-vec2(19.,31.);
+  A*=1.-(1.-smoothstep(-1.,3.,max(sz.x,sz.y)))*smoothstep(286.,290.,uS);
+  float V=0.;for(int i=0;i<7;i++){float d=distance(p,uV[i].xy);V=max(V,1.-smoothstep(uV[i].z*.72,uV[i].z*1.12+1.,d+(n1.r-.5)*uV[i].z*.6));}A*=1.-smoothstep(.35,.55,V+(n2.g-.5)*.25);
   // közelről az erdő alja látszik (a fák külön állnak), messziről a lombtakaró
   float Fn=F*ca;c=mix(c,c*vec3(.74,.80,.68),(F-Fn)*(1.-A)*(.45+.55*n1.r));c=mix(c,fc,Fn*(1.-A));gCan=Fn*(1.-A);gGr=mix(gGr,.80,F*(1.-A));if(A>.01){c=mix(c,fields(p,n1)*(.86+.28*n2.r),A);gGr=mix(gGr,gCr.x,A);gGh=mix(gGh,gCr.y,A);}
   float M=1.-smoothstep(uM-.05,uM+.05,rk.r+(n1.g-.5)*.22);M*=Cl;vec3 mc=mix(vec3(.155,.165,.062),vec3(.26,.235,.115),n1.r*.6+n2.g*.4);mc=mix(mc,vec3(.30,.235,.125),uFall*.6+uGold*.2);c=mix(c,mc,M);gGh=mix(gGh,1.9,M);

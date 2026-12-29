@@ -74,6 +74,14 @@ ${layer?`{int L=int(vL+.5);vec4 t=texture(uArr,vec3(vU*LM[L],float(L)));diffuseC
 #ifdef INST
 if(vPt<9.)diffuseColor.rgb*=mix(vec3(1.),vPc,vPt);rf=max(rf,vRf);
 #endif
+// A 9-es jel a strand medencéin közös, finoman mozgó fénytörést jelöl.
+if(abs(vPt-9.)<.1&&L==${LID.plain}){
+  vec2 uvp=vWp.xz*.052;
+  float t=uTime*.016;
+  float a=texture2D(uNoise,uvp+vec2(t,t*.4)).g;
+  float b=texture2D(uNoise,uvp.yx*1.35-vec2(.34*t,t)).r;
+  diffuseColor.rgb*=.85+.22*b+.42*pow(1.-abs(a-b),10.);
+}
 // mai tetők színe házanként: narancs, téglavörös, sötétszürke, világosszürke, barna
 if(rf>.5&&L==${LID.tile}){float g=dot(t.rgb,vec3(.42,.40,.18));diffuseColor.rgb=rf<1.5?t.rgb*vec3(1.08,.98,.92):rf<2.5?mix(t.rgb,vec3(g),.12)*vec3(.80,.62,.58):rf<3.5?vec3(g)*vec3(.40,.42,.46):rf<4.5?vec3(g)*vec3(1.30,1.32,1.30):mix(t.rgb,vec3(g),.35)*vec3(.66,.56,.48);}
 }`:''}`).replace('#include <color_fragment>',`#include <color_fragment>
