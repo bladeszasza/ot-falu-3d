@@ -135,7 +135,10 @@ export class Folk{
   constructor(list,q=1,X=0,Z=0){this.g=new THREE.Group();this.w=[];this.L=[];const by={};for(const p of list)(by[p[0]]||=[]).push(p);let n=0;
     // nagy gépen minden ember külön háló, hogy a részletessége a távolságához igazodjon; az állatok fajtánként egyben maradnak
     for(const k in by)for(let l0=by[k],cs=q<=LO||kd(k)?l0.length:l0.length>12?2:1,f=0;f<l0.length;f+=cs){const A=l0.slice(f,f+cs),mt=mats(kd(k)),G=(q>LO&&!FINE[k]?[q,LO]:[q]).map(p=>{const g0=geo(k,p),g=new THREE.BufferGeometry();for(const a in g0.attributes)g.setAttribute(a,g0.attributes[a]);g.setIndex(g0.index);return g}),g=G[0],ph=new Float32Array(A.length*4),tn=new Float32Array(A.length*3),m=new THREE.InstancedMesh(g,mt.m,A.length);let mv=0;
-      A.forEach((p,i)=>{const o=p[6]||{},id=(++n*1.73)%6.28,s=p[4]||1;c.set(p[5]||'#ffffff');c.offsetHSL(0,-.06,.02);tn.set([c.r,c.g,c.b],i*3);const C=clip(o.c||all(k,o.w));ph.set([id,C.row,C.n+C.fps/100,o.t??(K[k]?.work?0:(n*.618)%1)],i*4);
+      A.forEach((p,i)=>{const o=p[6]||{},id=(++n*1.73)%6.28,s=p[4]||1;c.set(p[5]||'#ffffff');c.offsetHSL(0,-.06,.02);tn.set([c.r,c.g,c.b],i*3);const motion=o.c||all(k,o.w),C=clip(motion);
+        // A beszélgető párok azonos mozdulatot játszanak fél ciklus eltéréssel.
+        const talk=motion==='beszel'||motion==='beszeln';
+        ph.set([talk?-id:id,C.row,C.n+C.fps/100,o.t??(K[k]?.work?0:(n*.618)%1)],i*4);
         const path=o.path?.length?route(o.path,X,Z):null;
         if(path?.L){const {L}=path,w={m,i,...path,s:L*(o.t??((n*.37)%1)),v:o.v||1,d:1,sc:s,ph,ry:0,y:o.y||0,loop:o.loop,only:o.only||0,Y:o.Y,hf:o.hf?(x,z)=>o.hf(x-X,z-Z):null,ro:o.ro||0,lat:o.lat||0,st:0,t:0,fo:o.fo||(n&1?1:-1)};
           // az út egész számú fél lépéspár, így mindig egymás mellett járó lábbal áll meg

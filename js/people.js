@@ -147,11 +147,20 @@ export function human(q,o={}){const S=new Sculpt(q),hi=S.hi,T='#ffffff',sk=o.ski
     },hi?24:12,hi?6:3,(u,v)=>[tp||T,tp?MAT.cloth:MAT.tint,.85+.25*sin(PI*v)],MAT.cloth);
   }
   if(!mod&&o.belt!==0&&!o.lip){BP();const bc=o.belt||(o.over==='koto'?o.oc:'#5b3d24');S.patch((a,v)=>torso(a,mix(.983,1.015,v),v<=0||v>=1?.002:.0125),ANG(28),[0,.12,.88,1],(a,v)=>[bc||'#5b3d24',!o.belt&&o.over==='koto'?MAT.cloth:MAT.leather,v<=0||v>=1?.6:1],MAT.leather,{wrap:true})}
+  if(o.hat==='csuklya'){
+    // A skapuláré a csuha fölé simul, a derék alatt együtt mozog a ruhával.
+    const panel=(u,y)=>{
+      const a=PI/2+(u-.5)*(y<1?1.06:1.27);
+      return y<1?skirtP(a,y,.009):torso(a,y,.019+.009*sm(1.12,1.02,y))
+    };
+    BP();S.patch(panel,hi?12:6,[1.45,1.4,1.35,1.25,1.12,1.05,1],(u,y)=>[T,MAT.tint,u===0||u===1?.54:.81],MAT.tint);
+    BP(11);S.patch(panel,hi?12:6,[1,.97,.88,.72,.56,.40,.22,.115,.10],(u,y)=>[T,MAT.tint,u===0||u===1||y<.11?.54:.81],MAT.tint)
+  }
   if(o.veret){const G=o.veret,lc='#3a2616';BP(11);for(let i=-6;i<=6;i++){const a=PI/2+i*.36,p=torso(a,1.0,.0125);S.ball(p,i?[.016,.0165,.016]:[.029,.021,.013],G,MAT.metal,hi?8:5)} // övveretek, csüngő szíjak szíjvégekkel
     if(skirtP)for(const[a,y1,w]of[[PI/2-.62,.60,.085],[PI/2+.55,.80,.062],[PI/2+.95,.78,.062],[PI/2+1.35,.80,.062],[PI/2-1.15,.80,.062]])S.patch((u,v)=>skirtP(a+(u-.5)*w*1.7,mix(.985,y1,v),.012+.006*sin(u*PI)),hi?4:2,hi?[0,.14,.295,.30,.44,.445,.57,.695,.70,.85,1]:6,(u,v)=>v>.697||(v>.297&&v<.442)?[G,MAT.metal,.9+.25*sin(u*PI)]:[lc,MAT.leather],MAT.leather)}
   // --- kéz: tenyér, négy ujj, hüvelykujj
   const hand=(H,d,s,name)=>{const[hn,cu,sp]=HAND[name]||HAND.laza,n=norm(add([hn[0]*s,hn[1],hn[2]],d,-dot([hn[0]*s,hn[1],hn[2]],d))),th=cross(d,n).map(x=>-x*s),z=kid?.88:fem?.90:1,at=(t,a=0,b=0)=>[H[0]+d[0]*t*z+th[0]*a*z+n[0]*b*z,H[1]+d[1]*t*z+th[1]*a*z+n[1]*b*z,H[2]+d[2]*t*z+th[2]*a*z+n[2]*b*z];
-    if(!hi){const c=Array.isArray(cu)?.5:cu;S.tube([at(-.02),at(.05),at(.10,0,.02*c),at(mix(.17,.09,c),0,.06*c)],[[.024,.020],[.038,.017],[.036,.015],[.012,.010]].map(r=>r.map(x=>x*z)),10,sk,MAT.skin,{nrm:th});return at(.080,0,.026)}
+    if(!hi){const c=Array.isArray(cu)?.5:cu;S.tube([at(.016,.017),at(.053,.038,.014),at(.082,.043-.028*c,.029+.019*c)],[[.014,.011],[.011,.010],[.006,.006]],5,sk,MAT.skin,{nrm:th});S.tube([at(-.02),at(.05),at(.10,0,.02*c),at(mix(.17,.09,c),0,.06*c)],[[.024,.020],[.038,.017],[.036,.015],[.012,.010]].map(r=>r.map(x=>x*z)),10,sk,MAT.skin,{nrm:th});return at(.080,0,.026)}
     S.tube([at(-.028),at(.010),at(.045),at(.074),at(.089),at(.098)],[[.0245,.0205],[.0265,.0185],[.0375,.0170],[.0400,.0146],[.0375,.0112],[.0290,.0035]].map(r=>r.map(x=>x*z)),9,sk,MAT.skin,{nrm:th});
     const dir=(f,x=0)=>norm([0,1,2].map(i=>d[i]*cos(f)+n[i]*sin(f)+th[i]*x));
     for(let i=0;i<4;i++){const c=Array.isArray(cu)?cu[i]:cu*(1+.05*i),l=[.95,1.05,.97,.79][i],w=[.0092,.0095,.0090,.0080][i]*z,x=(1.5-i)*.10*sp*(1-c*.6);let p=at(.087-.0035*abs(i-1.2),.0285-.0187*i,.001),f=.08+c*1.30;const P=[p],D=[.043*l*z,.027*l*z,.0205*l*z];for(let j=0;j<3;j++){p=add(p,dir(f,x),D[j]);P.push(p);f+=c*(j?1.0:1.62)}P.splice(3,0,mx(P[2],P[3],.68));S.tube(P,[[w*1.04,w],[w,w*.95],[w*.92,w*.88],[w*.78,w*.76],[w*.18,w*.18]],5,(a,v)=>[sk,MAT.skin,v<.1?.80:v>.9?1.05:1],MAT.skin,{nrm:th})}
@@ -165,6 +174,13 @@ export function human(q,o={}){const S=new Sculpt(q),hi=S.hi,T='#ffffff',sk=o.ski
     const pick=hi?[...Array(N).keys()]:bare?[0,2,3,5,7,8]:[0,2,3,5,7,9,11],w2=(v,L)=>wt[pick[Math.round(v*(L-1))]];
     S.tube(pick.map(i=>pts[i]),pick.map(i=>R[i]),12,(a,v)=>[sc,m,v>.98?.86:1],m,{nrm:U,fo:(a,v)=>{const i=pick[Math.round(v*(pick.length-1))];return RA((o.lip?.30:.42)*sm(1,4,i)+.5*sm(2.2,.4,abs(i-7))+(i>9?.25:0))},w:v=>w2(v,pick.length)});
     const d=norm(sub(W,F));if(bare){const q=hi?[7,8,9,10,11]:[7,9,11],rr={7:[.040,.042],8:[.0425,.0445],9:[.0400,.0420],10:[.0320,.0345],11:[.0245,.0262]};S.tube(q.map(i=>pts[i]),q.map(i=>rr[i].map(x=>x*z)),10,sk,MAT.skin,{nrm:U,w:v=>wt[q[Math.round(v*(q.length-1))]]})}
+    // A visszahajtott kézelő követi az alkart, a tenyér külön fordulhat.
+    if(hi&&!bare&&!o.cuff&&!mod&&o.over!=='lorica'){
+      const cuff=R[11],width=wide?.053:.039;
+      S.tube([-.002,0,.005,width-.006,width,width+.002].map(t=>add(W,d,-t)),
+        [.94,1.075,1.11,1.11,1.095,1.01].map(k=>cuff.map(v=>v*k)),
+        14,(a,v)=>[sc,m,v===0||v===1?.60:v<.25||v>.75?.84:1.04],m,{nrm:U,w:()=>[1,1]})
+    }
     // a törzshöz közeli oldal árnyékosabb
     S.ao(i0,(p,n)=>1-.30*max(0,-n[0]*s)*sm(.34,.22,abs(p[0]))*sm(.95,1.08,p[1]+D)*(1-sm(1.34,1.40,p[1]+D)));
     const e=(t,x=0,y=0,zz=0)=>[W[0]+d[0]*t+x,W[1]+d[1]*t+y,W[2]+d[2]*t+zz];BP(s<0?17:18);hand(e(-.004),d,s,(o.hand||FOG[o.tool]||(o.work?FOG.szigony:FOG.semmi))[s<0?0:1]);
@@ -388,9 +404,9 @@ export function hen(q){
   return S;
 }
 // --- csúcspontok (GLSL). aS = anyag, testrész, ízületi súlyok
-export const VP='attribute vec4 aPh,aS;attribute float aPz;',VPL=VP+`attribute vec4 aC,aTg;attribute vec2 aUv;attribute vec3 aTint;varying vec3 vCol,vT;varying vec2 vU2;varying float vFo;flat varying float vRn,vMat;`;
+export const VP='attribute vec4 aPh,aS;attribute float aPz;',VPL=VP+`attribute vec4 aC,aTg;attribute vec2 aUv;attribute vec3 aTint;varying vec3 vCol,vT;varying vec2 vU2;varying float vFo;flat varying float vRn,vMat,vTalk;`;
 // egyéni bőr- és hajszín
-export const TONE=`{float h1=fract(sin(aPh.x*91.7)*437.5),h2=fract(sin(aPh.x*37.3)*911.3);vMat=aS.x;vFo=aTg.w;vU2=aUv;vRn=fract(sin(aPh.x*71.3)*523.7);vec3 b=aC.rgb*aC.rgb*2.,hk=mix(vec3(.6),vec3(1.9,1.7,1.4),h2*h2);
+export const TONE=`{float h1=fract(sin(abs(aPh.x)*91.7)*437.5),h2=fract(sin(abs(aPh.x)*37.3)*911.3);vMat=aS.x;vFo=aTg.w;vU2=aUv;vRn=fract(sin(abs(aPh.x)*71.3)*523.7);vec3 b=aC.rgb*aC.rgb*2.,hk=mix(vec3(.6),vec3(1.9,1.7,1.4),h2*h2);
   if(aS.x>5.5&&aS.x<6.5)b*=aTint;else if((aS.x>.5&&aS.x<1.5)||(aS.x>6.5&&aS.x<7.5)){b*=mix(vec3(.82,.77,.74),vec3(1.12,1.10,1.08),h1);if(aS.x>6.5)vT*=hk;}else if(aS.x>1.5&&aS.x<2.5)b*=hk;vCol=b;}`;
 // mozdulat: a csontok helye az adatképből, két képkocka között átmenettel. aPh: (egyéni szám, első sor, sorok száma + képszám/100, eltolás),
 // vagy ha a harmadik szám negatív: (egyéni szám, egyik sor, -(másik sor + 1), arány) – a járást így a megtett út lapozza (folk.js)
@@ -402,8 +418,21 @@ export const WORK=lit=>`{int ya=int(aPh.y+.5),yb;float k_=aPh.w;if(aPh.z<0.)yb=i
   vec4 p_=vec4(transformed,1.);
   // A fejhez tartozó felületeket együtt szélesítjük. A fejfedő, a haj és
   // a szakáll a mimikától függetlenül ugyanazon a koponyán marad.
+  ${lit?'vTalk=0.;':''}
   if(aS.y==9. && aB.y>0. && aS.x!=11.){
-    float j=fract(sin(aPh.x*37.3)*911.3)-.5;
+    // Az első öt és fél másodpercben gesztikulál, utána a másikat hallgatja.
+    if(aPh.x<0. && aPh.z>0.){
+      float t=mod(uTime+12.*aPh.w,12.);
+      float phrase=smoothstep(.04,.31,t)*(1.-smoothstep(5.04,5.48,t));
+      phrase*=.22+.78*smoothstep(.0,.24,abs(t-2.31));
+      float syllable=.55+.31*sin(23.*t+1.4*sin(5.8*t))+.14*cos(34.1*t);
+      float openJaw=phrase*syllable;
+      float jaw=(1.-smoothstep(1.527,1.56,p_.y-aPz))*smoothstep(.006,.068,p_.z);
+      p_.y-=.0058*openJaw*jaw;
+      p_.z-=.0015*openJaw*jaw;
+      ${lit?'vTalk=openJaw;':''}
+    }
+    float j=fract(sin(abs(aPh.x)*37.3)*911.3)-.5;
     float chin=1.-smoothstep(1.52,1.61,p_.y-aPz);
     p_.x*=1.+j*(.048+.100*chin);
     p_.z+=j*.008*chin*smoothstep(.03,.095,p_.z);
@@ -413,7 +442,7 @@ export const WORK=lit=>`{int ya=int(aPh.y+.5),yb;float k_=aPh.w;if(aPh.z<0.)yb=i
   if(aS.y>11.5&&aS.y<12.5){mat3 im=mat3(instanceMatrix);vec3 w=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;transformed+=normalize(uCam-w)*im*(.015+.055*smoothstep(1.,.62,p_.y));}`:''}
   ${lit?`{mat3 im=mat3(instanceMatrix);vec3 nq=vec3(dot(a0.xyz,objectNormal),dot(a1.xyz,objectNormal),dot(a2.xyz,objectNormal)),tq=vec3(dot(a0.xyz,aTg.xyz),dot(a1.xyz,aTg.xyz),dot(a2.xyz,aTg.xyz));vNormal=normalize(normalMatrix*(im*nq)+vec3(1e-5));vT=aS.x>6.5&&aS.x<7.5?aTg.xyz*aTg.xyz:normalize(normalMatrix*(im*tq)+vec3(1e-5));}`:''}}`;
 // --- képpontok: redők, szövet, arc, haj
-export const FP=`varying vec3 vCol,vT;varying vec2 vU2;varying float vFo;flat varying float vRn,vMat;vec2 gG=vec2(0.);float gNr=1.;vec3 gHi=vec3(0.);
+export const FP=`varying vec3 vCol,vT;varying vec2 vU2;varying float vFo;flat varying float vRn,vMat,vTalk;vec2 gG=vec2(0.);float gNr=1.;vec3 gHi=vec3(0.);
 float rg(float x){return abs(x*2.-1.);}
 // a redő magassága méterben
 float fold(vec2 p,float k){float h=0.;if(k<.33){vec2 q=vec2(p.x*.80+p.y*.42,p.y*1.25-p.x*.55)+vRn*vec2(3.1,1.7);h=k/.3*(.0105*rg(texture2D(uNoise,q).g)+.0022*rg(texture2D(uNoise,q*2.3+.37).g));}
@@ -433,8 +462,8 @@ void face(inout vec3 c,vec2 p,vec3 hr){float px=max(fwidth(p.y),.0004),ax=abs(p.
   // borosta
   c=mix(c,c*vec3(.70,.74,.79),(1.-fem)*(1.-kid)*(brd>.5?.5:.15+.5*r3)*smoothstep(-.044,-.056,p.y+.012*smoothstep(.02,.05,ax))*smoothstep(.0,.004,length(vec2(ax*.36,p.y+.0715))-.0085));
   // száj
-  {float w=.0232-.0015*fem-.0045*kid+.002*(r2-.5),u=clamp(ax/w,0.,1.),sm=(r1-.23)*.0046+(kid+fem)*.00045,l=sm*u*u-.0004,up=(.0058+.0012*fem)*(1.-u*u)-.0014*exp(-pow(p.x/.0035,2.)),lo=(.0076+.0014*fem)*(1.-u*u),y=p.y+.0712;float a=smoothstep(-px,px,up+l-y)*smoothstep(-px,px,y-l+lo)*smoothstep(w+px,w-px,ax);
-  c=mix(c,sk*mix(vec3(.86,.60,.56),vec3(.92,.50,.50),fem)*(y>l?.86:1.04),a*(.75+.2*fem-.35*brd));c=mix(c,vec3(.075,.026,.022),.78*smoothstep(.0011+px*.8,.0001,abs(y-l))*smoothstep(w+.0025,w-.003,ax));}
+  {float w=.0232-.002*vTalk-.0015*fem-.0045*kid+.002*(r2-.5),u=clamp(ax/w,0.,1.),sm=(r1-.23)*.0046+(kid+fem)*.00045,l=sm*u*u-.0004,up=(.0058+.0012*fem)*(1.-u*u)-.0014*exp(-pow(p.x/.0035,2.)),lo=(.0076+.0014*fem)*(1.-u*u),y=p.y+.0712+.0015*vTalk;float gap=.0039*vTalk*(1.-u*u);up+=gap;lo+=gap;float a=smoothstep(-px,px,up+l-y)*smoothstep(-px,px,y-l+lo)*smoothstep(w+px,w-px,ax);
+  c=mix(c,sk*mix(vec3(.86,.60,.56),vec3(.92,.50,.50),fem)*(y>l?.86:1.04),a*(.75+.2*fem-.35*brd));c=mix(c,vec3(.075,.026,.022),(.78+.18*vTalk)*(1.-smoothstep(gap+.0001,gap+.0011+px*.8,abs(y-l)))*smoothstep(w+.0025,w-.003,ax));}
   // szem: fehérje, szivárvány, pupilla, szemhéj; néha pislog
   {float bt=fract(uTime*(.18+.09*r2)+vRn*5.);
   float bl=1.-smoothstep(.0,.017,bt)*(1.-smoothstep(.021,.055,bt));
@@ -444,7 +473,7 @@ void face(inout vec3 c,vec2 p,vec3 hr){float px=max(fwidth(p.y),.0004),ax=abs(p.
   c=mix(c,ey,in_);gHi+=vec3(.9)*in_*smoothstep(.0014+px*.6,.0002,length(e-vec2(.0019,.0022)))*bl;
   float le=smoothstep(w+.0022,w-.001,abs(x));c=mix(c,mix(hr*.35,vec3(.035,.02,.015),.6),(.70+.2*fem)*le*smoothstep(.0013+.0004*fem+px*.7,.0002,abs(y-tp)));c*=1.-.22*le*smoothstep(.0012+px,0.,abs(y-tp-.0042*q-.0010))*bl;c*=1.-.16*le*smoothstep(.0014+px,0.,abs(y-bo));c=mix(c,vec3(.55,.24,.20)*sk*1.6,in_*smoothstep(.0045,.001,x+w)*.6);}
   // szemöldök
-  {float t=clamp((ax-.0115)/.040,0.,1.),yb=.0150+(.0045+.0035*r1)*sin(t*2.55)+.0023*(r2-.5)+.00075*sign(p.x)*sin(2.2*uTime+vRn*35.),th=mix(.0036,.0014,t)*(1.20-.35*fem-.30*kid);float a=smoothstep(th+px,th*.35,abs(p.y-yb))*smoothstep(.0085,.0130,ax)*smoothstep(.0535,.0460,ax);a*=.72+1.3*(texture2D(uNoise,vec2(p.x*38.+p.y*30.,p.y*6.)).b-.35);c=mix(c,hr*.62,clamp(a,0.,1.)*(.86-.2*kid));}}
+  {float t=clamp((ax-.0115)/.040,0.,1.),yb=.0150+.0017*vTalk+(.0045+.0035*r1)*sin(t*2.55)+.0023*(r2-.5)+.00075*sign(p.x)*sin(2.2*uTime+vRn*35.),th=mix(.0036,.0014,t)*(1.20-.35*fem-.30*kid);float a=smoothstep(th+px,th*.35,abs(p.y-yb))*smoothstep(.0085,.0130,ax)*smoothstep(.0535,.0460,ax);a*=.72+1.3*(texture2D(uNoise,vec2(p.x*38.+p.y*30.,p.y*6.)).b-.35);c=mix(c,hr*.62,clamp(a,0.,1.)*(.86-.2*kid));}}
 `;
 export const FR=`{diffuseColor.rgb*=vCol;float dc=distance(vWp,uCam);bool cl=vMat<.5||(vMat>7.5&&vMat<8.5)||(vMat>5.5&&vMat<6.5);
 #ifdef ALLAT
