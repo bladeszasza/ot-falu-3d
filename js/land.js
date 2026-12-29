@@ -50,14 +50,15 @@ vec3 fields(vec2 p,vec3 n){float px=max(length(gX),length(gY));float R=mix(760.,
   vec2 gb=vec2(260.+200.*hs(id+8.),620.+300.*hs(id+4.));vec2 s2=r/gb;float h2=hs(floor(s2)+id*17.);vec3 B=crop(h2,n);vec2 f2=(.5-abs(fract(s2)-.5))*gb;float e2=min(f2.x,f2.y);B=mix(vec3(.13,.17,.06),B,smoothstep(1.5,4.+px,e2));float tl=sin(r.x*.2618)*.5+.5;B*=1.-.10*smoothstep(.93,1.,tl)*(1.-smoothstep(1.,6.,px));
   float row=sin(r.x*7.5)*.5+.5;float k=1.-smoothstep(.06,.24,px);vec3 c=mix(A,B,uBig);c*=1.+(row-.5)*mix(.03,.22,step(gCr.x,.2))*k;float bor=smoothstep(.012,.0,(sd-bd)-px/R*.4);return mix(c,vec3(.17,.20,.08),bor*.75);}
 vec3 gcol(vec2 p,vec3 N,float y){gX=dFdx(p);gY=dFdy(p);vec2 uv=(p-vec2(${X0}.,${Z0}.))/vec2(${O.W}.,${O.H}.);vec2 ed=min(uv,1.-uv);float ins=smoothstep(0.,.02,min(ed.x,ed.y));
-  float far=distance(vWp,uCam);vec4 mk=texture2D(uMask,uv,min(1.2,far*.0004))*ins;vec3 rk=mix(vec3(.9,.45,.75),texture2D(uRank,uv).rgb,ins);
+  float far=distance(vWp,uCam);vec4 mk=texture2D(uMask,uv,min(1.2,far*.0004))*ins;
   vec3 n0=texture2D(uNoise,p*.00021).rgb,n1=((texture2D(uNoise,p*.0031).rgb+texture2D(uNoise,vec2(p.x*.8-p.y*.6,p.x*.6+p.y*.8)*.00117+.37).rgb)*.5-.5)*1.35+.5,n2=texture2D(uNoise,p*.031).rgb,n3=vec3(.5);if(far<900.)n3=textureGrad(uNoise,p*.27,gX*.27,gY*.27).rgb;
 #ifdef COVER
 float dc=1e6;
 #else
 float dc=far;
 #endif
-  rk.g=mix(rk.g,n0.r*.7+.2-smoothstep(30.,60.,y)*.4,1.-ins);
+  // a kidolgozott rész szélén szabálytalan vonalban megy át a távoli tájba, hogy ne látsszon egyenes határ
+  float bm=min(ed.x*${O.W}.,ed.y*${O.H}.),inr=smoothstep(-350.,350.,bm-420.+(n0.r-.5)*2200.+(n0.g-.5)*1200.);vec3 rk=mix(vec3(.9,.45,.75),texture2D(uRank,uv).rgb,inr);rk.g=mix(rk.g,n0.r*.7+.2-smoothstep(30.,60.,y)*.4,1.-inr);
   vec3 mead=mix(vec3(.128,.204,.054),vec3(.222,.246,.080),clamp(n1.r*.7+n0.g*.6-.15,0.,1.));mead=mix(mead,vec3(.36,.30,.14),clamp(uGold*.55+(n1.g-.5)*.5,0.,1.)*.75);mead=mix(mead,vec3(.26,.21,.115),uFall*.6);
   vec3 c=mead;gBare=0.;gGr=1.;gGh=.72+.65*n1.b;
   float Cl=uClear.z>1.?smoothstep(uClear.z*.9,uClear.z*1.05,distance(p,uClear.xy)+(n1.g-.5)*60.):1.;float F=1.-smoothstep(uF-.05,uF+.05,rk.g+(n1.g-.5)*.16);F*=Cl;
@@ -73,11 +74,11 @@ float dc=far;
   float M=1.-smoothstep(uM-.05,uM+.05,rk.r+(n1.g-.5)*.22);M*=Cl;vec3 mc=mix(vec3(.155,.165,.062),vec3(.26,.235,.115),n1.r*.6+n2.g*.4);mc=mix(mc,vec3(.30,.235,.125),uFall*.6+uGold*.2);c=mix(c,mc,M);gGh=mix(gGh,1.9,M);
   gPool=M*smoothstep(.66,.70,n1.b*.75+n0.r*.18+(n2.r-.5)*.06+(uM-rk.r)*.55-.04)*(1.-A);gGr*=1.-gPool;gGr*=1.-.35*mk.b*uWood;
   // mai erdő: magasról már közelebbről is lombtakaró, alul erdőalj (aljnövényzet, avar), nem a régi szántó
-  float wd=mk.b*uWood;vec3 ff=mix(mix(vec3(.066,.092,.032),vec3(.118,.140,.050),n1.r),mix(vec3(.105,.088,.050),vec3(.215,.140,.050),uFall),smoothstep(.40,.66,n2.g*.35+n3.r*.45+n1.g*.2)*.55);
+  float wd=mk.b*uWood*smoothstep(-70.,70.,bm-650.+(n0.r-.5)*1900.+(n1.g-.5)*600.);vec3 ff=mix(mix(vec3(.066,.092,.032),vec3(.118,.140,.050),n1.r),mix(vec3(.105,.088,.050),vec3(.215,.140,.050),uFall),smoothstep(.40,.66,n2.g*.35+n3.r*.45+n1.g*.2)*.55);
 #ifndef COVER
   ff*=1.-.42*ri*(uGlade.z>0.?smoothstep(uGlade.z-8.,uGlade.z+10.,distance(p,uGlade.xy)):1.);
 #endif
-  c=mix(c,ff,wd*.94);gGh=mix(gGh,.8,wd);c=mix(c,fc*vec3(.76,.69,.50),wd*cw);gCan=max(gCan*(1.-M),wd*cw);gN=(cp.rg-.5)*2.;
+  c=mix(c,ff,wd*.94);gGh=mix(gGh,.8,wd);c=mix(c,fc*mix(vec3(.76,.69,.50),vec3(1.05),smoothstep(700.,2600.,dc)),wd*cw);gCan=max(gCan*(1.-M),wd*cw);gN=(cp.rg-.5)*2.;
   float tw=max(V*smoothstep(.2,.5,mk.g),smoothstep(.2,.5,mk.g)*uTown);float pg=smoothstep(.505,.54,mk.g),ph=clamp((mk.g-.55)/.43,0.,1.);vec3 gr=mix(vec3(.145,.195,.062),vec3(.21,.225,.085),n2.g);vec3 yard=mix(mix(gr,vec3(.33,.27,.175),smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.8),mix(gr,mix(mix(mix(vec3(.105,.165,.05),vec3(.20,.145,.09),smoothstep(.28,.36,ph)),vec3(.175,.225,.075),smoothstep(.5,.58,ph)),vec3(.27,.25,.115),smoothstep(.76,.84,ph)),.75),pg);yard*=mix(1.,.90+.18*smoothstep(.25,.75,abs(fract(dot(p,vec2(.61,.35))+n2.g*.35)*2.-1.)),pg*(1.-smoothstep(.29,.35,ph))*(1.-smoothstep(50.,160.,dc)));c=mix(c,yard,tw*.9);gCan*=1.-tw;gPool*=1.-tw;gGr=mix(gGr,(1.-smoothstep(.56,.74,n1.r*.45+n2.r*.35+n3.g*.2+.05-uTown*.10)*.95)*(1.-.45*pg*step(ph,.36)),tw);gGh=mix(gGh,.55,tw);
   float rd=smoothstep(.12,.5,mk.r)*uRoad;vec3 rc=mix(vec3(.40,.325,.215),vec3(.20,.20,.20),mix(smoothstep(.92,.985,uTown),smoothstep(.6,1.,uTown),smoothstep(.55,.8,mk.r))*smoothstep(.14,.40,mk.r));c=mix(c,rc*(.86+.3*n2.r),clamp(rd*(1.-F*.5*(1.-A)),0.,1.));gBare=max(rd,tw*.4);gGr*=1.-smoothstep(.12,.55,rd);
   c=mix(c,vec3(.05,.085,.085),smoothstep(.2,.7,mk.a)*uCan);gDeep=smoothstep(.45,.8,mk.a)*uCan;gPool=max(gPool,gDeep);gGr*=1.-smoothstep(.15,.5,mk.a)*uCan;
