@@ -91,14 +91,53 @@ const UP=new THREE.Vector3(0,1,0),c=new THREE.Color(),SP=new THREE.Sphere();
 // lista: [alak, x, z, irány, méret, szín, {c: mozdulat állva, g: járás, t: hol tart benne (0..1), path:[[x,z],..], v: m/s, ph: melyik lábbal indul, y: talajhoz képest, Y: abszolút, loop, only: csak oda (1) vagy csak vissza (-1) látszik,
 //         ro: elfordulva halad, lat: az úttól oldalra, fo: merre fordul meg (1 balra, -1 jobbra)}]
 const ease=t=>t<.5?2*t*t:1-2*(1-t)*(1-t),sms=t=>t*t*(3-2*t),SOR=(c,f)=>c.row+((Math.floor(f)%c.n)+c.n)%c.n;
+// A sarkokat rövid Bézier-ívekkel kötjük össze. A lépésekhez és a kocsikhoz
+// ugyanazon a vonalon mérjük a ténylegesen megtett utat.
+export function route(points,X=0,Z=0){
+  const P=[],l=[],heading=[],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const push=(x,z)=>{
+    const p=[x+X,z+Z],d=P.length?dist(P[P.length-1],p):0;
+    if(P.length&&d<1e-6)return;
+    l.push((l[l.length-1]||0)+d);P.push(p)
+  };
+  const path=points.filter((p,i)=>!i||dist(p,points[i-1])>1e-6);
+  for(let i=0;i<path.length;i++){
+    const a=path[i-1],b=path[i],c=path[i+1];
+    if(!a||!c){push(...b);continue}
+    const u=dist(a,b),v=dist(b,c),r=Math.min(1.05,.32*u,.32*v);
+    const dx=(b[0]-a[0])/u,dz=(b[1]-a[1])/u,ex=(c[0]-b[0])/v,ez=(c[1]-b[1])/v;
+    const bend=dx*ex+dz*ez;
+    if(bend>.9999||bend<-.97){push(...b);continue}
+    for(let n=0;n<=8;n++){
+      const t=n/8,start=r*(1-t)**2,end=r*t*t;
+      push(b[0]-dx*start+ex*end,b[1]-dz*start+ez*end)
+    }
+  }
+  for(let j=1;j<P.length;j++){
+    const a=P[j-1],b=P[j],angle=Math.atan2(b[0]-a[0],b[1]-a[1]);
+    heading.push(angle)
+  }
+  return {P,l,L:l[l.length-1],heading}
+}
 export class Folk{
-  // hely az úton: s méter az elejétől
-  static on(w,s){s=Math.max(0,Math.min(w.L,s));let j=1;while(j<w.l.length-1&&w.l[j]<s)j++;const t=(s-w.l[j-1])/(w.l[j]-w.l[j-1]),A=w.P[j-1],B=w.P[j];return[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t]}
+  static on(w,s,offset=0){
+    const {P,l,L,heading}=w;
+    if(!L)return [P[0][0],P[0][1],0];
+    s=Math.max(0,Math.min(L,s));
+    let lo=0,hi=l.length-1;
+    while(hi-lo>1){const mid=(lo+hi)>>1;if(l[mid]<s)lo=mid;else hi=mid}
+    const t=(s-l[lo])/(l[hi]-l[lo]),a=P[lo],b=P[hi];
+    // Két szomszédos szakasz iránya között mindig a rövidebb íven fordulunk.
+    const delta=heading[t<.5?lo-1:hi]-heading[lo];
+    const ry=heading[lo]+(Number.isFinite(delta)?Math.atan2(Math.sin(delta),Math.cos(delta))*(.5-Math.min(t,1-t)):0);
+    return [a[0]+(b[0]-a[0])*t+Math.cos(ry)*offset,a[1]+(b[1]-a[1])*t-Math.sin(ry)*offset,ry]
+  }
   constructor(list,q=1,X=0,Z=0){this.g=new THREE.Group();this.w=[];this.L=[];const by={};for(const p of list)(by[p[0]]||=[]).push(p);let n=0;
     // nagy gépen minden ember külön háló, hogy a részletessége a távolságához igazodjon; az állatok fajtánként egyben maradnak
     for(const k in by)for(let l0=by[k],cs=q<=LO||kd(k)?l0.length:l0.length>12?2:1,f=0;f<l0.length;f+=cs){const A=l0.slice(f,f+cs),mt=mats(kd(k)),G=(q>LO&&!FINE[k]?[q,LO]:[q]).map(p=>{const g0=geo(k,p),g=new THREE.BufferGeometry();for(const a in g0.attributes)g.setAttribute(a,g0.attributes[a]);g.setIndex(g0.index);return g}),g=G[0],ph=new Float32Array(A.length*4),tn=new Float32Array(A.length*3),m=new THREE.InstancedMesh(g,mt.m,A.length);let mv=0;
       A.forEach((p,i)=>{const o=p[6]||{},id=(++n*1.73)%6.28,s=p[4]||1;c.set(p[5]||'#ffffff');c.offsetHSL(0,-.06,.02);tn.set([c.r,c.g,c.b],i*3);const C=clip(o.c||all(k,o.w));ph.set([id,C.row,C.n+C.fps/100,o.t??(K[k]?.work?0:(n*.618)%1)],i*4);
-        if(o.path){const P=o.path.map(a=>[a[0]+X,a[1]+Z]),l=[0];for(let j=1;j<P.length;j++)l.push(l[j-1]+Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));const L=l[l.length-1],w={m,i,P,l,L,s:L*(o.t??((n*.37)%1)),v:o.v||1,d:1,sc:s,ph,ry:0,y:o.y||0,loop:o.loop,only:o.only||0,Y:o.Y,hf:o.hf?(x,z)=>o.hf(x-X,z-Z):null,ro:o.ro||0,lat:o.lat||0,st:0,t:0,fo:o.fo||(n&1?1:-1)};
+        const path=o.path?.length?route(o.path,X,Z):null;
+        if(path?.L){const {L}=path,w={m,i,...path,s:L*(o.t??((n*.37)%1)),v:o.v||1,d:1,sc:s,ph,ry:0,y:o.y||0,loop:o.loop,only:o.only||0,Y:o.Y,hf:o.hf?(x,z)=>o.hf(x-X,z-Z):null,ro:o.ro||0,lat:o.lat||0,st:0,t:0,fo:o.fo||(n&1?1:-1)};
           // az út egész számú fél lépéspár, így mindig egymás mellett járó lábbal áll meg
           {const J=w.J=clip(o.g||jar(k)),e=(J.L||0)*s;w.H=CLIPS[(o.g||jar(k))+'_']?clip((o.g||jar(k))+'_'):J;w.C=C;w.e=o.loop||!e?e:2*L/Math.max(1,Math.round(2*L/e));w.u=(o.ph??(o.loop?(n*.37)%1:.31+.5*(n&1)))+(o.loop||!e?0:w.s/w.e);w.f=(n*.618)%1*C.n}
           mv=1;this.w.push(w)}
@@ -110,7 +149,7 @@ export class Folk{
   lod(c,D,fr){const H=this.hol?.matrixWorld;for(const m of this.L){const a=m.userData.ri?.d||m.instanceMatrix.array,G=m.userData.G;let e=(m.geometry===G[0]?D+1:D)**2,k=1;for(let j=0;j<m.count*16;j+=16){PV.set(a[j+12],a[j+13]+1,a[j+14]);if(H)PV.applyMatrix4(H);if(PV.distanceToSquared(c)<e&&fr.intersectsSphere(SP.set(PV,1.7))){k=0;break}}m.geometry=G[k]}}
   // jár, lassít, megáll, vár, helyben lépkedve megfordul, elindul. st: 0 jár, 1 megáll, 2 áll, 3 fordulni készül, 4 fordul, 5 indul
   tick(dt){for(const w of this.w){const{J,H,C}=w;let a,b,k;
-      if(w.st===0){let v=w.v;if(!w.loop)v*=Math.min(1,.4+Math.min(w.s,w.L-w.s)/1.1);const h=v*dt;w.s+=w.d*h;w.u+=w.e?h/w.e:dt*J.fps/J.n;if(w.loop&&w.s>w.L)w.s-=w.L;else if(w.s>=w.L&&w.d>0||w.s<=0&&w.d<0){w.s=w.d>0?w.L:0;w.st=1;w.t=0;w.wait=4+w.L*.06}
+      if(w.st===0){const edge=Math.min(w.s,w.L-w.s),v=w.loop?w.v:w.v*(.25+.75*sms(Math.min(1,edge/.87)));const h=w.loop?v*dt:Math.min(v*dt,w.d>0?w.L-w.s:w.s);w.s+=w.d*h;w.u+=w.e?h/w.e:dt*J.fps/J.n;if(w.loop){if(w.L>0)w.s%=w.L}else if(w.s>=w.L&&w.d>0||w.s<=0&&w.d<0){w.s=w.d>0?w.L:0;w.st=1;w.t=0;w.wait=4+w.L*.06}
         if(J){const f=(w.u-Math.floor(w.u))*J.n;a=SOR(J,f);b=SOR(J,f+1);k=f-Math.floor(f);w.r=a}}
       else if(w.st===1){w.t+=dt/.45;a=w.r;b=C&&SOR(C,w.f);k=sms(Math.min(1,w.t));if(w.t>=1)w.st=2}
       else if(w.st===2){w.wait-=dt;if(C){w.f+=dt*C.fps;a=SOR(C,w.f);b=SOR(C,w.f+1);k=w.f-Math.floor(w.f);if(w.wait<=0)w.r=a}if(w.wait<=0){w.st=3;w.t=0}}
@@ -118,6 +157,7 @@ export class Folk{
       else if(w.st===4){w.t+=dt/2.1;const e=ease(Math.min(1,w.t));w.ry=w.r0+w.fo*Math.PI*e;if(H){const f=(.31+2*e)%1*H.n;a=SOR(H,f);b=SOR(H,f+1);k=f-Math.floor(f);w.r=a}if(w.t>=1){w.st=5;w.t=0}}
       else{w.t+=dt/.3;if(J){a=w.r;b=SOR(J,(w.u-Math.floor(w.u))*J.n);k=sms(Math.min(1,w.t))}if(w.t>=1)w.st=0}
       if(J){w.ph[w.i*4+1]=a;w.ph[w.i*4+2]=-(b+1);w.ph[w.i*4+3]=k}
-      let j=1;while(j<w.l.length-1&&w.l[j]<w.s)j++;const t=(w.s-w.l[j-1])/(w.l[j]-w.l[j-1]),A=w.P[j-1],B=w.P[j],q=w.lat/Math.hypot(B[0]-A[0],B[1]-A[1]),x=A[0]+(B[0]-A[0])*t+(B[1]-A[1])*q,z=A[1]+(B[1]-A[1])*t-(B[0]-A[0])*q;if(w.st===0||w.st===5||!dt){const ry=Math.atan2((B[0]-A[0])*w.d,(B[1]-A[1])*w.d)+w.ro;let d=ry-w.ry;d=Math.atan2(Math.sin(d),Math.cos(d));w.ry+=d*(dt?Math.min(1,dt*4):1)}
+      const [x,z,heading]=Folk.on(w,w.s,w.lat);
+      if(w.st===0||w.st===5)w.ry=heading+w.ro+(w.d<0?Math.PI:0);
       this.put(w.m,w.i,x,(w.hf?w.hf(x,z):w.Y??ground(x,z)+.02)+w.y,z,w.ry,w.only&&w.only!==w.d?0:w.sc);MOVED.add(w.m)}
     for(const m of MOVED){m.instanceMatrix=(m.userData.ri||=new Ring(m.instanceMatrix)).next();if(m.userData.rp){const p=m.userData.rp.next();for(const g of m.userData.G)g.setAttribute('aPh',p)}}MOVED.clear()}}
