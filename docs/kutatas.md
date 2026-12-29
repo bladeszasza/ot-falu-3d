@@ -47,6 +47,8 @@ Biztosság: **erős** (szakmai közlés vagy több független forrás), **közep
 
 **Nem tudjuk**, pontosan merre folyt a Duna és a Zsitva az egyes korokban. A 3D táj a mai Duna-medret, a virti tavat és a régi Zsitva-ág ma is látható nyomát használja. A mocsarak és a mellékágak kiterjedése ⬜ saját rekonstrukció.
 
+A mai erdők és tavak helye az OpenStreetMap szerinti. A fák fajtája, mérete és pontos helye ⬜ saját rekonstrukció; a sűrű erdő csak a szabad bejárásban, a mai időben látszik. Hét magasabban fekvő kis tavat a talajra rajzoltunk, mert a vizük szintjét nem ismerjük.
+
 ---
 
 ## 2. Az első telepektől a rómaiakig
@@ -522,7 +524,7 @@ Az oldalon mind a 27 látnivalónak saját lapja van: a falu lapján a „Látni
 
 ## 14. Az oldalhoz használt nyílt adatok
 
-- **OpenStreetMap** (folyók, tavak, utak, belterületek, folyamkilométerek, épületek, temetők, pályák, töltés): © OpenStreetMap közreműködői, [ODbL](https://www.openstreetmap.org/copyright).
+- **OpenStreetMap** (folyók, tavak, erdők, utak, belterületek, folyamkilométerek, épületek, temetők, pályák, töltés): © OpenStreetMap közreműködői, [ODbL](https://www.openstreetmap.org/copyright).
 - **Terrain Tiles** (AWS Open Data, Mapzen/Tilezen): a magasság alapja, erősen simítva. Forrásadat: SRTM (NASA/USGS) és EU-DEM (az Európai Unió Copernicus-programja). [Részletek](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - **Szlovák légi felvétel, 2023** (© GKÚ, NLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): csak megnéztük. Innen való a nagyobb épületek szintszáma, tetőformája és tetőszíne, és néhány látnivaló helye. A kép maga nincs az oldalon.
 - Múzeumi, levéltári vagy weboldali képet, térképet, alaprajzot nem vettünk át. Minden kép saját rajz vagy modell.

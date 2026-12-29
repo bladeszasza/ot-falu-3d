@@ -44,8 +44,8 @@ Labels in the picture carry a mark for the kind of evidence, and every chapter h
 | Written source | charters of 1075 to 1268; the destruction of Radvaň in 1303; tax lists of the 16th to 18th centuries; sturgeon catches at Iža, Patince and Radvaň from 1567 to 1581; the millers’ dance recorded at Radvaň; the roofed grave crosses of Iža; the earthquakes of 1763 and 1822 at Iža; the fires of 1847, 1885 and 1899; the floods of 1876, 1899 and 1965 |
 | Local memory | grazing cattle, the poultry and washing clothes at the Danube below Patince, told by local people and published without names |
 | Typical of the region | rammed-earth and mud-brick farmhouses, clothing, the shape of the houses built after 1965 |
-| Today’s map | the houses, blocks of flats, public buildings, streets, cemeteries and the flood dike of 2026, each at its real place; the sights, some of them placed from an aerial photo to about 10 metres |
-| Our reconstruction | which plot had a house in which century, the place and shape of houses before the 1960s, extent of marsh, forest and flood water, tents of the 1606 peace talks, number of houses where no count exists |
+| Today’s map | the houses, blocks of flats, public buildings, streets, cemeteries, woods, ponds and the flood dike of 2026, each at its real place; the sights, some of them placed from an aerial photo to about 10 metres |
+| Our reconstruction | which plot had a house in which century, the place and shape of houses before the 1960s, extent of marsh, forest and flood water in the past, single trees, tents of the 1606 peace talks, number of houses where no count exists |
 
 Things drawn see-through were **not** excavated here; they are only known from other sites. House counts are marked as counted, calculated from the population, taken from the buildings of today’s map, or chosen for the picture. No collapsed houses are shown for Radvaň, Virt or Žitava in 1965, because no source for that was found.
 

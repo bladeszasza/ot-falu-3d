@@ -15,7 +15,14 @@ const bin=async u=>new Int16Array(await(await get(u)).arrayBuffer()),get=async u
 // a PNG képpontjai változatlanul kellenek, ezért színkezelés nélkül olvassuk
 async function rgb(u,w,h){const b=await createImageBitmap(await(await get(u)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);return x.getImageData(0,0,w,h).data}
 export async function loadGeo(tick=()=>{}){let n=0;const t=p=>p.then(v=>(tick(++n/6),v));const[h,far,w,f,map,b]=await Promise.all([t(bin('height.bin')),t(bin('far.bin')),t(rgb('water.png',WW,WH)),t(rgb('flood.png',FW,FH)),t(get('map.json').then(r=>r.json())),t(get('houses.json').then(r=>r.json()))]);
-  G.h=Float32Array.from(h,v=>v/50);G.far=Float32Array.from(far,v=>v/20);G.w=w;G.f=f;G.map=map;G.b=b}
+  G.h=Float32Array.from(h,v=>v/50);G.far=Float32Array.from(far,v=>v/20);G.w=w;G.f=f;G.map=map;G.b=b;
+  G.p=new Uint8Array(WW*WH);for(let k=0;k<WW*WH;k++)G.p[k]=w[k*4+2];for(const[x,z,r]of HIGH)near(x,z,r+108,k=>{w[k*4+2]=255})}
+// Magasabban fekvő apró tavak [x, z, sugár]: a vizük nem a Duna szintjén áll, a bevágott meder 20-30 m mély gödör volna. A talajra rajzolva látszanak (masks), meder nélkül.
+export const HIGH=[[2157,-3701,61],[2268,-3054,204],[2323,-3190,95],[-68,-4956,33],[4352,-326,25],[4827,-3266,81],[56,-4568,137]];
+// a víztérkép képpontjai egy körben
+function near(x,z,R,f){const i=(x+O.W/2)/WC-.5,j=(z+O.H/2)/WC-.5,r=R/WC;for(let q=Math.max(0,Math.ceil(j-r));q<=Math.min(WH-1,j+r);q++)for(let p=Math.max(0,Math.ceil(i-r));p<=Math.min(WW-1,i+r);p++)if(Math.hypot(p-i,q-j)<r)f(q*WW+p)}
+// távolság bármelyik tó partjától, a magasan fekvőket is beleértve
+export const pond=(x,z)=>(samp(G.p,WW,WH,WC,x,z,0,1)-128)*.8;
 function samp(A,W,H,c,x,z,ch,n){const u=clamp((x+O.W/2)/c-.5,0,W-1.001),v=clamp((z+O.H/2)/c-.5,0,H-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=(j*W+i)*n+ch;return lerp(lerp(A[k],A[k+n],a),lerp(A[k+W*n],A[k+W*n+n],a),b)}
 // távolság a parttól méterben: belül negatív. k: 0 Duna, 1 régi Zsitva és a virti tó, 2 holtágak
 export const shore=(x,z,k=0)=>(samp(G.w,WW,WH,WC,x,z,k,4)-128)*[1.5,1,.8][k];
@@ -25,7 +32,7 @@ export function base(x,z){const u=clamp((x+O.W/2)/GC,0,GW-1.001),v=clamp((z+O.H/
 export function height(x,z){let h=base(x,z);const d=shore(x,z,0),e=shore(x,z,1),p=shore(x,z,2);
   if(d<170){const t=d<0?Math.max(-7,d*.11-.35):d<14?-.35+d*.075:.7+(d-14)*(.1+.05*noise2(x*.004,z*.004));h=Math.min(h,t)}
   if(e<70){const t=e<0?Math.max(-2.4,e*.13-.3):-.3+e*.11;h=Math.min(h,t)}
-  if(p<30){const t=p<0?Math.max(-.6,p*.06-.05):.0+p*.07;h=Math.min(h,t)}
+  if(p<60){const t=p<0?Math.max(-.6,p*.06-.05):p<12?p*.07:.84+(p-12)*.2;h=Math.min(h,t)}
   return h}
 export function farH(x,z){const n=400,a=161,u=clamp(x/n+80,0,159.99),v=clamp(z/n+60,0,119.99),i=u|0,j=v|0,s=u-i,t=v-j,k=j*a+i,h=G.far;return lerp(lerp(h[k],h[k+1],s),lerp(h[k+a],h[k+a+1],s),t)}
 export function normal(x,z,e=6){const a=height(x-e,z)-height(x+e,z),b=height(x,z-e)-height(x,z+e),l=Math.hypot(a,2*e,b);return[a/l,2*e/l,b/l]}
