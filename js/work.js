@@ -23,14 +23,17 @@ export function track(T,k){const n=k.length,vec=Array.isArray(k[0][1]),v=(i,c)=>
   for(let i=0;i<n;i++){I[i]=[];O[i]=[];const p=(i+n-1)%n,q=(i+1)%n;for(let c=0;c<D;c++){const a=(v(i,c)-v(p,c))/h[p],b=(v(q,c)-v(i,c))/h[i];if(k[i][2]){I[i][c]=2*a;O[i][c]=0}else I[i][c]=O[i][c]=a*b<=0?0:3*(h[p]+h[i])/((2*h[i]+h[p])/a+(h[i]+2*h[p])/b)}}
   return t=>{t=((t%T)+T)%T;let i=n-1;for(let j=0;j<n;j++)if(k[j][0]<=t+1e-9)i=j;let e=t-k[i][0];if(e<-1e-6)e+=T;const q=(i+1)%n,u=max(0,e)/h[i],u2=u*u,u3=u2*u,a=2*u3-3*u2+1,b=u3-2*u2+u,d=u3-u2,o=[];for(let c=0;c<D;c++)o[c]=a*v(i,c)+b*h[i]*O[i][c]+(1-a)*v(q,c)+d*h[i]*I[q][c];return vec?o:o[0]}}
 // --- csontok
-const R0=0,PEL=1,CH=2,HE=3,ARM=4,LEG=10,TO=16,PA=17,PB=18,SK=19,CL=21,NC=7,BN=CL+NC;
+const R0=0,PEL=1,CH=2,HE=3,ARM=4,LEG=10,TO=16,PA=17,PB=18,SK=19,CL=21,NC=7,BN=CL+NC,CAPE=CL+NC-1;
 // bőrözés: testrész, súlyok, hely -> [három csont, két súly]
-export function skin(pt,w1,w2,x,Y,kn,gown){if(pt===0){return[PEL,CH,0,sm(.97,1.27,Y),0]}
+// mode: ride a nyeregben, ul ülve. A köpeny alja külön csont, a háton és a csípőn fekszik
+export function skin(pt,w1,w2,x,Y,kn,gown,mode){if(pt===0){return[PEL,CH,0,sm(.97,1.27,Y),0]}
   if(pt===1||pt===2){const t=pt===1?LEG:LEG+3;return[PEL,t,t,sm(.97,.80,Y),0]}
   if(pt===5||pt===6){const t=pt===5?LEG:LEG+3;return[PEL,t,t+1,w1,w2]}
   if(pt===7||pt===8){const t=pt===7?ARM:ARM+3;return[CH,t,t+1,w1,w2]}
   if(pt===9)return[CH,HE,HE,w1,0];
-  if(pt===11||pt===12){if(kn)return[PEL,R0,R0,sm(.99,.72,Y),0];const w=gown?sm(.99,.62,Y):sm(.985,.87,Y),l=gown?sm(-.17,.17,x):sm(-.07,.07,x),q=w*l,b=gown?[SK,SK+1]:[LEG,LEG+3];return[PEL,...b,q<.999?w*(1-l)/(1-q):0,q]}
+  if(pt===10)return[CH,CAPE,R0,sm(1.38,1.02,Y),mode==='ride'?0:.7*sm(1.0,.55,Y)];
+  if(pt===25)return[CH,0,0,0,0];if(pt===27)return[PEL,0,0,0,0];
+  if(pt===11||pt===12){if(kn)return[PEL,R0,R0,sm(.99,.72,Y),0];if(mode==='ride')return[PEL,0,0,0,0];if(mode==='ul')return[PEL,SK,SK+1,sm(1.0,.90,Y),sm(.60,.50,Y)];const w=gown?sm(.99,.62,Y):sm(.985,.87,Y),l=gown?sm(-.17,.17,x):sm(-.07,.07,x),q=w*l,b=gown?[SK,SK+1]:[LEG,LEG+3];return[PEL,...b,q<.999?w*(1-l)/(1-q):0,q]}
   if(pt===17||pt===18)return[pt===17?ARM+2:ARM+5,0,0,0,0];
   if(pt===19||pt===20)return[pt===19?LEG+2:LEG+5,0,0,0,0];
   if(pt===21)return[TO,0,0,0,0];if(pt===23)return[PA,0,0,0,0];if(pt===24)return[PB,0,0,0,0];
@@ -42,20 +45,33 @@ function reach(S,T,a,b,pole){let u=sub(T,S),L=len(u);u=mul(u,1/L);const M=(a+b)*
 // nyugalmi méretek (people.js 'all' tartás)
 function rest(o){const f=o.fem?.94:1,D=o.kneel?.44:0,z=o.fem?.90:1,side=s=>{const P=(x,y,zz)=>[x*f*s,y-D,zz],A=P(.172,1.395,-.006),E=P(.221,1.135,-.018),F=P(.232,1.0,.026),W=P(.236,.885,.074),d=norm(sub(W,F)),n0=[-s,0,0],n=norm(add(n0,d,-dot(n0,d))),th=mul(cross(d,n),-s),h=norm(cross(sub(E,A),sub(W,E))),H=[s*.082,.93-D,0],K=[s*.092,.52-D,.010],N=[s*.097,.06-D,-.004],hl=norm(cross(sub(K,H),sub(N,K)));
     return{s,A,E,W,d,n,th,B1:basis(norm(sub(E,A)),h),B2:basis(norm(sub(W,E)),h),B3:[d,n,th],a:len(sub(E,A)),b:len(sub(W,E)),H,K,N,L0:basis(norm(sub(N,H)),[1,0,0]),L1:basis(norm(sub(K,H)),hl),L2:basis(norm(sub(N,K)),hl),la:len(sub(K,H)),lb:len(sub(N,K))}};return{z,D,R:side(-1),L:side(1),hip:[0,.95-D,-.005],back:[0,1.08-D,-.02],neck:[0,1.47-D,-.015],eye:[0,1.62-D,.09]}}
+// ízületi szögekkel megadott kar: [váll előre, váll oldalra, könyök, felkar befelé fordul, tenyér lefelé, csukló] -> váll, könyök, csukló, irányok
+const szogek=(R,Ch,[a,b,c,v,w=.25,k=.08])=>{const s=R.s,ca=cos(a),sa=sin(a),V=(x,y,z)=>turnV(Ch,[x,y*ca+z*sa,z*ca-y*sa]),U=V(s*sin(b),-cos(b),0),I=V(-s*cos(b),-sin(b),0),Fo=add(mul(V(0,0,1),cos(v)),I,sin(v)),D=norm(add(mul(U,cos(c)),Fo,sin(c))),h=norm(cross(U,Fo)),n0=add(mul(h,s*cos(w)),cross(D,h),sin(w)),d=norm(add(mul(D,cos(k)),n0,sin(k))),n=norm(add(n0,d,-dot(n0,d))),S=at(Ch,add(R.A,[0,.05*max(0,U[1]+.15),0])),J=add(S,U,R.a);return{S,J,E:add(J,D,R.b),U,D,h,d,n}};
 let FAR=[];// ahová a kéz vagy a láb nem ér el: ellenőrzéshez
 // egy testtartás csontjai. p: {root, hip:[x,y,z], pel, bend:[előre, balra, dőlés], look|hd, F:[jobb, bal láb], H:[jobb, bal kéz], T, A, B, C}
 function solve(p,r,kn){const M=Array(BN).fill(ZERO),root=p.root||about([0,0,0],rot(0));let Pe=mm(root,about(r.hip,rot(...(p.pel||[0])),add(r.hip,p.hip||[0,0,0]))),Ch=mm(Pe,about(r.back,rot(...(p.bend||[0]))));
-  for(let j=0;j<12;j++){let w=[0,0,0];const c=at(Pe,r.hip);for(const i of[0,1]){const h=p.H?.[i];if(!h)continue;const R=i?r.L:r.R,S=at(Ch,R.A),v=sub(h.p,S),L=len(v),e=L-(R.a+R.b)*.97-.075*r.z-.012;if(e>0){const q=sub(S,c);w=add(w,cross(q,v),.8*e/L/dot(q,q))}}if(len(w)<1e-5)break;const A=mm(about(c,spin(mul(w,.45))),Pe),B=mm(about(c,spin(mul(w,.45))),Ch);Pe=A;Ch=mm(about(at(A,r.back),spin(mul(w,.75))),B)}
+  for(let j=0;j<12;j++){let w=[0,0,0];const c=at(Pe,r.hip);for(const i of[0,1]){const h=p.H?.[i];if(!h||h.f||h._f||h.c!=null)continue;const R=i?r.L:r.R,S=at(Ch,R.A),v=sub(h.p,S),L=len(v),e=L-(R.a+R.b)*.97-.075*r.z-.012;if(e>0){const q=sub(S,c);w=add(w,cross(q,v),.8*e/L/dot(q,q))}}if(len(w)<1e-5)break;const A=mm(about(c,spin(mul(w,.45))),Pe),B=mm(about(c,spin(mul(w,.45))),Ch);Pe=A;Ch=mm(about(at(A,r.back),spin(mul(w,.75))),B)}
   M[R0]=root;M[PEL]=Pe;M[CH]=Ch;
   // fej: egy pontra néz, a nyak határain belül
   {let h=p.hd||[0,0,0];if(p.look){const e=at(Ch,r.eye),q=sub(p.look,e),l=norm([dot(q,Ch[0]),dot(q,Ch[1]),dot(q,Ch[2])]);h=[clamp(-asin(l[1])*.9,-.65,.85),clamp(atan2(l[0],max(l[2],.12))*.85,-1.1,1.1),h[2]||0]}M[HE]=mm(Ch,about(r.neck,rot(...h)))}
-  for(const i of[0,1]){const R=i?r.L:r.R,s=R.s,h=p.H?.[i],q=ARM+i*3;if(h){const t=[dot(sub(h.p,at(Ch,R.A)),Ch[0]),dot(sub(h.p,at(Ch,R.A)),Ch[1]),dot(sub(h.p,at(Ch,R.A)),Ch[2])],u=norm(t),o=[-s*.03*max(0,-s*u[0]),.05*max(0,u[1]+.15),.045*max(0,u[2])*sm(.3,.55,len(t))],S=at(Ch,add(R.A,o)),pole=turnV(Ch,h.e||[s*.62,-.70,-.35]);let d,n,th,W,k,f=norm(sub(h.p,S));
+  for(const i of[0,1]){const R=i?r.L:r.R,s=R.s,q=ARM+i*3;let h=p.H?.[i];
+    if(h?.c!=null){const B=M[h.c];h={...h,p:at(B,h.p),d:h.d&&turnV(B,h.d),n:h.n&&turnV(B,h.n),ax:h.ax&&turnV(B,h.ax)}}
+    // félúton a lógó kar és a célpont között
+    if(h?._f){const f=szogek(R,Ch,h._f),x=h._x;h={...h,p:lerp(add(add(f.E,f.d,(h.u??.085)*r.z),f.n,(h.g??.018)*r.z),h.p,x),d:norm(lerp(f.d,h.d,x)),n:norm(lerp(f.n,h.n,x)),e:lerp([s*.62,-.70,-.35],h.e||[s*.62,-.70,-.35],x)}}
+    if(h?.f){const{S,J,E,U,D,h:o,d,n}=szogek(R,Ch,h.f);M[q]=bind(R.B1,R.A,basis(U,o),S);M[q+1]=bind(R.B2,R.E,basis(D,o),J);M[q+2]=bind(R.B3,R.W,[d,n,mul(cross(d,n),-s)],E);h=0}
+    if(h===0);else if(h){const t=[dot(sub(h.p,at(Ch,R.A)),Ch[0]),dot(sub(h.p,at(Ch,R.A)),Ch[1]),dot(sub(h.p,at(Ch,R.A)),Ch[2])],u=norm(t),o=[-s*.03*max(0,-s*u[0]),.05*max(0,u[1]+.15),.045*max(0,u[2])*sm(.3,.55,len(t))],S=at(Ch,add(R.A,o)),pole=turnV(Ch,h.e||[s*.62,-.70,-.35]);let d,n,th,W,k,f=norm(sub(h.p,S));
       for(let j=0;j<6;j++){if(h.d){d=norm(h.d);n=norm(add(h.n,d,-dot(h.n,d)));th=mul(cross(d,n),-s)}else{const a=norm(h.ax);d=norm(add(f,a,-dot(f,a)*(1-(h.k??.35))));th=norm(add(a,d,-dot(a,d)));n=mul(cross(th,d),-s)}
         W=add(add(h.p,d,-(h.d?h.u??.085:.076)*r.z),n,-(h.d?h.g??.018:.026)*r.z);k=reach(S,W,R.a,R.b,pole);if(h.d)break;f=norm(sub(k.E,k.J))}
       if(k.far>.004)FAR.push([i?'bal kéz':'jobb kéz',k.far]);M[q]=bind(R.B1,R.A,basis(norm(sub(k.J,S)),k.n),S);M[q+1]=bind(R.B2,R.E,basis(norm(sub(k.E,k.J)),k.n),k.J);M[q+2]=bind(R.B3,R.W,[d,n,th],k.E)}else M[q]=M[q+1]=M[q+2]=Ch;
     // láb: a talp helye, elfordulása, sarokemelése
     const F=p.F?.[i],l=LEG+i*3;if(kn||!F){M[l]=M[l+1]=M[l+2]=M[SK+i]=root;continue}const bx=[s*.097,0,.10],Fm=mm(root,mm(about([s*.097,0,0],rot(0,F.y||0),F.p),about(bx,rot(F.a||0)))),An=at(Fm,R.N),Hp=at(Pe,R.H),K=reach(Hp,An,R.la,R.lb,add(turnV(Fm,[0,0,1]),turnV(root,[s*(F.o??.12),0,0])));if(K.far>.004)FAR.push([i?'bal láb':'jobb láb',K.far]);M[l]=bind(R.L1,R.H,basis(norm(sub(K.J,Hp)),K.n),Hp);M[l+1]=bind(R.L2,R.K,basis(norm(sub(K.E,K.J)),K.n),K.J);M[l+2]=Fm;{const u=norm(add(norm(sub(K.E,Hp)),norm(sub(K.J,Hp)),.75)),x=norm(add(K.n,u,-dot(K.n,u)));M[SK+i]=bind(R.L0,R.H,basis(u,x),Hp)}}
-  if(p.T)M[TO]=p.T;if(p.A)M[PA]=p.A;if(p.B)M[PB]=p.B;p.C?.forEach((c,j)=>M[CL+j]=c);return M}
+  // köpeny: a nyaktól a derékig a háton fekszik; cape: [hátra lengés, oldalra]
+  {const a=at(Ch,[0,1.42-r.D,-.03]),y=norm(sub(a,at(Pe,[0,.95-r.D,-.03]))),x=norm(add(Ch[0],y,-dot(Ch[0],y))),k=p.cape||[0,0];M[CAPE]=about([0,1.42-r.D,-.03],mm([x,y,cross(x,y),[0,0,0]],rot(...[k[0],0,k[1]])),a)}
+  // ülő szoknya: a két comb és a két lábszár közepe
+  if(p.ul){const m=(a,b)=>[0,1,2,3].map(j=>j<3?norm(lerp(a[j],b[j],.5)):null),t=m(M[LEG],M[LEG+3]),l=m(M[LEG+1],M[LEG+4]),c=(A,B,q)=>lerp(at(A,[-q[0],q[1],q[2]]),at(B,q),.5),h0=[.082,.93,0],k0=[.092,.52,.010];M[SK]=about([0,.93,0],t,c(M[LEG],M[LEG+3],h0));M[SK+1]=about([0,.52,.010],l,c(M[LEG+1],M[LEG+4],k0))}
+  // szerszám: helyzet, vagy {h: melyik kéz markolja, m: helyzete a marokban}, vagy a kész csontokból számolva
+  const put=(b,q)=>{if(!q)return;if(typeof q==='function')q=q(M);else if(q.h!=null){const R=q.h?r.L:r.R,g=[cross(R.th,R.d),R.th,R.d,add(add(R.W,R.d,.076*r.z),R.n,.026*r.z)];q=mm(mm(M[ARM+2+q.h*3],g),q.m||[[1,0,0],[0,1,0],[0,0,1],[0,0,0]])}M[b]=q};
+  p.C?.forEach((c,j)=>M[CL+j]=c);put(TO,p.T);put(PA,p.A);put(PB,p.B);return M}
 // markolás a szerszám egy pontján: hely, nyélirány (a hüvelykujj felé), ferdeség
 const grip=(T,p,ax,o={})=>({p:at(T,p),ax:turnV(T,ax),...o});
 const HID=[[0,0,0],[0,0,0],[0,0,0],[0,.02,.3]];
@@ -150,8 +166,16 @@ export const TOOLS={
   terit(S){linen(S,1.55,()=>.43,(u,v)=>.012*sin(u*23)*(1-sm(0,.25,v))+.007*sin(u*9+v*11)-.045*sin(u*PI)*(1-sm(0,.12,v)))},
   tapaszt(S,o){S.part=23;S.ball([0,0,0],[.085,.062,.080],(u,v)=>[o.load||'#7d6243',CLO,.9+.2*sin(u*19+v*13)],CLO,10);S.part=24;S.ball([0,0,0],[.045,.045,.032],o.load||'#7d6243',CLO,7)}
 };
-// --- képkockák egy adatképben: soronként egy pillanat, csontonként három képpont (3×4-es helyzet)
-let ROWS=0;for(const k in CLIPS){const c=CLIPS[k];c.n=round(c.T*30);c.row=ROWS;ROWS+=c.n}
+// --- képkockák egy adatképben: soronként egy pillanat, csontonként három képpont (3×4-es helyzet). 2048 sor után új oszlop kezdődik,
+// mert ennél magasabb képet nem minden telefon tud. Egy sor akkor foglal helyet, amikor először kell.
+export const COL=2048;let ROWS=0;
 export const uClip={value:null};
-export function frames(k){const c=CLIPS[k];if(!c.M){const o=c.o||{},r=rest(o),f=c.f();c.M=[];c.far=[];const L=f.chain?chain(f.chain,c.n):null;c.gap=f.chain?.gap||0;for(let i=0;i<c.n;i++){FAR=[];const q=f(i/30);if(f.chain?.grab){const[x,,z,p]=L[i][0];q.H.forEach((h,j)=>{h.p=add(add(p,z,.02),x,(j?1:-1)*f.chain.grab);h.n=mul(x,j?-1:1)})}const m=solve(q,r,o.kneel);for(const[a,b]of FAR)c.far.push((i/30).toFixed(2)+' '+a+' '+(b*100).toFixed(1));if(L)for(let j=0;j<NC;j++)m[CL+j]=L[i][j].length===4?[...L[i][j].slice(0,3),sub(L[i][j][3],mul(L[i][j][2],f.chain.L*j/(NC-1)))]:m[CL+j];c.M.push(m)}}return c}
-export function clip(k){const c=frames(k);if(!c.up){uClip.value||=(()=>{const t=new THREE.DataTexture(new Float32Array(BN*3*ROWS*4),BN*3,ROWS,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;return t})();const a=uClip.value.image.data,W=BN*12;c.M.forEach((m,i)=>m.forEach((q,b)=>{for(let r=0;r<3;r++)a.set([q[0][r],q[1][r],q[2][r],q[3][r]],(c.row+i)*W+b*12+r*4)}));uClip.value.needsUpdate=true;c.up=1}return c}
+// fps: ennyi kép másodpercenként; a járásoknál T = 1 egy teljes lépéspár, és a megtett út lapozza
+export function frames(k){const c=CLIPS[k];c.fps||=30;c.n||=round(c.T*c.fps);if(!c.M){const o=c.o||{},r=rest(o),f=c.f();c.M=[];c.far=[];const L=f.chain?chain(f.chain,c.n):null;c.gap=f.chain?.gap||0;for(let i=0;i<c.n;i++){FAR=[];const q=f(i/c.fps);if(c.solve){c.M.push(c.solve(q,FAR));for(const[a,b]of FAR)c.far.push((i/c.fps).toFixed(2)+' '+a+' '+(b*100).toFixed(1));continue}if(f.chain?.grab){const[x,,z,p]=L[i][0];q.H.forEach((h,j)=>{h.p=add(add(p,z,.02),x,(j?1:-1)*f.chain.grab);h.n=mul(x,j?-1:1)})}const m=solve(q,r,o.kneel);for(const[a,b]of FAR)c.far.push((i/c.fps).toFixed(2)+' '+a+' '+(b*100).toFixed(1));if(L)for(let j=0;j<NC;j++)m[CL+j]=L[i][j].length===4?[...L[i][j].slice(0,3),sub(L[i][j][3],mul(L[i][j][2],f.chain.L*j/(NC-1)))]:m[CL+j];c.M.push(m)}}return c}
+// az adatkép oszloponként nő; feltölteni mindig csak az új sorokat kell
+function grow(n){const w=BN*3,o=uClip.value,c=Math.max(2,Math.ceil(n/COL));if(o&&o.image.width>=c*w)return;const a=new Float32Array(w*c*COL*4),t=new THREE.DataTexture(a,w*c,COL,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;
+  if(o){const W=o.image.width*4,b=o.image.data;for(let y=0;y<COL;y++)a.set(b.subarray(y*W,(y+1)*W),y*w*c*4);o.dispose()}t.full=true;t.onUpdate=()=>{t.full=false};uClip.value=t}
+export function clip(k){const c=CLIPS[k];if(!c)throw Error('nincs mozdulat: '+k);if(c.row==null){frames(k);grow(ROWS+c.n);c.row=ROWS;ROWS+=c.n;const t=uClip.value,a=t.image.data,W=t.image.width*4;c.M.forEach((m,i)=>{const y=c.row+i,p=(y%COL)*W+floor(y/COL)*BN*12;m.forEach((q,b)=>{for(let r=0;r<3;r++){const e=p+b*12+r*4;a[e]=q[0][r];a[e+1]=q[1][r];a[e+2]=q[2][r];a[e+3]=q[3][r]}});if(!t.full)t.addUpdateRange(p,BN*12)});
+    t.needsUpdate=true;c.M=null}return c}
+export const clipRows=()=>ROWS;
+export{G,clamp,mix,sm,add,sub,mul,dot,cross,len,norm,lerp,turnV,at,mm,rot,spin,about,bind,basis,scaled,face,feet,grip,reach,HID,box,lumps,WOOD,MET,CLO,R0,PEL,CH,HE,ARM,LEG,TO,PA,PB,SK,CL,NC,BN};
