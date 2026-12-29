@@ -16,7 +16,7 @@ let skyO=null,skyP='title',skyN=1,seq=null,rew=0,skyA=null,skyB=null,skyT=1,skyS
 const shot=(c,i)=>{const[k,dx,dz,d,az,el,a,b,h,,,y]=CH[c].sh[i],[x,z,q=0]=G?G.where(k):[0,0],at=(o,u,v,d,az,el,up)=>{Object.assign(o,{x:x+u*Math.cos(q)+v*Math.sin(q),z:z+v*Math.cos(q)-u*Math.sin(q),d,az:(az+q*57.2958+360)%360,el});if(up&&G)o.y=G.y(o.x,o.z)+up;return o};const o=at({a,b,h,y},dx,dz,d,az,el),m=small()&&CH[c].mob?.[i];if(m)at(o,...m);else if(small()&&d<130)o.d=d*.84;return o};
 function setSky(n,s,sec){const to={gold:.35,fall:0,leaf:1,...SKY[n],...s};skyA=skyA?mixs(skyA,skyB,Math.min(1,skyT)):to;skyB=to;skyT=sec>0?0:1;skyN=1;skySec=Math.max(.01,sec);skyP=n;if(skyO)skyO.clouds(n,sec>0?Math.max(sec,1.2):0)}
 const mixs=(a,b,u)=>{const o={};for(const k in b)o[k]=lerp(a[k],b[k],u);o.az=a.az+(((b.az-a.az+540)%360)-180)*u;return o};
-function run(c,i,sec){const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,y:q.y,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sh[i][10]||CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
+function run(c,i,sec){A.pt=0;const q=shot(c,i),prevS=A.S;A.rig.fly({x:q.x,z:q.z,y:q.y,d:q.d*(A.rig.pk||1),az:q.az,el:q.el},sec);A.rig.drift=0;seq={c,i,t:0,sec,from:prevS,q};const sk=CH[c].sh[i][9];if(sk)setSky(sk,CH[c].sh[i][10]||CH[c].sea,sec>0?Math.max(1.5,sec*.8):0);else if(i>0&&CH[c].sh[i-1][9])setSky(CH[c].sky,CH[c].sea,sec*.8);G.ahead(q.a,q.b)}
 A.goto=async(i,o={})=>{i=clamp(i,0,CH.length-1);const was=A.ch,wasM=A.m;A.ch=i;A.m='story';ui.setMode('story');ui.chapter(i);url();if(!G)return;const q=shot(i,0),dS=Math.abs(q.a-A.S),tok=A.tok={};layout();G.need(CH[i]);
   if(o.now){A.S=q.a;setSky(CH[i].sky,CH[i].sea,0);run(i,0,0);return}
   if(was===0&&i===1&&wasM==='story'&&!calm){rew=1;setSky(CH[i].sky,CH[i].sea,6);run(i,0,6.5);return}
@@ -66,7 +66,7 @@ async function start(){await prog(8);const [{loadGeo},{makeTextures},{makeMats,U
   const wide=()=>rig.v.d*rig.k>430;
   function upd(dt){time+=dt;U.uTime.value=time;if(!calm){U.uCs.value.x=time*.00042;U.uCs.value.y=time*.00016}const s=seq;if(s){s.t+=dt;const e=s.t-s.sec,q=s.q;if(rew){const u=clamp(s.t/s.sec);A.S=lerp(s.from,q.a,u*u*(3-2*u));if(u>=1)rew=0}else if(!s.keep){if(e<0)A.S=lerp(s.from,q.a,clamp(s.t/s.sec));else A.S=lerp(q.a,q.b,clamp(e/Math.min(q.h,9)))}
       if(e>=0&&!s.user&&!rig.f){rig.drift=q.d>3000?.55:q.d>300?1.0:q.d>45?1.5:1.5*Math.cos(e*.11);if(e>q.h&&s.i<CH[s.c].sh.length-1){const n=CH[s.c].sh[s.i+1],p=CH[s.c].sh[s.i],far=Math.hypot(n[1]-p[1],n[2]-p[2])+(n[0]!==p[0]?900:0);run(s.c,s.i+1,clamp(3+far/1500,3.4,5.5))}}
-      if(A.playing&&e>0){A.pt=(A.pt||0)+dt;const need=8+CH[s.c].sh.slice(0,-1).reduce((a,h)=>a+h[8]*0,0);if(s.i===CH[s.c].sh.length-1&&A.pt>need){A.pt=0;if(A.ch<CH.length-1)A.goto(A.ch+1);else stop()}}}
+      if(A.playing&&e>0){A.pt=(A.pt||0)+dt;const need=CH[s.c].veg||10;/* az utolsó kép ennyi másodpercig látszik lejátszáskor */if(s.i===CH[s.c].sh.length-1&&A.pt>need){A.pt=0;if(A.ch<CH.length-1)A.goto(A.ch+1);else stop()}}}
     if(vfree){vfree.t+=dt/(vfree.sec||2.6);A.S=lerp(vfree.a,vfree.b,clamp(vfree.t));if(vfree.t>=1){vfree=null;url()}freeS()}
     const S=A.S,Y=toY(S);U.uS.value=S;applyEra(S,Y);if(rew){L.uFl.value.set(-1,-1,-1);L.uIce.value=0}dis.visible=life.g.visible=!rew;
     if(skyT<1||skyN){skyN=0;skyT=Math.min(1,skyT+dt/skySec);const m=mixs(skyA,skyB,skyT);sky.apply(m);L.uGold.value=m.gold;L.uFall.value=m.fall;PL.PU.uLeaf.value=m.leaf>.5?1:0;LD.LEAFW.value=m.leaf}
