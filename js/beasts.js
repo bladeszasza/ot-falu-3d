@@ -8,15 +8,16 @@ const {sin,cos,abs,max,min,PI,floor,round,pow,exp}=Math,TAU=2*PI,ZERO=[[0,0,0],[
 const HB=1,CB=2,N1=3,N2=4,HD=5,T1=6,T2=7,LB=8;
 // ízületek a nyugalmi alakon (people.js): [magasság, z]. S: a láb forgáspontja, K: térd vagy csánk, A: csüd, c: a pata közepe a földön; mu: az orr hegye; lt: a láb teteje; bz: a törzs hajlása
 const SP={
-  lo:{pb:[0,1.15,-.45],pc:[0,1.15,.02],n1:[0,1.24,.46],n2:[0,1.56,.74],hd:[0,1.87,.95],mu:[0,1.60,1.32],t1:[0,1.30,-.76],t2:[0,.98,-.94],bz:[-.40,.25],lt:1.12,ty:[1.33,1.22,1.08,.82],f:{x:.125,S:[1.10,.40],K:[.56,.405],A:[.15,.405],c:.458},h:{x:.135,S:[1.13,-.50],K:[.60,-.56],A:[.15,-.56],c:-.507},r:1},
-  marha:{pb:[0,1.02,-.55],pc:[0,1.02,.0],n1:[0,1.12,.58],n2:[0,1.24,.76],hd:[0,1.35,.88],mu:[0,1.05,1.30],t1:[0,1.17,-.91],t2:[0,.80,-.98],bz:[-.45,.25],lt:1.0,ty:[1.20,1.08,.90,.66],f:{x:.15,S:[.98,.42],K:[.55,.42],A:[.12,.425],c:.455},h:{x:.16,S:[1.0,-.61],K:[.55,-.62],A:[.12,-.615],c:-.585},r:.95},
-  juh:{pb:[0,.60,-.28],pc:[0,.60,.02],n1:[0,.68,.34],n2:[0,.78,.44],hd:[0,.88,.50],mu:[0,.755,.75],t1:[0,.63,-.48],t2:[0,.50,-.53],bz:[-.22,.16],lt:.50,ty:[.66,.60,.56,.46],f:{x:.105,S:[.50,.24],K:[.30,.24],A:[.06,.24],c:.252},h:{x:.11,S:[.50,-.32],K:[.30,-.32],A:[.06,-.32],c:-.308},r:.5},
-  kutya:{pb:[0,.52,-.22],pc:[0,.51,.0],n1:[0,.57,.21],n2:[0,.67,.29],hd:[0,.76,.31],mu:[0,.72,.55],t1:[0,.55,-.33],t2:[0,.66,-.43],bz:[-.18,.14],lt:.46,tz:[-.31,-.36,-.38,-.45],f:{x:.07,S:[.47,.18],K:[.27,.17],A:[.05,.18],c:.20},h:{x:.075,S:[.47,-.24],K:[.27,-.25],A:[.05,-.24],c:-.22},r:.45}};
+  lo:{ear:[.04,1.914,.915],pb:[0,1.15,-.45],pc:[0,1.15,.02],n1:[0,1.24,.46],n2:[0,1.56,.74],hd:[0,1.87,.95],mu:[0,1.60,1.32],t1:[0,1.30,-.76],t2:[0,.98,-.94],bz:[-.40,.25],lt:1.12,ty:[1.33,1.22,1.08,.82],f:{x:.125,S:[1.10,.40],K:[.56,.405],A:[.15,.405],c:.458},h:{x:.135,S:[1.13,-.50],K:[.60,-.56],A:[.15,-.56],c:-.507},r:1},
+  marha:{ear:[.089,1.33,.88],pb:[0,1.02,-.55],pc:[0,1.02,.0],n1:[0,1.12,.58],n2:[0,1.24,.76],hd:[0,1.35,.88],mu:[0,1.05,1.30],t1:[0,1.17,-.91],t2:[0,.80,-.98],bz:[-.45,.25],lt:1.0,ty:[1.20,1.08,.90,.66],f:{x:.15,S:[.98,.42],K:[.55,.42],A:[.12,.425],c:.455},h:{x:.16,S:[1.0,-.61],K:[.55,-.62],A:[.12,-.615],c:-.585},r:.95},
+  juh:{ear:[.053,.905,.515],pb:[0,.60,-.28],pc:[0,.60,.02],n1:[0,.68,.34],n2:[0,.78,.44],hd:[0,.88,.50],mu:[0,.755,.75],t1:[0,.63,-.48],t2:[0,.50,-.53],bz:[-.22,.16],lt:.50,ty:[.66,.60,.56,.46],f:{x:.105,S:[.50,.24],K:[.30,.24],A:[.06,.24],c:.252},h:{x:.11,S:[.50,-.32],K:[.30,-.32],A:[.06,-.32],c:-.308},r:.5},
+  kutya:{ear:[.05,.83,.32],pb:[0,.52,-.22],pc:[0,.51,.0],n1:[0,.57,.21],n2:[0,.67,.29],hd:[0,.76,.31],mu:[0,.72,.55],t1:[0,.55,-.33],t2:[0,.66,-.43],bz:[-.18,.14],lt:.46,tz:[-.31,-.36,-.38,-.45],f:{x:.07,S:[.47,.18],K:[.27,.17],A:[.05,.18],c:.20},h:{x:.075,S:[.47,-.24],K:[.27,-.25],A:[.05,-.24],c:-.22},r:.45}};
 SP.lof=SP.lo;SP.tarka=SP.marha;
 // bőrözés a hely szerint: testrész (0 törzs, 1–4 lábak, 8 nyak, 9 fej, 10 farok) -> [három csont, két súly]
 const bor4=s=>{const d=sub(s.hd,s.n1),dd=dot(d,d),r=s.r;return(pt,a,b,x,y,z)=>{
   if(pt>0&&pt<5){const g=pt<3?s.f:s.h,l=LB+(pt-1)*3,K=g.K[0],F=g.A[0];return y>K+.10*r?[pt<3?CB:HB,l,l,sm(s.lt,s.lt-.26*r,y),0]:[l,l+1,l+2,sm(K+.07*r,K-.07*r,y),sm(F+.03*r,F-.05*r,y)]}
   if(pt===8){const t=((y-s.n1[1])*d[1]+(z-s.n1[2])*d[2])/dd;return t<.5?[CB,N1,N2,sm(-.30,.24,t),sm(.26,.74,t)]:[N1,N2,HD,sm(.26,.74,t),sm(.84,1.06,t)]}
+  if(pt===30||pt===31)return[20+pt-30,0,0,0,0];
   if(pt===9)return[HD,0,0,0,0];
   if(pt===10)return s.tz?[HB,T1,T2,sm(s.tz[0],s.tz[1],z),sm(.62,.70,y)]:[HB,T1,T2,sm(s.ty[0],s.ty[1],y),sm(s.ty[2],s.ty[3],y)];
   return[HB,CB,0,sm(s.bz[0],s.bz[1],z),0]}};
@@ -24,6 +25,15 @@ const bor4=s=>{const d=sub(s.hd,s.n1),dd=dot(d,d),r=s.r;return(pt,a,b,x,y,z)=>{
 const csont=(o0,p0,h0,o,p,n)=>{const u0=norm(sub(p0,o0)),q=sub(p,o),l=Math.sqrt(dot(q,q)),u=mul(q,1/l),k=l/Math.sqrt(dot(sub(p0,o0),sub(p0,o0))),M=bind(basis(u0,h0),[0,0,0],basis(u,n),[0,0,0]),R=[0,1,2].map(j=>add(M[j],u,(k-1)*dot(M[j],u)));return[...R,sub(o,turnV([...R,[0,0,0]],o0))]};
 // tartás: {p, r: a far helye és dőlése, ch: mell, n1, n2, hd, t1, t2: [előre, balra, dőlés], e: a nyak nyúlása, F: négy pata {z, y, x, a: sarokemelés}}
 const negy=s=>(q,FAR)=>{const M=Array(BN).fill(ZERO),J=(A,o,r,e)=>mm(A,about(o,rot(...(r||[0])),e?add(o,e):o));M[0]=rot(0);M[HB]=about(s.pb,rot(...(q.r||[0])),add(s.pb,q.p||[0,0,0]));M[CB]=J(M[HB],s.pc,q.ch);const nd=norm(sub(s.hd,s.n1)),e=q.e?mul(nd,q.e/2):null;M[N1]=J(M[CB],s.n1,q.n1);M[N2]=J(M[N1],s.n2,q.n2,e);M[HD]=J(M[N2],s.hd,q.hd,e);M[T1]=J(M[HB],s.t1,q.t1);M[T2]=J(M[T1],s.t2,q.t2);
+  // A két fül külön csonton fordul a fejjel együtt, a tövük a koponyán marad.
+  for(let i=0;i<2;i++){
+    const sign=i?1:-1,[x,y,z]=s.ear,t=q.phase||0;
+    const flick=(start,dur)=>{const a=(t-start)/dur;return a<0||a>1?0:sin(a*PI)**2};
+    const twitch=q.walk?0:flick(i?.25:.19,.04)+.67*flick(i?.78:.8,.032);
+    const turn=(q.hd?.[1]||0)+(q.n1?.[1]||0);
+    const tilt=.045*sin(TAU*t+i*2)+twitch*.28;
+    M[20+i]=J(M[HD],[sign*x,y,z],[-tilt*.80,turn*.44+sign*tilt,-sign*tilt])
+  }
   q.F.forEach((f,i)=>{const h=i>1,g=h?s.h:s.f,sx=i&1?1:-1,x=g.x*sx,P=(a)=>[x,a[0],a[1]],l=LB+i*3,c=[x,0,g.c],toe=[x,0,g.c+.055*s.r],pa=mm([[1,0,0],[0,1,0],[0,0,1],[f.x||0,f.y||0,f.z||0]],about(toe,rot(f.a||0,f.ki||0))),S1=at(M[h?HB:CB],add(P(g.S),[0,0,(f.z||0)*.42])),A1=at(pa,P(g.A)),S=P(g.S),K=P(g.K),A=P(g.A),n0=[h?-1:1,0,0],la=Math.hypot(...sub(K,S)),lb=Math.hypot(...sub(A,K)),k=reach(S1,A1,la,lb,[0,0,h?-1:1]);
     if(k.far>.05*(la+lb))FAR.push(['láb '+i,k.far]);const w=1+k.far/(la+lb),Kn=add(S1,sub(k.J,S1),w);M[l]=csont(S,K,n0,S1,Kn,k.n);M[l+1]=csont(K,A,n0,Kn,A1,k.n);M[l+2]=pa});return M};
 // egy láb járás közben: p = 0-nál ér földet, du-ig áll a földön. -> eltérés a nyugalmi helytől
@@ -31,7 +41,7 @@ const pata=(p,{L,du,li,ar=.9})=>{p-=floor(p);const h=L*du/2;if(p<du){const t=max
 // lépés. off: melyik láb mikor ér földet, b: a hát hullámzása, nk: a nyak alaptartása [alul, felül, fej], bol: bólintás
 const jar4=(k,o)=>{const s=SP[k],{L,du=.63,off=[.75,.25,.5,0],b=.014,nk=[0,0,0],bol=.05,li=[.10,.08],yb=-.02}=o,D=s.f.S[1]-s.h.S[1],mh=off[3]+du/2,mf=off[1]+du/2;return{T:1,fps:32,L,g:1,solve:negy(s),f:()=>u=>{
   const F=off.map((f,i)=>pata(u-f,{L,du,li:li[i>>1],ar:o.ar})),yh=b*cos(2*TAU*(u-mh)),yf=b*cos(2*TAU*(u-mf)),c=cos(TAU*u),v=sin(TAU*u),n=cos(2*TAU*(u-mf));
-  return{p:[.012*s.r*v,yb+yh,0],r:[(yh-yf)/D+(o.dol||0),-(o.csav??.03)*c,-.030*v],ch:[0,(o.csav??.03)*1.7*c,.045*sin(TAU*(u-.25))],n1:[nk[0]-bol*n,-.03*c,-.02*v],n2:[nk[1]-bol*.3*n,.02*c,0],hd:[nk[2]+bol*.8*n,.02*v,.02*v],t1:[.05+.02*n,.05*v,(o.fr??.05)*v],t2:[-.03,0,(o.fr??.05)*1.6*sin(TAU*(u-.12))],e:o.e||0,F}}}};
+  return{phase:u,walk:true,p:[.012*s.r*v,yb+yh,0],r:[(yh-yf)/D+(o.dol||0),-(o.csav??.03)*c,-.030*v],ch:[0,(o.csav??.03)*1.7*c,.045*sin(TAU*(u-.25))],n1:[nk[0]-bol*n,-.03*c,-.02*v],n2:[nk[1]-bol*.3*n,.02*c,0],hd:[nk[2]+bol*.8*n,.02*v,.02*v],t1:[.05+.02*n,.05*v,(o.fr??.05)*v],t2:[-.03,0,(o.fr??.05)*1.6*sin(TAU*(u-.12))],e:o.e||0,F}}}};
 const lep=(k,sp,o)=>{CLIPS[k]=jar4(sp,o);CLIPS[k+'_']=jar4(sp,{...o,L:.14*SP[sp].r,b:.004,li:[.07*SP[sp].r,.06*SP[sp].r],csav:.01,ar:.35,bol:.02})};
 // farokcsapás: hirtelen indul, lengve elhal
 const csap=(T,L)=>t=>L.reduce((s,[a,k])=>{const x=((t-a)%T+T)%T;return s+(x<2.4?k*sm(0,.22,x)*sin(x*5.2)*exp(-x*1.25)*(1-sm(1.9,2.4,x)):0)},0);
@@ -39,10 +49,10 @@ const csap=(T,L)=>t=>L.reduce((s,[a,k])=>{const x=((t-a)%T+T)%T;return s+(x<2.4?
 const keres=(s,{y,ab,e=0,p=[0,0,0],r=0,ch=0,m=.62})=>{let a=0,b=3.0;const v=negy(s),f=x=>{const h=ab-(x+r+ch),q={p,r:[r],ch:[ch],n1:[x*m],n2:[x*(1-m)],hd:[h],e,F:[]};return[at(v(q,[])[HD],s.mu)[1],q]};for(let i=0;i<26;i++){const c=(a+b)/2;f(c)[0]>y?a=c:b=c}return f((a+b)/2)[1]};
 // állás. pih: a hátsó láb pihentetése, nez: [idő, [balra, le]], cs: farokcsapások
 const all4=(k,o)=>{const s=SP[k],T=o.T,r=s.r;return{T,fps:o.fps||12,solve:negy(s),f(){const g=tart(T,o.nez,o.dn||.7),W=tart(T,o.suly||[[0,1],[T*.5,-1]],1.5),c=csap(T,o.cs||[]),n1=el(T,o.s),n2=el(T,o.s+4),nk=o.nk||[0,0,0],br=round(T/(o.lel||3.4));return t=>{const[a,e]=g(t),w=W(t),x=c(t),h=sin(TAU*br*t/T),pih=o.pih??.5,R=max(0,w)*pih,Lh=max(0,-w)*pih;
-  const q={p:[.022*r*w,-.006*r-.004*r*abs(w)*pih*4+.002*r*h,0],r:[.004*h,.012*n1(t),.050*w*pih*2],ch:[-.006*h,.02*n2(t),-.045*w*pih*2],n1:[nk[0]+e*.45+.02*n1(t),a*.40,0],n2:[nk[1]+e*.3+.015*n2(t),a*.32,0],hd:[nk[2]+e*.25-.02*n1(t),a*.28,.05*a],t1:[.03,.5*x,.35*x],t2:[.10*abs(x),.35*x,.55*x],e:o.e||0,F:[{z:.02*r,x:0},{z:-.05*r},{z:(.05+.07*Lh)*r,a:.75*Lh},{z:(-.04+.10*R)*r,a:.75*R}]};o.m?.(t,q,h,x);return q}}}};
+  const q={phase:t/T,p:[.022*r*w,-.006*r-.004*r*abs(w)*pih*4+.002*r*h,0],r:[.004*h,.012*n1(t),.050*w*pih*2],ch:[-.006*h,.02*n2(t),-.045*w*pih*2],n1:[nk[0]+e*.45+.02*n1(t),a*.40,0],n2:[nk[1]+e*.3+.015*n2(t),a*.32,0],hd:[nk[2]+e*.25-.02*n1(t),a*.28,.05*a],t1:[.03,.5*x,.35*x],t2:[.10*abs(x),.35*x,.55*x],e:o.e||0,F:[{z:.02*r,x:0},{z:-.05*r},{z:(.05+.07*Lh)*r,a:.75*Lh},{z:(-.04+.10*R)*r,a:.75*R}]};o.m?.(t,q,h,x);return q}}}};
 // legelés és ivás: az orr a fű fölött jár, apró rántásokkal tép; közben egyszer fölnéz és kérődzik
-const leg4=(k,o)=>{const s=SP[k],T=o.T,r=s.r;return{T,fps:o.fps||14,solve:negy(s),f(){const D=keres(s,o.le),K=tart(T,o.fel||[[0,1],[T*.70,.30],[T*.86,1]],1.3),x=tart(T,o.old||[[0,.30],[T*.2,-.12],[T*.4,.22],[T*.58,-.30],[T*.86,.10]],1.1),c=csap(T,o.cs||[]),n1=el(T,o.s),N=round(T*(o.tep||1.15)),W=tart(T,[[0,1],[T*.5,-1]],1.6);return t=>{const d=K(t),a=x(t)*(.35+.65*d),b=sin(TAU*N*t/T),j=pow(max(0,b),3)*(o.rant??1)*(d>.8?1:.35),w=W(t),v=c(t),m=(p,i)=>D[p][i||0]*d;
-  return{p:[.018*r*w,D.p[1]*d-.004*r,0],r:[m('r'),.01*n1(t),.030*w],ch:[m('ch'),.03*n1(t),-.03*w],n1:[m('n1')-.020*j,a*.55,0],n2:[m('n2')-.015*j,a*.30,0],hd:[m('hd')+.075*j+(d<.8?.018*b:0),a*.15,.10*a+.05*b*(1-j)],e:(o.le.e||0)*d,t1:[.03,.5*v,.35*v],t2:[.10*abs(v),.35*v,.55*v],F:[{z:-.13*r*(o.ter??1)},{z:.17*r*(o.ter??1)},{z:.09*r},{z:-.10*r}]}}}}};
+const leg4=(k,o)=>{const s=SP[k],T=o.T,r=s.r;return{T,fps:o.fps||14,solve:negy(s),f(){const D=keres(s,o.le),K=tart(T,o.fel||[[0,1],[T*.70,.30],[T*.86,1]],1.3),x=tart(T,o.old||[[0,.30],[T*.2,-.12],[T*.4,.22],[T*.58,-.30],[T*.86,.10]],1.1),c=csap(T,o.cs||[]),n1=el(T,o.s),N=round(T*(o.tep||1.15)),W=tart(T,[[0,1],[T*.5,-1]],1.6);return t=>{const d=K(t),a=x(t)*(.35+.65*d),b=sin(TAU*N*t/T),j=pow(max(0,b),3)*(o.rant??1)*mix(.35,1,sm(.67,.92,d)),w=W(t),v=c(t),m=(p,i)=>D[p][i||0]*d;
+  return{phase:t/T,p:[.018*r*w,D.p[1]*d-.004*r,0],r:[m('r'),.01*n1(t),.030*w],ch:[m('ch'),.03*n1(t),-.03*w],n1:[m('n1')-.020*j,a*.55,0],n2:[m('n2')-.015*j,a*.30,0],hd:[m('hd')+.075*j+.018*b*(1-sm(.68,.88,d)),a*.15,.10*a+.05*b*(1-j)],e:(o.le.e||0)*d,t1:[.03,.5*v,.35*v],t2:[.10*abs(v),.35*v,.55*v],F:[{z:-.13*r*(o.ter??1)},{z:.17*r*(o.ter??1)},{z:.09*r},{z:-.10*r}]}}}}};
 lep('lojar','lo',{L:1.72,li:[.13,.10],nk:[.16,.06,-.04],b:.016});
 lep('majar','marha',{L:1.36,du:.66,li:[.09,.07],nk:[.10,.04,.02],b:.012,bol:.06,fr:.09});
 lep('jujar','juh',{L:.80,du:.62,li:[.06,.05],nk:[-.02,0,0],b:.010,bol:.07,fr:.03});
