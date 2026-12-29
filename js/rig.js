@@ -16,6 +16,8 @@ export class Rig{constructor(cam,el){this.cam=cam;this.el=el;this.v={x:0,y:0,z:0
   to(x,z){const v=this.v;v.x=clamp(x,-9200,9200);v.z=clamp(z,-4700,4700);v.y=ground(v.x,v.z)}
   // a képernyő egy pontja alatti hely a tájon; null, ha ott az ég van
   pick(px,py){const c=this.cam,o=c.position,q=o.clone().set(px/this.el.clientWidth*2-1,1-py/this.el.clientHeight*2,.5).unproject(c).sub(o).normalize();let t=.5,s=.5;if(q.y>-.004)return null;for(let i=0;i<400&&t<26000;i++){const x=o.x+q.x*t,z=o.z+q.z*t,h=o.y+q.y*t-ground(x,z);if(h<=.05){let a=t-s,b=t;for(let k=0;k<14;k++){const m=(a+b)/2;if(o.y+q.y*m-ground(o.x+q.x*m,o.z+q.z*m)>0)a=m;else b=m}return[o.x+q.x*b,o.z+q.z*b]}s=Math.max(.5,h*.55);t+=s}return null}
+  // milyen messze van a kép egy pontja a látható rész közepétől: 0 a közepe, 1 a széle
+  side(px,py){const x=px/this.el.clientWidth-.5-this.ox,y=py/this.el.clientHeight-.5-this.oy;return Math.max(Math.abs(x)/(.5-Math.abs(this.ox)),Math.abs(y)/(.5-Math.abs(this.oy)))}
   // térképes távolságból a mutatott pont marad a helyén, közelről a kép közepe
   zoomAt(k,px,py){const v=this.v,d=v.d;this.zoom(k);if(d<120)return;const q=this.pick(px,py);if(!q||Math.hypot(q[0]-v.x,q[1]-v.z)>d*2.2)return;k=v.d/d;this.to(q[0]+(v.x-q[0])*k,q[1]+(v.z-q[1])*k)}
   zoom(k){this.v.d=clamp(this.v.d*k,2.4,15000)}
