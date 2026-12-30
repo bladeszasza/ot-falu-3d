@@ -87,6 +87,7 @@ export const REF={
 // Látnivalók ma. k: kulcs, a szövege si.<k> a js/lang mappában; v: falu; x,z: hely; h: a jel magassága; i: ikon; y: kiírt év (ha üres, a szöveg adja meg);
 // o: honnan való a hely (o OpenStreetMap, l légi fotó, k közelítő); c: nézet [távolság, irány, magasság, a célpont emelése]; s: források
 const si=(k,v,x,z,h,i,y,o,c,s)=>({k,v,x,z,h,i,y,o,c,s:s.split(' ')});
+export const TOUR_ORDER=['iza','pat','virt','zit','rad'];
 export const SIGHTS=[
  si('pbar','pat',219,824,4.4,'grotto','1933','l',[11,188,7,.55],'op_pam_hu op_hist vd_lurd szka_pat bern'),
  si('pch','pat',684.8,715.5,9.6,'church','','o',[23,145,11,2.4],'op_pam_hu op_hist patnote aps_pat'),
@@ -115,5 +116,6 @@ export const SIGHTS=[
  si('zpar','zit',4226,90,7.4,'monument','','o',[24,340,13,.6],'rad_o vets_rad'),
  si('rref','rad',6164.75,-127.3,21,'church','','o',[51,281,14,6.7],'rad_o bk7'),
  si('rosz','rad',6192,-120,4.4,'monument','1994','o',[9,342,8,.8],'vets_rad'),
- si('rkat','rad',6700.2,-414.5,12.8,'church','1893','o',[30,230,12,3.8],'rad_o')];
+ si('rkat','rad',6700.2,-414.5,12.8,'church','1893','o',[30,230,12,3.8],'rad_o')
+].sort((a,b)=>TOUR_ORDER.indexOf(a.v)-TOUR_ORDER.indexOf(b.v)||a.x-b.x);
 export const at=(list,y)=>{if(!list.length||y<list[0][0])return null;for(let i=1;i<list.length;i++)if(y<=list[i][0]){const a=list[i-1],b=list[i],t=(y-a[0])/(b[0]-a[0]);return{v:a[1]+(b[1]-a[1])*t,ex:t<.02||t>.98?(t>.5?b:a)[2]||'d':a[2]==='x'||b[2]==='x'?'x':null}}const l=list[list.length-1];return{v:l[1],ex:null}};

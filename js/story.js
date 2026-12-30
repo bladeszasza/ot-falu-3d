@@ -1,5 +1,7 @@
+import {TOUR_ORDER} from './data.js';
 // A bemutató fejezetei. Szöveg nincs itt: az a js/lang mappában van, ugyanezzel a sorszámmal.
 // Beállítás: [jelenet vagy hely, dx, dz, távolság, irány (fok, 180 = délről nézve), magasság (fok), S eleje, S vége, tartás mp]
+// A 'c' térképi képeken a 12. mező a célpont talaj feletti magassága, más jelenetekben abszolút magasság.
 // mob: ugyanez telefonra, a beállítás sorszámával: [dx, dz, távolság, irány, magasság, és ha kell, mennyivel nézzen a talaj fölé (m)]
 // ég és hangulat: a Nap magassága és iránya, felhő, pára, völgyi köd (mist), kontraszt, telítettség, meleg-hideg (warm)
 const B={cover:.35,haze:1,snow:0,dim:1,mist:0,mh:13,con:1.04,sat:1.06,warm:.1};
@@ -30,7 +32,21 @@ export const CH=[
  {id:'y1965',s:[339,364],v:['pat','iza'],j:[14],sky:'storm',sea:SPR,sh:[['breach',0,-10,210,210,17,346.2,349.5,9],['c',-2350,-150,8800,184,25,349.5,355,7],['viz',0,4,34,202,14,355.5,357.5,11]],mob:{1:[-1800,-100,6600,99,32]},src:['tasr','danis','op_hist','whu_iza','viz','vd1','vd2'],ins:'dots65'},
  {id:'ma',s:[364,391],v:['pat','iza','rad','virt','zit'],sky:'morn',sea:SUM,sh:[['epit',2.0,7.2,12.6,197,9,368,369,10],['kereszt',2.1,-.1,7.8,149,11,377,378,9,'eve',AUT],['ma',-1,-2,34,200,12,390,390.4,8],['gat',4,0,60,20,14,390.4,390.9,8]],mob:{0:[3.1,6,8.6,190,9,.9],1:[2.5,-.2,6.4,148,12],2:[-6,-2,40,200,12]},src:['liszka','vd2','op_hist','whu_iza','whu_rad','whu_virt'],ins:'today'},
  // helyek: js/data.js SIGHTS
- {id:'latni',s:[391,392],v:['iza','pat','virt','zit','rad'],sky:'morn',sea:SUM,sh:[['c',455,765,860,192,27,392,392,6],['c',219.4,824.4,9.8,190,8,392,392,7],['c',682.5,718.5,25,163,13,392,392,7],['c',-4490,-846,15,142,13,392,392,7],['c',3838.2,80.4,23,205,12,392,392,7],['c',2700,0,10800,113,24,392,392,6]],mob:{0:[225,800,330,190,30],1:[219.2,824.4,10,188,9],2:[682.8,718.5,27,165,14],3:[-4490,-845.5,15,150,14],4:[3838.2,80.4,25,205,13],5:[900,-200,11400,97,36]},src:['op_pam_hu','op_hist','iza_poz','iza_kri','iza_kos','virt_o','rad_o','kt_beke']}];
+ {id:'latni',s:[391,392],v:TOUR_ORDER,sky:'morn',sea:SUM,sh:[
+   ['c',-6137.6,-1291.2,28,338,11,392,392,5,,,4.2],
+   ['c',-4829.4,-444.9,48,182,8,392,392,6,,,3.85],
+   ['c',-4490,-846,15,142,13,392,392,5,,,1.4],
+   ['c',219.4,824.4,10.6,190,8,392,392,6,,,.55],
+   ['c',684.8,715.5,26,145,12,392,392,5,,,2.4],
+   ['c',2407.4,-655.5,73,81,18,392,392,7,,,3],
+   ['c',3838.2,80.4,21,202,10,392,392,6,,,1.35],
+   ['c',6164.75,-127.3,59,281,15,392,392,6,,,6.7],
+   ['c',2700,0,10800,113,24,392,392,5]
+ ],mob:{
+   0:[-6137.6,-1291.2,34,338,10,4.2],1:[-4829.4,-444.9,83,182,9,3.85],2:[-4490,-845.5,16,150,14,1.4],
+   3:[219.2,824.4,11,188,9,.55],4:[684.8,715.5,38,145,14,2.4],5:[2407.4,-655.5,154,81,18,3],
+   6:[3838.2,80.4,30,205,13,1.35],7:[6164.75,-127.3,78,281,14,6.7],8:[900,-200,11400,97,36]
+ },src:['iza_inv','vd_muz','iza_poz','op_pam_hu','op_hist','virt_o','virt_kast','kt_beke','rad_o']}];
 export const chapterAt=S=>{for(let i=1;i<CH.length;i++)if(S>=CH[i].s[0]&&S<CH[i].s[1])return i;return S<0?1:CH.length-1};
 // a címkék látótávolsága méterben
 export const TAGD={fort:900,camp:2600,treaty:220,breach:900,flood:14000,rom:150,legelo:170,mosas:60,viselet:130,pat65:260,ice:260,burn1303:420,mills:220,reng:180,burn99:260,oldpat:200,virt_gr:240,avar_gr:170,avar_h:200,dike77:200,dike:120,church12:140,fortrom:700};
