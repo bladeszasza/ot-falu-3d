@@ -135,6 +135,14 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
     [-4398,-434,.62],[-4482,-856,.83],[-4499,-853,.75],[-4490,-865,.7]]){
     l.push(['oak',x,z,size,6,,toS(1950)]);
   }
+  // Pat, az új temető fasora és a ravatalozó melletti fák. A járda szabadon marad.
+  for(let i=0;i<15;i++){
+    const x=70+i*4.4;
+    l.push(['lomb',x,453-(x-67)*.21,.36+.025*(i%4),6,,toS(1970)]);
+  }
+  for(const [x,z,size] of [[115,413,.76],[117,421,.46],[121,436,.53],[128,418,.31]]){
+    l.push(['oak',x,z,size,6,,toS(1970)]);
+  }
   // A virti kastély parkjának becsült lombkoronái a légifotó nyomán.
   for(const [x,z,size] of [[-25,5,1.08],[-21,12,.85],[-17,-10,.93],[-24,-16,1.15],[-14,-21,.89],
     [-8,18,1.1],[1,21,.85],[8,23,1.04],[14,20,.62],[-9,-28,.76],[-19,20,.8]]){

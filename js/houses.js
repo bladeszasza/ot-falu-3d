@@ -100,7 +100,12 @@ function extras(H){const out=[],r=rng(4242),D=Math.PI/1800,fin={},add=(v,a,s,x,z
       if(R<30)continue;for(let j=-R;j<R;j+=4.3)for(let i=-R;i<R;i+=3.1){const X=x+ca*i-sa*j,Z=z+sa*i+ca*j;if(Math.abs(i)<2.2||r()<.34||![[1,1],[1,-1],[-1,1],[-1,-1]].every(([p,k])=>ins(X+p*2.6,Z+k*2.6))||UT.some(u=>Math.hypot(X-u[0],Z-u[1])<u[2]))continue;const kk=v==='iza'&&Math.hypot(X-CEMSC[0],Z-CEMSC[1])<24;add(v,'grave',kk?CEMSC[2]:toS(1890+136*r()),X,Z,-a+Math.PI/2,.86+r()*.2,.8+r()*.3,.85+r()*.35,col(['#8d8b88','#b9b5ae','#5f5d5c','#d8d3ca','#a59787','#777371'][r()*6|0]),0)}}}
   for(let i=0;i<b.w.length;i+=5)add('w','hut',toS(1968+50*r()),b.w[i]/10,b.w[i+1]/10,b.w[i+2]*D,b.w[i+3]/10,b.w[i+4]/10,.86+r()*.22,col(['#efe7d2','#e6c9a0','#c9a77c','#e8ddcc','#f1ede2','#b98f63'][r()*6|0]),roofOf(r));
   for(let i=0;i<b.h.length;i+=5)add('h','hall',toS(1962+26*r()),b.h[i]/10,b.h[i+1]/10,b.h[i+2]*D,b.h[i+3]/10,b.h[i+4]/10,Math.min(1.5,Math.max(.7,b.h[i+4]/120)),col(['#e4dfd4','#d9d3c6','#cfc4b2'][r()*3|0]),r()<.7?4:2);
-  return out}
+  // A pati új temető északi része a 2023-as ortofotón gyepes. A sírsorok a
+  // fasortól délre, a keleti sétányig tartanak. Utólag szűrünk, hogy más
+  // falvak véletlen számsora megmaradjon.
+  return out.filter(({v,a,p:[x,z]})=>v!=='pat'||a!=='grave'||z>500||
+    (z>=458-(x-67)*.21&&x<=136+(z-444)*.1));
+}
 const CEMSC=[-4447,-863,toS(1992)];
 const dummy=new THREE.Object3D();
 export function villages(M,low){const g=new THREE.Group(),L=[['pat0',V.pat.old],['pat',V.pat.houses],['iza',V.iza.houses],['rad',V.rad.houses],['virt',V.virt.houses],['zit',V.zit.houses]],H=populate(L),near=[];const by={};for(const h of[...H,...extras(H)])((by[h.v]||={})[h.a]||=[]).push(h);
