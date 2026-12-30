@@ -123,6 +123,12 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
   // sövények és örökzöldek az emlékműveknél, két öreg fa az izsai kőhídnál
   const bk=(x,z,s,y)=>l.push(['bush',x,z,s*(.92+r()*.16),6,,toS(y)]);for(let i=0;i<32;i++){const a=Math.PI*lerp(.41,1.38,(i+.5)/32);bk(3838.2+Math.cos(a)*9.75,80.4+Math.sin(a)*9.75,.44,2006)}for(const s of[-1,1])for(let i=0;i<4;i++)bk(-5022.2+(i%2)*.9,-705+s*(2.2+i*.95),.38+.1*(i%3),1995);for(let i=0;i<15;i++)bk(4218.8+i*1.0,96.2,.42,1970);
   l.push(['oak',-3230.5,268.5,1.25,6,,toS(1900)],['oak',-3215.9,264.3,1.15,6,,toS(1900)]);
+  // Izsa, a Török híd és a községi emlékek körüli növényzet. A fajok és a helyek becslések.
+  for(const [x,z,size] of [[-3230,273,.79],[-3223,267,.74],[-3216,271,.98],[-3225,277,.52],
+    [-6062,-1243,.98],[-6048,-1241,.73],[-4565,-584,.8],[-4549,-590,.94],[-4608,-677,.7],
+    [-4398,-434,.62],[-4482,-856,.83],[-4499,-853,.75],[-4490,-865,.7]]){
+    l.push(['oak',x,z,size,6,,toS(1950)]);
+  }
   // A virti kastély parkjának becsült lombkoronái a légifotó nyomán.
   for(const [x,z,size] of [[-25,5,1.08],[-21,12,.85],[-17,-10,.93],[-24,-16,1.15],[-14,-21,.89],
     [-8,18,1.1],[1,21,.85],[8,23,1.04],[14,20,.62],[-9,-28,.76],[-19,20,.8]]){

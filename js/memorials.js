@@ -1,4 +1,5 @@
 // Köztéri emlékek. A +z néz a néző felé. A táblákon a sorok helyét jelezzük.
+import {roof} from './houses.js';
 import {kk,korpusz,lep,sorok,virag} from './sights.js';
 const light=[.94,.92,.84],pink=[.96,.68,.59],rust=[.54,.24,.14],gray=[.62,.62,.6];
 const ink=[.105,.105,.115],bronze=[.15,.22,.19],gold=[.92,.59,.22],iron=[.09,.1,.09];
@@ -115,7 +116,110 @@ function crucifix(B,stone){
   plaque(B,0,.44,.276,.44,.44,4);
   flowers(B,.49,.4,.18);
 }
+function fence(B,r){
+  B.t(iron,()=>{
+    for(let i=0;i<4;i++)B.at(0,0,0,i*PI/2,()=>{
+      for(const h of [.21,.83])B.beam('plain',[-r,h,r],[r,h,r],.037);
+      for(let j=0;j<16;j++){
+        const x=r*(j/8-1),h=j===0?1.12:.94;
+        B.pole('plain',[x,-.2,r],[x,h,r],j?.012:.031);
+        B.pole('plain',[x,h,r],[x,h+.09,r],.032,.001);
+      }
+    });
+  });
+}
+function marbleCross(B){
+  lep(B,'render',1.14,1.08,3,.18,.16,light);
+  slab(B,light,0,.54,0,.78,1.21,.69);
+  slab(B,gray,0,1.75,0,.98,.17,.9);
+  plaque(B,0,.74,.36,.57,.79);
+  kk(B,'render',1.92,2.38,.21,.21,.72,light);
+  korpusz(B,3.54,.18,1.15,iron);flowers(B,.63,.79,.19);
+  fence(B,1.6);
+}
+function honour(B){
+  lep(B,'render',1.48,1.48,3,.17,.17,gray);
+  slab(B,light,0,.51,0,1.22,1.69,1.22);
+  for(let i=0;i<4;i++)B.at(0,0,0,i*PI/2,()=>{
+    sorok(B,-.48,.48,.7,1.99,.613,13,ink);
+    B.t(light,()=>B.ball('render',.63,2.52,.63,.144,.23,.144));
+    B.at(0,0,.393,0,()=>kk(B,'plain',2.93,1.01,.087,.052,.245,gray));
+  });
+  slab(B,light,0,2.2,0,1.58,.23,1.58);
+  slab(B,light,0,2.43,0,.76,1.84,.76);
+  B.t(gray,()=>B.lathe('render',0,0,[[.25,4.27],[.18,4.38],[.27,4.55],[.05,4.82]],12));
+  fence(B,1.88);
+}
+function tablets(B){
+  slab(B,gray,0,-.32,0,3.54,.55,1.26);
+  slab(B,light,0,.23,0,2.68,1.88,.41);
+  for(const s of [-1,1]){
+    slab(B,gray,1.23*s,.23,0,.39,1.96,.5);
+    B.t(gray,()=>B.ball('render',1.23*s,2.18,0,.2,.24,.25));
+    plaque(B,s*.466,.53,.222,.892,.98,14,[.36,.35,.37]);
+    B.at(s*1.223,0,.259,0,()=>kk(B,'plain',.86,.8,.034,.023,.14,ink));
+  }
+  sorok(B,-.56,.56,1.6,2.02,.21,4,iron);flowers(B,.73,.47,.23);
+}
+function gate(B){
+  const c=[1.43,.93,.58];
+  for(const s of [-1,1]){
+    slab(B,c,s*.98,-.38,0,.325,3.54,.33,'wood');
+    B.t(c,()=>B.beam('wood',[s*.82,2.04,0],[s*.28,2.55,0],.19,.25));
+    for(let i=0;i<10;i++)for(const d of [-1,1])
+      B.t(c,()=>B.beam('wood',[s*.98-.094,.22+i*.187,.177],[s*.98+.094,.22+i*.187+d*.14,.177],.027));
+  }
+  slab(B,c,0,2.53,0,2.38,.78,.36,'wood');
+  for(let i=-2;i<=2;i++)B.t(ink,()=>B.ball('plain',i*.43,3.102,.176,.074,.073,.018));
+  for(let i=-7;i<=7;i++)for(const s of [-1,1])
+    B.t(i%2?[.75,.61,.48]:[.86,.7,.53],()=>B.beam('wood',[i*.18,3.28,s*.64],[i*.18,3.84,0],.19,.1));
+}
+function mary(B,niche=false){
+  if(niche){
+    slab(B,pink,0,-.24,0,1.7,.42,1.23);
+    for(const s of [-1,1]){
+      slab(B,light,.57*s,.18,0,.15,1.65,.72);
+      B.t(rust,()=>B.beam('wood',[s*.84,1.66,0],[0,2.78,0],.15,.98));
+      B.beam('render',[s*.55,1.77,0],[0,2.57,0],.18,.7);
+    }
+    kk(B,'plain',2.67,.43,.037,.04,.13,iron);
+    slab(B,light,0,.18,0,1.15,1.59,.08);
+    slab(B,gray,0,.18,.15,1.11,.36,.49);
+  }else{
+    lep(B,'render',1.13,.97,2,.19,.19,gray);
+    slab(B,light,0,.38,0,.76,1.39,.7);
+    slab(B,gray,0,1.77,0,.98,.18,.92);
+  }
+  const y=niche?.54:1.95,z=niche?.23:0,r=niche?.8:1.21;
+  B.t(light,()=>{
+    B.lathe('plaster',0,z,[[.25*r,y],[.19*r,y+.45*r],[.13*r,y+.73*r],[.193*r,y+.84*r],[.08*r,y+.94*r]],12);
+    B.ball('plaster',0,y+1.052*r,z,.115*r,.168*r,.133*r);
+    for(const s of [-1,1])B.pole('plaster',[s*.135*r,y+.87*r,z],[s*.028*r,y+.69*r,z+.173*r],.073*r,.041*r);
+  });
+  flowers(B,.44,.49,niche?.18:.19);
+}
+function spring(B){
+  slab(B,gray,0,-.43,0,4,.5,4);
+  for(const s of [-1,1])for(const d of [-1,1]){
+    slab(B,light,1.51*s,.07,1.51*d,.117,2.39,.117,'wood');
+    slab(B,light,1.51*s,.26,1.08*d,.13,.115,1,'wood');
+    slab(B,light,1.51*s,.81,1.08*d,.13,.115,1,'wood');
+  }
+  for(const s of [-1,1]){
+    slab(B,light,1.24*s,.48,0,.43,.12,2.68,'wood');
+    for(let i=0;i<3;i++)slab(B,light,1.49*s,.64+i*.15,0,.085,.12,2.91,'wood');
+  }
+  slab(B,light,0,2.35,0,3.25,.126,3.25,'wood');
+  roof(B,'tile',{L:3.3,W:3.3,h:2.47,r:.91,hip:1,ov:.32});
+  B.t([.11,.44,.26],()=>{
+    B.cyl('plain',0,-.22,.55,.13,.088,1.31,12);
+    B.beam('plain',[0,1.02,.55],[0,1.02,.89],.067);
+    B.ball('plain',0,1.09,.55,.1);
+  });
+}
 export const models={
+  icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,inadai:B=>grave(B,'pink'),iniche:B=>mary(B,true),
+  igate:gate,i1848:B=>post(B,'dark'),ihidfa:B=>post(B,'poem'),ikut:spring,imaria: B=>mary(B),
   vbar:poet,vbust:bust,vben:B=>grave(B,'pink'),vpair:B=>grave(B,'pair'),vcrypt:crypt,
   vpost:B=>post(B,'charter'),vwar:B=>post(B,'war'),vcr:B=>crucifix(B,false),vbig:B=>crucifix(B,true)
 };

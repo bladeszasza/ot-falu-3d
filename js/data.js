@@ -59,6 +59,16 @@ export const LOST=[
 // miből épült: [kezdet, vég, anyag, honnan tudjuk (f feltárt, i írott, j jellemző, r rekonstrukció)]
 export const MATS=[['pit',1000,1250,'f'],['daub',1250,1700,'j'],['mud',1700,1965,'j'],['brick',1900,2026,'j'],['block',1965,2026,'r']];
 export const REF={
+  kt_ihos:["Köztérkép – Izsa, 1914–1920","https://www.kozterkep.hu/35349/az-elso-vilaghaboruban-elesettek-emlekmuve"],
+  vd_ihos:["Visit Danube – Izsa","https://visitdanube.eu/hu/latvanyossag/az-i-vilaghaboru-aldozatainak-emlekmuve-2/"],
+  vets_iza:["vets.cz – Iža","https://www.vets.cz/vpm/mista/obec/4451-iza/"],
+  sz_iwar:["SZMMI – Izsa, 1995","https://csemadok.sk/emlekhelyek/emlekhelyek/a-masodik-vilaghaboru-aldozatainak-emlekmuve-3/"],
+  sz_nad:["SZMMI – Nádai Kálmán sírja","https://csemadok.sk/emlekhelyek/emlekhelyek/nadai-kalman-plebanos-sirja/"],
+  sz_niche:["SZMMI – Szűz Mária képoszlop","https://csemadok.sk/emlekhelyek/emlekhelyek/szuz-maria-keposzlop-a-temetoben/"],
+  sz_ikap:["SZMMI – Géza-kápolna","https://csemadok.sk/emlekhelyek/emlekhelyek/geza-kapolna/"],
+  vd_gate:["Visit Danube – Székelykapu","https://visitdanube.eu/hu/latvanyossag/szekely-kapu/"],
+  kt_1848:["Köztérkép – Izsa, 1848","https://www.kozterkep.hu/35244/1848-49-es-szabadsagharc-hoseinek-tiszteletere"],
+  ma7_szuz:["Ma7 – Izsa, 2025","https://ma7.sk/hagyomany/a-hit-es-a-kozosseg-jovojet-igeri-az-izsan-felujitott-szuz-maria-szobor-kepekkel"],
   sz_bar:["SZMMI – Baróti Szabó Dávid sírja","https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-sirja/"],
   sz_bust:["SZMMI – Baróti Szabó Dávid mellszobra","https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-mellszobra/"],
   sz_1256:["SZMMI – Virt, 1256","https://csemadok.sk/emlekhelyek/emlekhelyek/kopjafa-a-telepules-elso-irasos-emlitesenek-evfordulojara-virten/"],
@@ -99,6 +109,18 @@ const si=(k,v,x,z,h,i,y,o,c,s)=>({k,v,x,z,h,i,y,o,c,s:s.split(' ')});
 const memorial=(k,v,x,z,h,i,y,c,s,start=Number(y),ry=0)=>({...si(k,v,x,z,h,i,y,'k',c,s),start,ry});
 export const TOUR_ORDER=['iza','pat','virt','zit','rad'];
 export const SIGHTS=[
+ memorial('iwest','iza',-6054.5,-1238,5.6,'cross','1903',[13,175,10,1.51],'iza_kri'),
+ memorial('ihos','iza',-4619,-563,5.9,'monument','',[14.4,102,12,1.67],'kt_ihos vd_ihos',1930,1.46),
+ memorial('iwar','iza',-4496,-837,3.54,'monument','1995',[9.6,163,10,.7],'sz_iwar vets_iza'),
+ memorial('icr78','iza',-4465,-872,4.6,'cross','1878',[10.8,166,9,1.3],'iza_poz'),
+ memorial('inadai','iza',-4484,-880,3.51,'grave','1956',[7.9,192,10,.7],'sz_nad iza_poz'),
+ memorial('iniche','iza',-4493.3,-845.9,3.82,'saint','2015',[8.9,190,10,1.03],'sz_niche'),
+ si('ikap','iza',-4489.7,-852.3,8.75,'church','','o',[23,160,11,2.32],'sz_ikap iza_poz'),
+ memorial('igate','iza',-4559,-580,4.91,'monument','2018',[11.7,167,10,1.26],'iza_poz vd_gate'),
+ memorial('i1848','iza',-4554,-583,4.56,'monument','2014',[10,164,9,1.2],'kt_1848 vets_iza'),
+ memorial('ihidfa','iza',-4604,-670,4.5,'monument','2017',[10.7,149,10,1.16],'iza_poz'),
+ memorial('ikut','iza',-4392.8,-429.8,4.4,'grotto','',[13,164,12,1.2],'iza_poz',2021),
+ memorial('imaria','iza',-4385.5,-428,4.9,'saint','1857',[11,169,10,1.23],'ma7_szuz'),
  memorial('vbar','virt',2237,-907,3.8,'grave','1819',[10.2,164,13,.6],'virt_o sz_bar'),
  memorial('vbust','virt',2794,-675,3.5,'statue','',[7.9,190,8,.7],'virt_o sz_bust',2021),
  memorial('vpost','virt',2772,-691,6.1,'monument','2004',[14,166,10,1.8],'sz_1256'),

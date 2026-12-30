@@ -475,6 +475,8 @@ Az oldalon mind a 29 látnivalónak saját lapja van. Ezeket a falu lapján a �
 | Nyugati őrtorony | 2021-ben átadott, római mintájú kilátó Komárom felől | légi fotó | 🟦 | [Izsa község][iza_inv], [fénykép, 2025](https://hiking.dennikn.sk/ga/74300/rimska_strazna_veza_v_izi.html) |
 | Keleti őrtorony | 2021-ben átadott kilátó Pat felől, az árvízvédelmi töltés mellett | légi fotó | 🟦 | [Izsa község][iza_inv] |
 
+A [község leírása][iza_poz] és a [keresztek jegyzéke][iza_kri] alapján a Géza-kápolna, az 1878-as temetői kereszt, a Komárom felőli 1903-as kereszt, az artézi kút, a Hídverő Napok oszlopa és a székelykapu is külön jelölést kapott. A háborús emlékek helyét a [vets.cz](https://www.vets.cz/vpm/mista/obec/4451-iza/), a Köztérkép és az SZMMI adataival vetettük össze. A temető második világháborús emlékművén 1995 olvasható. A Mária-képoszlop 2015-ben készült, a kút mellett álló másik Mária-szobrot [2025-ben újraszentelték](https://ma7.sk/hagyomany/a-hit-es-a-kozosseg-jovojet-igeri-az-izsan-felujitott-szuz-maria-szobor-kepekkel). A községi hivatal környékén és a temetőben néhány métert eltérhet a rajz. A keltezetlen emlékek idővonalbeli megjelenése becslés.
+
 A múzeum és a két kilátó alaprajzához a 2023-as légi felvételt használtuk. A magasságokat fényképek alapján becsültük. A rajzon az egyszerűsített töltés miatt a keleti torony mintegy 1,6 méterrel, a kerékpáros pihenő mintegy 7,5 méterrel került közelebb az úthoz.
 
 ### Virt
