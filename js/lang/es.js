@@ -61,7 +61,7 @@ si:{
  iert:['Fuerte romano de Iža','Aquí hubo un fuerte de piedra de 172 × 172 metros. Hoy es un recinto al aire libre: se ven la línea de la muralla sur, los cimientos de puertas y torres, un barracón y un pozo. Desde 2021 es Patrimonio Mundial.','siglos II–IV'],
  vch:['Iglesia de la Santísima Trinidad','Iglesia barroca que empezó como capilla del cementerio.','siglo XVIII'],
  vbar:['Tumba de Dávid Baróti Szabó','El poeta y renovador de la lengua húngara vivió en Virt desde 1799 hasta su muerte, en casa de un antiguo alumno. La tumba es monumento cultural nacional; no conocemos su lugar exacto en el cementerio.'],
- vkas:['Casa señorial Pyber','Casa barroca de principios del siglo XVIII. De las mansiones a orillas del Žitava es la única que queda.','siglo XVIII'],
+ vkas:['Casa señorial Pyber','La casa señorial con dos torres se construyó hacia 1720. A principios del siglo XIX se añadió un ala que le dio su planta en L. Cuatro columnas sostienen el frontón triangular sobre la entrada del patio.','siglo XVIII'],
  zbek:['Monumento a la Paz de Zsitvatorok','Se levantó en el 400.º aniversario de la paz de 1606. Los tres brazos del arco de acero representan a los dos bandos y al mediador, las seis campanas son campanas de la paz y la media luna recuerda la época otomana.'],
  zpar:['Monumento del desembarco','En marzo de 1945 desembarcó aquí la flotilla soviética del Danubio. No conocemos el año del monumento.','después de 1945'],
  rref:['Iglesia reformada','Construida en la primera mitad del siglo XVII y reformada en 1790 y 1925.','siglo XVII'],

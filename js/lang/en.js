@@ -61,7 +61,7 @@ si:{
  iert:['Roman fort of Iža','A stone fort of 172 × 172 metres stood here. Today it is an open-air site: you can see the line of the south wall, the footings of gates and towers, a barrack and a well. It has been part of the World Heritage since 2021.','2nd–4th century'],
  vch:['Holy Trinity Church','A Baroque church that began as a cemetery chapel.','18th century'],
  vbar:['Grave of Dávid Baróti Szabó','The poet and reformer of the Hungarian language lived in Virt from 1799 until his death, at the home of a former pupil. His grave is a national cultural monument; we do not know its exact place in the cemetery.'],
- vkas:['Pyber manor house','A Baroque house from the early 18th century. Of the manors along the Žitava it is the only one left.','18th century'],
+ vkas:['Pyber manor house','The manor was built around 1720 with two corner towers. A new wing gave it its L-shaped plan in the early 19th century. Four columns support the triangular pediment over the courtyard entrance.','18th century'],
  zbek:['Peace of Zsitvatorok memorial','Set up for the 400th anniversary of the peace of 1606. The three arms of the steel arch stand for the two warring sides and the mediator, the six bells are bells of peace, and the crescent recalls Ottoman times.'],
  zpar:['Landing memorial','The Soviet Danube flotilla landed here in March 1945. We do not know the year of the memorial.','after 1945'],
  rref:['Reformed church','Built in the first half of the 17th century, rebuilt in 1790 and 1925.','17th century'],

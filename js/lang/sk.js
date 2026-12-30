@@ -61,7 +61,7 @@ si:{
  iert:['Rímska pevnosť v Iži','Stála tu kamenná pevnosť s rozmermi 172 × 172 metrov. Dnes je to múzeum v prírode: vidno líniu južného múru, základy brán a veží, barak a studňu. Od roku 2021 patrí do svetového dedičstva.','2. – 4. storočie'],
  vch:['Kostol Najsvätejšej Trojice','Barokový kostol, pôvodne cintorínska kaplnka.','18. storočie'],
  vbar:['Hrob Dávida Barótiho Szabóa','Básnik a obnoviteľ maďarského jazyka žil vo Virte od roku 1799 až do smrti u svojho bývalého žiaka. Hrob je národnou kultúrnou pamiatkou; jeho presné miesto na cintoríne nepoznáme.'],
- vkas:['Pyberovský kaštieľ','Barokový kaštieľ zo začiatku 18. storočia. Z kúrií pri Žitave sa zachoval ako jediný.','18. storočie'],
+ vkas:['Pyberovský kaštieľ','Dvojvežovú kúriu postavili okolo roku 1720. Začiatkom 19. storočia pribudlo kolmé krídlo a kaštieľ získal pôdorys v tvare L. Trojuholníkový štít nad vstupom z nádvoria nesú štyri stĺpy.','18. storočie'],
  zbek:['Pamätník Žitavského mieru','Postavili ho na 400. výročie mieru z roku 1606. Tri ramená oceľového oblúka znamenajú obe bojujúce strany a sprostredkovateľa, šesť zvonov sú zvony mieru, polmesiac pripomína turecké časy.'],
  zpar:['Pamätník vylodenia','V marci 1945 sa tu vylodila sovietska dunajská flotila. Rok vzniku pamätníka nepoznáme.','po roku 1945'],
  rref:['Reformovaný kostol','Postavili ho v prvej polovici 17. storočia, v rokoch 1790 a 1925 ho prestavali.','17. storočie'],

@@ -61,7 +61,7 @@ si:{
  iert:['Römerkastell Iža','Hier stand ein steinernes Kastell von 172 × 172 Metern. Heute ist es ein Freilichtgelände: Zu sehen sind die Linie der Südmauer, die Grundmauern von Toren und Türmen, eine Baracke und ein Brunnen. Seit 2021 gehört es zum Welterbe.','2.–4. Jahrhundert'],
  vch:['Dreifaltigkeitskirche','Eine Barockkirche, ursprünglich Friedhofskapelle.','18. Jahrhundert'],
  vbar:['Grab von Dávid Baróti Szabó','Der Dichter und Erneuerer der ungarischen Sprache lebte von 1799 bis zu seinem Tod in Virt, bei einem früheren Schüler. Das Grab ist ein nationales Kulturdenkmal; wo es auf dem Friedhof genau liegt, wissen wir nicht.'],
- vkas:['Schloss Pyber','Ein Barockschlösschen vom Anfang des 18. Jahrhunderts. Von den Herrenhäusern an der Žitava blieb nur dieses erhalten.','18. Jahrhundert'],
+ vkas:['Schloss Pyber','Das Herrenhaus mit seinen beiden Ecktürmen entstand um 1720. Ein neuer Flügel gab ihm Anfang des 19. Jahrhunderts den L-förmigen Grundriss. Vier Säulen tragen den Dreiecksgiebel über dem Eingang im Hof.','18. Jahrhundert'],
  zbek:['Denkmal des Friedens von Zsitvatorok','Zum 400. Jahrestag des Friedens von 1606 errichtet. Die drei Arme des Stahlbogens stehen für die beiden Kriegsparteien und den Vermittler, die sechs Glocken sind Friedensglocken, der Halbmond erinnert an die Türkenzeit.'],
  zpar:['Landungsdenkmal','Im März 1945 landete hier die sowjetische Donauflottille. Das Jahr des Denkmals kennen wir nicht.','nach 1945'],
  rref:['Reformierte Kirche','In der ersten Hälfte des 17. Jahrhunderts gebaut, 1790 und 1925 umgebaut.','17. Jahrhundert'],

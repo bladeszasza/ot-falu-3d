@@ -483,7 +483,7 @@ A múzeum és a két kilátó alaprajzához a 2023-as légi felvételt használt
 |---|---|---|---|---|
 | Szentháromság-templom | 18. századi barokk temetőkápolna. A tornyot 1945 után építették hozzá. A modellben 1946-tól látható, az építés pontos évét nem ismerjük | OSM | 🟦 | [Virt község][virt_o], [Pamiatky na Slovensku](https://www.pamiatkynaslovensku.sk/virt-kostol-najsvatejsej-trojice) |
 | Baróti Szabó Dávid sírja | költő, nyelvújító, jezsuita (1739–1819); 1799-től haláláig Virten élt egykori tanítványánál. A sír nemzeti kulturális emlék | a temető; a sír helyét nem ismerjük | 🟦 | [Virt község][virt_o]. A faluban mellszobra is áll; a helyét és az évét nem találtuk. (A Köztérkép 19742-es lapja a székelyföldi Barót szobráról szól, nem a virtiről.) |
-| Pyber-kastély | 18. század eleje, barokk; a Zsitva-parti kúriák közül egyedül ez maradt meg | OSM | 🟦 | [Virt község][virt_o] |
+| Pyber-kastély | 1720 körül kéttornyú kúria. A 19. század elején csatlakozott hozzá a második szárny és a négyoszlopos udvari bejárat. Az idővonalon 1810 a bővítés becsült éve. A homlokzat színei, a nyílások kiosztása, az oszlopcsarnok méretei és a park fái közelítőek. | [OSM][virt_osm] | 🟦 | [Virt község][virt_o], [műemléki leírás és fotók][virt_kast], [ortofotó © GKÚ Bratislava, NLC][virt_ortho] |
 
 ### Zsitvatő
 
@@ -551,6 +551,9 @@ A múzeum és a két kilátó alaprajzához a 2023-as légi felvételt használt
 [iza_poz]: https://www.iza.sk/obec-2/pamiatky/pozoruhodnosti/
 [iza_kri]: https://www.iza.sk/obec-2/pamiatky/kamenne-krize-a-pamiatky/
 [virt_o]: https://www.obecvirt.sk/obec-kozseg/o-obci-rolunk/
+[virt_kast]: https://www.pamiatkynaslovensku.sk/virt
+[virt_osm]: https://www.openstreetmap.org/way/163975317
+[virt_ortho]: https://zbgisws.skgeodesy.sk/zbgis_ortofoto_wms/service.svc/get?service=WMS&request=GetCapabilities
 [rad_o]: https://www.radvannaddunajom.sk/obec/
 [pam_rad]: https://www.pamiatkynaslovensku.sk/radvan-nad-dunajom-kostol-panny-marie
 [vets_rad]: https://www.vets.cz/vpm/mista/obec/3478-radvan-nad-dunajom/

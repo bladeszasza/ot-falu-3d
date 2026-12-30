@@ -61,7 +61,7 @@ si:{
  iert:['Romeins fort van Iža','Hier stond een stenen fort van 172 × 172 meter. Nu is het een openluchtterrein: je ziet de lijn van de zuidmuur, de funderingen van poorten en torens, een barak en een put. Sinds 2021 hoort het bij het Werelderfgoed.','2e–4e eeuw'],
  vch:['Heilige-Drievuldigheidskerk','Een barokke kerk die begon als kapel van de begraafplaats.','18e eeuw'],
  vbar:['Graf van Dávid Baróti Szabó','De dichter en vernieuwer van de Hongaarse taal woonde van 1799 tot zijn dood in Virt, bij een oud-leerling. Zijn graf is een nationaal cultuurmonument; de precieze plek op de begraafplaats kennen we niet.'],
- vkas:['Landhuis Pyber','Een barok landhuis van het begin van de 18e eeuw. Van de landhuizen langs de Žitava is alleen dit nog over.','18e eeuw'],
+ vkas:['Landhuis Pyber','Het landhuis met twee hoektorens werd rond 1720 gebouwd. Een nieuwe vleugel gaf het huis begin 19e eeuw zijn L-vorm. Vier zuilen dragen het driehoekige fronton boven de ingang aan de binnenplaats.','18e eeuw'],
  zbek:['Monument voor de Vrede van Zsitvatorok','Opgericht bij de 400e verjaardag van de vrede van 1606. De drie armen van de stalen boog staan voor de twee strijdende partijen en de bemiddelaar, de zes klokken zijn vredesklokken en de halve maan herinnert aan de Turkse tijd.'],
  zpar:['Landingsmonument','In maart 1945 landde hier de Donauflottielje van de Sovjet-Unie. Het jaar van het monument kennen we niet.','na 1945'],
  rref:['Gereformeerde kerk','Gebouwd in de eerste helft van de 17e eeuw, verbouwd in 1790 en 1925.','17e eeuw'],

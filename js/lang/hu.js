@@ -61,7 +61,7 @@ si:{
  iert:['Izsai római erőd','172 × 172 méteres kőerőd állt itt. Ma szabadtéri bemutató: látszik a déli fal vonala, a kapuk és a tornyok alapja, egy barakk és egy kút. 2021 óta a világörökség része.','2–4. század'],
  vch:['Szentháromság-templom','Barokk templom, eredetileg temetőkápolna volt.','18. század'],
  vbar:['Baróti Szabó Dávid sírja','A költő és nyelvújító 1799-től haláláig Virten élt egy egykori tanítványánál. A sírja nemzeti kulturális emlék; a temetőn belüli pontos helyét nem ismerjük.'],
- vkas:['Pyber-kastély','A 18. század elején épült, barokk stílusban. A Zsitva-parti kúriák közül egyedül ez maradt meg.','18. század'],
+ vkas:['Pyber-kastély','A kéttornyú kúria 1720 körül épült. A 19. század elején új szárnnyal bővült, így kapta mai L alakját. Az udvari bejárat háromszögű oromzatát négy oszlop tartja.','18. század'],
  zbek:['A zsitvatoroki béke emlékműve','Az 1606-os béke 400. évfordulójára állították. Az acélív három ága a két hadviselő felet és a közvetítőt jelenti, hat harangja a béke harangja, a félhold a török időkre emlékeztet.'],
  zpar:['Partraszállási emlékmű','1945 márciusában itt szállt partra a szovjet dunai flottilla. Az emlékmű évét nem ismerjük.','1945 után'],
  rref:['Református templom','A 17. század első felében épült, 1790-ben és 1925-ben átépítették.','17. század'],
