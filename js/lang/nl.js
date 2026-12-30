@@ -42,7 +42,7 @@ si:{
  rpost:["Gedenkpaal voor het vriendschapsfeest","De bewerkte houten paal staat op een ronde stenen voet."],
  rbar:["Gedenkpaal voor Dávid Baróti Szabó","Szilveszter Sidó maakte het houtsnijwerk. De bronnen geven twee verschillende jaartallen.","1989 / 1999"],
  r1918:["Monument voor de Eerste Wereldoorlog","Op het kruis bij de kerkhofkapel staan de namen van de plaatselijke slachtoffers.","Zonder datum"],
- pstone:["Monument voor de dijkbreuk","Twee stenen herinneren aan de dijkbreuk op 15 juni 1965. De plek is bij benadering aangegeven."],
+ pstone:["Monument voor de dijkbreuk","Twee stenen aan de noordkant van weg 63 herinneren aan de dijkbreuk van 15 juni 1965."],
  p1918:["Herdenkingskruis voor de Eerste Wereldoorlog","Aan de noordoostrand van de begraafplaats leidt een kort pad naar het in 2018 onthulde kruis."],
  psouth:["Zuidelijkste punt van Slowakije","Een foto uit 2024 toont de rode paal op de oever van de Donau.","Zonder datum"],
  photel:["Wellness Hotel Patince","Het hotel en zijn zwembaden op het terrein van de thermen.","Zonder datum"],

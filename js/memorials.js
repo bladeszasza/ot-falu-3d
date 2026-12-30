@@ -196,23 +196,44 @@ function spring(B){
   });
 }
 function stonePair(B){
-  slab(B,light,0,-.68,0,2.52,.83,1.14);
-  for(const s of [-1,1]){
-    const x=s*.48,h=s<0?2.45:1.97;
-    B.t(s<0?[.91,.73,.51]:gray,()=>{
-      const p=[[-.46,.15],[-.42,h-.26],[s<0?-.3:-.39,h],[.36,h-.34],[.49,.15]];
-      for(const q of [-1,1])for(let i=1;i<4;i++){
-        const a=[0,i,i+1].map(j=>[x+p[j][0],p[j][1],q*.26]);
-        if(q<0)a.reverse();
-        B.tri('stone',...a,[[0,0],[0,h],[1,h]]);
-      }
-      for(let i=1;i<p.length;i++){
-        const [u,v]=p[i-1],[a,b]=p[i];
-        B.quad('stone',[x+u,v,-.26],[x+u,v,.26],[x+a,b,.26],[x+a,b,-.26],[[0,0],[.5,0],[.5,1.1],[0,1.1]]);
-      }
-    });
-    if(s<0)sorok(B,-.81,-.15,1.39,1.92,.264,3,rust);
-  }
+  // A község fotóján két különböző színű, egymás felé dőlő hasáb áll közös lapon.
+  slab(B,[.76,.71,.62],0,-.54,0,2.16,.63,.92,'render',.019);
+  const rock=(p,x,y,t,d)=>{
+    const rim=p.map(([u,v],i)=>[u+(x-u)*(.062+.023*sin(i*3)),v+(y-v)*.037,d]);
+    const edge=(i,s)=>[...p[i],s*(d-.042-.033*(1+sin(i*4)))];
+    const tri=(a,b,c)=>B.tri('render',a,b,c,[a,b,c].map(([u,v])=>[u*2,v*2]));
+    const uv=[[0,0],[0,1.3],[.51,1.3],[.51,0]];
+    for(let i=0;i<p.length;i++){
+      const j=(i+1)%p.length;
+      B.t(t,()=>{
+        tri([x,y,d],rim[j],rim[i]);
+        tri([x,y,-d],edge(i,-1),edge(j,-1));
+        B.quad('render',rim[i],rim[j],edge(j,1),edge(i,1),uv);
+        B.quad('render',edge(i,1),edge(j,1),edge(j,-1),edge(i,-1),uv);
+      });
+    }
+  };
+  rock([[-.86,.075],[-.89,.71],[-.83,1.56],[-.86,1.84],[-.83,2.36],[-.71,2.49],
+    [-.72,2.61],[-.4,2.62],[.045,2.27],[-.075,.075]],-.44,1.34,[.85,.64,.423],.255);
+  rock([[-.027,.075],[.07,2.02],[.18,1.94],[.56,1.58],[.62,1.19],[.82,.94],
+    [.79,.81],[.84,.32],[.80,.075]],.34,.91,[.66,.645,.588],.231);
+  // Az egyszerű vonalbetűk közelről is olvashatók, külön betűkészlet nélkül.
+  const strokes={
+    P:['60253'],A:['618','35'],T:['02','17'],I:['02','17','68'],N:['6028'],C:['2068'],E:['2068','34'],
+    1:['317','68'],9:['82035'],6:['2036853'],5:['203586']
+  };
+  const lettering=(word,y,step,h)=>{
+    const pos=(i,k)=>{
+      const x=(i-(word.length-1)/2+(k%3-1)*.34)*step;
+      return [-.411+x,y+(1-Math.floor(k/3))*h-.16*x,.258];
+    };
+    B.t([.243,.151,.078],()=>[...word].forEach((ch,i)=>{
+      for(const path of strokes[ch])for(let n=1;n<path.length;n++)
+        B.beam('plain',pos(i,path[n-1]),pos(i,path[n]),.012);
+    }));
+  };
+  lettering('PATINCE',1.976,.095,.07);
+  lettering('1965',1.63,.085,.057);
 }
 function warCross(B,black){
   const c=black?[.084,.078,.073]:pink;

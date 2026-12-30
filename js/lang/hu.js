@@ -42,7 +42,7 @@ si:{
  rpost:["A Hídverő Napok kopjafája","A rendezvény emlékére állított faragott oszlop egy kerek kőtalapzaton áll."],
  rbar:["Baróti Szabó Dávid emlékkopjafája","Sidó Szilveszter faragta. Az állítás évére két különböző adat maradt fenn.","1989 / 1999"],
  r1918:["Az első világháború áldozatainak emlékműve","A temetőben, a kápolna közelében álló kereszten a radványi áldozatok nevei olvashatók.","Évszám nélkül"],
- pstone:["Emlékkő a gátszakadásnál","A két kő az 1965. június 15-i gátszakadásra emlékeztet. A töltésen belüli helye becslés."],
+ pstone:["A gátszakadás emlékköve","A 63-as főút északi oldalán álló két kő az 1965. június 15-i gátszakadásra emlékeztet."],
  p1918:["Az első világháború hőseinek keresztje","A temető északkeleti szélén rövid járda vezet a 2018-ban felavatott kereszthez."],
  psouth:["Szlovákia legdélibb pontjának jelzése","A Duna partján vörös oszlop jelzi a déli határpont környékét. A jelölést 2024-ben fényképezték.","Évszám nélkül"],
  photel:["Wellness Hotel Patince","A fürdőtelep szállodája és a hozzá kapcsolódó medencék.","Évszám nélkül"],

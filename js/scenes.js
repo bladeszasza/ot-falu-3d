@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {Builder} from './builder.js';
 import {ground,DIKE,BREACH,dikeAt,shoreZ,GA} from './land.js';
-import {SPOTS,HOLD,shore,base as terrainBase} from './geo.js';
+import {SPOTS,HOLD,shore} from './geo.js';
 import {Folk,prep} from './folk.js';
 import {trees,scatter,billboards} from './plants.js';
 import {puffs,birds,rapids} from './fx.js';
@@ -367,7 +367,7 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
     m.geometry.getAttribute('aT').setX(0,s-2.61);
   };
   for(const {k,x,z,start,ry} of SIGHTS)if(start){
-    const dy=k==='pstone'?terrainBase(...dikeAt(x))+3.4-ground(x,z):k==='zferry'?.05-ground(x,z)
+    const dy=k==='pstone'?pedestalLift(x,z,ry,1.08,.46,.46):k==='zferry'?.05-ground(x,z)
       :k==='p1918'?pedestalLift(x,z,ry,1.91,1.83,1.83):0;
     opened(B=>B.with({w:0},()=>B.at(0,dy,0,0,()=>models[k](B))),x,z,ry,start,1000,7);
   }

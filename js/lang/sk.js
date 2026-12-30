@@ -42,7 +42,7 @@ si:{
  rpost:["Stĺp Dní mostu priateľstva","Vyrezávaný drevený stĺp stojí na okrúhlom kamennom podstavci."],
  rbar:["Pamätný stĺp Dávida Barótiho Szabóa","Vyrezal ho Szilveszter Sidó. Pramene uvádzajú dva rôzne roky osadenia.","1989 / 1999"],
  r1918:["Pamätník obetiam prvej svetovej vojny","Na kríži pri kaplnke na cintoríne sú mená miestnych obetí.","Bez dátumu"],
- pstone:["Pamätník pretrhnutia hrádze","Dva kamene pripomínajú pretrhnutie hrádze 15. júna 1965. Poloha je približná."],
+ pstone:["Pamätník pretrhnutia hrádze","Dva kamene na severnej strane cesty I/63 pripomínajú pretrhnutie hrádze 15. júna 1965."],
  p1918:["Kríž padlým v prvej svetovej vojne","Na severovýchodnom okraji cintorína vedie ku krížu odhalenému v roku 2018 krátky chodník."],
  psouth:["Značka najjužnejšieho bodu Slovenska","Červený stĺp na brehu Dunaja zachytáva fotografia z roku 2024.","Bez dátumu"],
  photel:["Wellness Hotel Patince","Hotel a jeho bazény v areáli termálneho kúpaliska.","Bez dátumu"],

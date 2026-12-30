@@ -117,7 +117,7 @@ export const SIGHTS=[
  memorial('rpost','rad',6549.4,-253.1,4.5,'monument','2006',[11.6,154,10,1.13],'sz_hid'),
  memorial('rbar','rad',6220,-124,4.5,'monument','',[11,161,10,1.24],'sz_rbar kt_rbar',1999),
  memorial('r1918','rad',6687,-392,6,'cross','',[14.4,164,10,1.71],'vets_rad',2013),
- memorial('pstone','pat',2456,601.7,7.14,'flood','1965',[11.8,12,10,4.06],'op_pam_hu op_pam',1966,3.38),
+ memorial('pstone','pat',2161.8,463.4,3.55,'flood','1965',[7.9,166,7,.51],'op_pam_hu op_pam',1966,.10),
  memorial('p1918','pat',129.9,425.5,6.1,'cross','2018',[14,244,12,1.54],'op_pam_hu dun18',2018,-1.397),
  memorial('psouth','pat',144,1284,5.9,'monument','',[14.6,22,10,1.62],'pt_south',2024,3.1),
  si('photel','pat',1512,-236,14,'bath','','l',[142,190,24,4],'spa_pat'),

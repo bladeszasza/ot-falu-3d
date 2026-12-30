@@ -42,7 +42,7 @@ si:{
  rpost:["Friendship festival memorial","A carved post on a circular stone base commemorates the festival."],
  rbar:["Memorial to Dávid Baróti Szabó","Szilveszter Sidó carved the post. Sources give two different dates for its installation.","1989 / 1999"],
  r1918:["First World War memorial","The cross near the cemetery chapel bears the names of villagers who died in the war.","Undated"],
- pstone:["Dike breach memorial","Two stones mark the breach of 15 June 1965. The position on the dike is approximate."],
+ pstone:["Dike breach memorial","Two stones on the north side of Route 63 commemorate the breach of 15 June 1965."],
  p1918:["First World War memorial cross","A short path on the northeast edge of the cemetery leads to the cross unveiled in 2018."],
  psouth:["Southernmost point of Slovakia","A 2024 photograph shows this red marker on the Danube bank.","Undated"],
  photel:["Wellness Hotel Patince","The hotel and its pools in the thermal spa complex.","Undated"],

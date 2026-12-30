@@ -42,7 +42,7 @@ si:{
  rpost:["Cippo della festa dell’amicizia","Un palo di legno intagliato poggia su una base circolare in pietra."],
  rbar:["Cippo di Dávid Baróti Szabó","Lo scolpì Szilveszter Sidó. Le fonti indicano due anni diversi per la posa.","1989 / 1999"],
  r1918:["Monumento alla prima guerra mondiale","La croce vicino alla cappella del cimitero reca i nomi delle vittime locali.","Senza data"],
- pstone:["Memoriale della rotta dell’argine","Due pietre ricordano il cedimento del 15 giugno 1965. La posizione è indicativa."],
+ pstone:["Memoriale della rotta dell’argine","Due pietre sul lato nord della strada 63 ricordano la rotta dell’argine del 15 giugno 1965."],
  p1918:["Croce ai caduti della prima guerra mondiale","Un vialetto sul margine nordorientale del cimitero conduce alla croce inaugurata nel 2018."],
  psouth:["Punto più a sud della Slovacchia","Una foto del 2024 mostra il palo rosso sulla riva del Danubio.","Senza data"],
  photel:["Wellness Hotel Patince","L’albergo e le sue piscine nel complesso termale.","Senza data"],

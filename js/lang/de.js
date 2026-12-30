@@ -42,7 +42,7 @@ si:{
  rpost:["Gedenkpfahl zum Freundschaftsfest","Der geschnitzte Holzpfahl steht auf einem runden Steinsockel."],
  rbar:["Gedenkpfahl für Dávid Baróti Szabó","Szilveszter Sidó schnitzte den Pfahl. Die Quellen nennen zwei verschiedene Jahre.","1989 / 1999"],
  r1918:["Denkmal des Ersten Weltkriegs","Das Kreuz an der Friedhofskapelle trägt die Namen der örtlichen Kriegsopfer.","Undatiert"],
- pstone:["Denkmal am Deichbruch","Zwei Steine erinnern an den Deichbruch vom 15. Juni 1965. Die Lage ist geschätzt."],
+ pstone:["Denkmal für den Deichbruch","Zwei Steine auf der Nordseite der Straße 63 erinnern an den Deichbruch vom 15. Juni 1965."],
  p1918:["Gedenkkreuz für die Gefallenen des Ersten Weltkriegs","Am Nordostrand des Friedhofs führt ein kurzer Weg zu dem 2018 eingeweihten Kreuz."],
  psouth:["Südlichster Punkt der Slowakei","Ein Foto von 2024 zeigt den roten Pfahl am Donauufer.","Undatiert"],
  photel:["Wellness Hotel Patince","Das Hotel und seine Becken im Thermalbad.","Undatiert"],
