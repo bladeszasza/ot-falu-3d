@@ -59,6 +59,8 @@ export const LOST=[
 // miből épült: [kezdet, vég, anyag, honnan tudjuk (f feltárt, i írott, j jellemző, r rekonstrukció)]
 export const MATS=[['pit',1000,1250,'f'],['daub',1250,1700,'j'],['mud',1700,1965,'j'],['brick',1900,2026,'j'],['block',1965,2026,'r']];
 export const REF={
+  pt_south:["Jozef Kotulič – Patince, 2024","https://commons.wikimedia.org/wiki/File%3ANajju%C5%BEnej%C5%A1%C3%AD_bod_Slovenska%2C_Patince_24_Slovakia_3.jpg"],
+  dun18:["Dunatáj, 2018/36, 2.","https://dunataj.sk/wp-content/uploads/2021/02/36_2018.pdf#page=2"],
   kt_ihos:["Köztérkép – Izsa, 1914–1920","https://www.kozterkep.hu/35349/az-elso-vilaghaboruban-elesettek-emlekmuve"],
   vd_ihos:["Visit Danube – Izsa","https://visitdanube.eu/hu/latvanyossag/az-i-vilaghaboru-aldozatainak-emlekmuve-2/"],
   vets_iza:["vets.cz – Iža","https://www.vets.cz/vpm/mista/obec/4451-iza/"],
@@ -109,6 +111,10 @@ const si=(k,v,x,z,h,i,y,o,c,s)=>({k,v,x,z,h,i,y,o,c,s:s.split(' ')});
 const memorial=(k,v,x,z,h,i,y,c,s,start=Number(y),ry=0)=>({...si(k,v,x,z,h,i,y,'k',c,s),start,ry});
 export const TOUR_ORDER=['iza','pat','virt','zit','rad'];
 export const SIGHTS=[
+ memorial('pstone','pat',2456,601.7,7.14,'flood','1965',[11.8,12,10,4.06],'op_pam_hu op_pam',1966,3.38),
+ memorial('p1918','pat',92,451,6.1,'cross','2018',[14.4,194,12,1.59],'op_pam_hu dun18'),
+ memorial('psouth','pat',144,1284,5.9,'monument','',[14.6,22,10,1.62],'pt_south',2024,3.1),
+ si('photel','pat',1512,-236,14,'bath','','l',[142,190,24,4],'spa_pat'),
  memorial('iwest','iza',-6054.5,-1238,5.6,'cross','1903',[13,175,10,1.51],'iza_kri'),
  memorial('ihos','iza',-4619,-563,5.9,'monument','',[14.4,102,12,1.67],'kt_ihos vd_ihos',1930,1.46),
  memorial('iwar','iza',-4496,-837,3.54,'monument','1995',[9.6,163,10,.7],'sz_iwar vets_iza'),
@@ -132,7 +138,7 @@ export const SIGHTS=[
  memorial('vbig','virt',2245,-859,4.6,'cross','',[11,191,8,1.3],'virt_o',2021),
  si('pbar','pat',219,824,4.4,'grotto','1933','l',[11,188,7,.55],'op_pam_hu op_hist vd_lurd szka_pat bern'),
  si('pch','pat',684.8,715.5,9.6,'church','','o',[23,145,11,2.4],'op_pam_hu op_hist patnote aps_pat'),
- si('pkf','pat',680.4,722.6,4.4,'cross','1996','k',[10,170,6,1],'op_hist'),
+ si('pkf','pat',680.4,722.6,4.4,'cross','1996','k',[26,179,21,2.1],'op_hist'),
  si('phos','pat',192.6,823.1,4.9,'statue','1940','l',[9,168,7,1.3],'op_hist_hu'),
  si('parv','pat',189.5,783.9,2.9,'flood','','l',[11,200,10,.2],'op_hist vd_pov'),
  si('pgat','pat',172,853,3,'wall','1901','l',[42,205,12],'op_hist'),

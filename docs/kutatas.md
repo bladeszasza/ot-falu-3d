@@ -438,15 +438,17 @@ Az oldalon mind a 29 látnivalónak saját lapja van. Ezeket a falu lapján a �
 | Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
 |---|---|---|---|---|
 | Szent Vendel-templom | Középkori eredetű; szakaszai az 5. és 7. fejezetben. Szent Vendel a pásztorok és az állattartók védőszentje | OSM | 🟦 | [műemlékek][op_pam_hu], [Pat község][op_hist], [Apsida, 2026](https://vvvw.apsida.sk/c/14207/patince) |
-| Fakereszt a templom mellett | 1996-ban hozták ide a Mákosok nevű határrészről; az itteni régebbi keresztet az árvíz tönkretette. **Néhány éve kikorhadt, ma már nem áll** (helyi lakos közlése, 2026); a képen meghagytuk, a lapja megírja | a templom mellett | 🟦 | [Pat község][op_hist], helyi közlés |
+| Fakereszt a templom mellett | 1996-ban hozták ide a Mákosok nevű határrészről; az itteni régebbi keresztet az árvíz tönkretette. **Néhány éve kikorhadt, ma már nem áll** (helyi lakos közlése, 2026); a mai kép a helyét mutatja. A modellen az eltűnése 2023-ra becsült | a templom mellett | 🟦 | [Pat község][op_hist], helyi közlés |
 | **Lourdes-i barlang** | **1933**, terméskőből, a volt iskola előtt. **Hogy miért építették, egyik forrásban sem találtuk.** | légi fotó és két fénykép alapján, kb. 10 m-re pontos | 🟦 | lásd a táblázat alatt |
-| Hősök emlékműve | 1940, a két világháború pati áldozatainak nevével. 1914–18: 56 bevonult férfiból 17, a második háborúban 14 pati halt meg. A táblát 1945 után egészítették ki. Az oszlopon turulmadár | légi fotó | 🟦 | [Pat község][op_hist_hu]. 2018-ban külön első világháborús emlékmű is készült ([visitdanube.eu][vd_ww1]); annak a helyét nem ismerjük |
+| Hősök emlékműve | 1940, a két világháború pati áldozatainak nevével. 1914–18: 56 bevonult férfiból 17, a második háborúban 14 pati halt meg. A táblát 1945 után egészítették ki. Az oszlopon turulmadár | légi fotó | 🟦 | [Pat község][op_hist_hu]. 2018-ban külön első világháborús emlékmű is készült ([visitdanube.eu][vd_ww1]); [Dunatáj, 2018, 2. o.](https://dunataj.sk/wp-content/uploads/2021/02/36_2018.pdf#page=2) szintén beszámol az avatásról. Az új temetőnél ábrázolt hely feltételezés |
 | Árvízi emlékmű az iskolaparkban | Az 1965-ös árvíz után; betonlapokon a Duna hullámai és egy virág, a hátoldalon a segítő járások: Senica, Hodonín, Praha-východ | légi fotó, a park hátsó része | 🟦 | [Pat község][op_hist], [visitdanube.eu][vd_pov]. Az évét nem írják. A magyar nyelvű oldal „Szenc járást" ír, de a szlovák szöveg és a pati utcanevek (Senická, Hodonínska, Pražská) szerint Senica a helyes |
-| Emlékkő a gátszakadásnál | két álló kő, „PATINCE" felirattal és 1965 júniusának dátumával; „ott áll, ahol Pathon átszakadt a gát" | nincs | 🟦 | [műemlékek][op_pam_hu] |
+| Emlékkő a gátszakadásnál | két álló kő, „PATINCE" felirattal és 1965 júniusának dátumával; „ott áll, ahol Pathon átszakadt a gát" | a modell töltésén, becsült | 🟦 | [műemlékek][op_pam_hu] |
 | Kereszt a főútnál (Mákosok) | 1996, műkő, öntöttvas korpusszal; a templom mellé vitt fakereszt helyén | OSM | 🟦 | [Pat község][op_hist] |
 | Korlátos kőgát | 1901, a Duna szabályozásakor épült | légi fotó, a volt iskola előtt, a töltésen | 🟦 | [Pat község][op_hist] („a mai óvoda mellett") |
 | Gőzszivattyú-telep | 1897, a vidék víztelenítésére | OSM | 🟦 | [Pat község][op_hist], [a telep és a kémény fényképei](https://www.planetslovakia.sk/pamiatky/precerpavacia-stanica-patince) |
 | Termálfürdő | 1958-ban új kutat fúrtak, utána épült ki a fürdő. Az 1965-ös árvíz elöntötte | légi fotó | 🟦 | [Pat község][op_hist], [a fürdő mai képei](https://wellnesspatince.sk/thermal-park/) |
+
+A fürdő szállodája külön jelölést kapott. A déli határpont vörös jelét [Jozef Kotulič 2024-es fényképe](https://commons.wikimedia.org/wiki/File%3ANajju%C5%BEnej%C5%A1%C3%AD_bod_Slovenska%2C_Patince_24_Slovakia_3.jpg) alapján rajzoltuk meg. A térképen a jel helye a fényképezés közelében, az egyszerűsített partvonalhoz igazítva látszik.
 
 **A pati Lourdes-i barlangról, forrásonként:**
 

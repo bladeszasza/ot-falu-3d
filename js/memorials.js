@@ -217,7 +217,47 @@ function spring(B){
     B.ball('plain',0,1.09,.55,.1);
   });
 }
+function stonePair(B){
+  slab(B,light,0,-.68,0,2.52,.83,1.14);
+  for(const s of [-1,1]){
+    const x=s*.48,h=s<0?2.45:1.97;
+    B.t(s<0?[.91,.73,.51]:gray,()=>{
+      const p=[[-.46,.15],[-.42,h-.26],[s<0?-.3:-.39,h],[.36,h-.34],[.49,.15]];
+      for(const q of [-1,1])for(let i=1;i<4;i++){
+        const a=[0,i,i+1].map(j=>[x+p[j][0],p[j][1],q*.26]);
+        if(q<0)a.reverse();
+        B.tri('stone',...a,[[0,0],[0,h],[1,h]]);
+      }
+      for(let i=1;i<p.length;i++){
+        const [u,v]=p[i-1],[a,b]=p[i];
+        B.quad('stone',[x+u,v,-.26],[x+u,v,.26],[x+a,b,.26],[x+a,b,-.26],[[0,0],[.5,0],[.5,1.1],[0,1.1]]);
+      }
+    });
+    if(s<0)sorok(B,-.81,-.15,1.39,1.92,.264,3,rust);
+  }
+}
+function warCross(B,black){
+  const c=black?[.084,.078,.073]:pink;
+  lep(B,'render',1.31,1.16,2,.19,.33,c);
+  slab(B,c,0,.38,0,1.12,.42,.83);
+  slab(B,c,0,.8,0,.88,1.26,.68);
+  slab(B,c,0,2.06,0,1.11,.14,.86);
+  sorok(B,-.37,.37,.87,1.98,.342,15,black?light:ink);
+  kk(B,'render',2.2,2.6,.24,.17,.85,c);
+  korpusz(B,3.98,.17,1.35,black?[.87,.88,.92]:bronze);
+  flowers(B,.62,.48,.38);
+}
+function marker(B){
+  const red=[.5,.052,.04];
+  slab(B,gray,0,-1,0,1.09,1.13,.97);
+  for(const s of [-1,1]){
+    B.t(red,()=>B.beam('plain',[s*.167,.12,0],[s*.037,4.35,0],.115,.26));
+    for(let i=0;i<15;i++)slab(B,light,s*(.16-i*.004),.46+i*.106,.137,.055,.012,.008,'plain',0);
+  }
+  slab(B,red,0,4.31,0,.2,.17,.28,'plain');
+}
 export const models={
+  pstone:stonePair,p1918:B=>warCross(B,true),psouth:marker,
   icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,inadai:B=>grave(B,'pink'),iniche:B=>mary(B,true),
   igate:gate,i1848:B=>post(B,'dark'),ihidfa:B=>post(B,'poem'),ikut:spring,imaria: B=>mary(B),
   vbar:poet,vbust:bust,vben:B=>grave(B,'pink'),vpair:B=>grave(B,'pair'),vcrypt:crypt,

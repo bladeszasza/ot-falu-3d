@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import {Builder} from './builder.js';
 import {ground,DIKE,BREACH,dikeAt,shoreZ,GA} from './land.js';
-import {SPOTS,HOLD,shore} from './geo.js';
+import {SPOTS,HOLD,shore,base as terrainBase} from './geo.js';
 import {Folk,prep} from './folk.js';
 import {trees,scatter,billboards} from './plants.js';
 import {puffs,birds,rapids} from './fx.js';
@@ -335,7 +335,10 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
   // pati gőzszivattyú-telep, 1897
   a(szivattyu,2818,284,-.89,1897,9999,'pit','#ffffff');
   // Pat: Lourdes-i barlang, emlékművek, keresztek, kőgát
-  e(E.barlang,219,824,0,1933,900);e(E.turul,192.6,823.1,0,1940,900);e(E.arvizpat,189.5,783.9,0,1970);e(E.fakereszt,680.4,722.6,.3,1996);e(E.utkereszt,991,574,.06,1996);
+  e(E.barlang,219,824,0,1933,900);e(E.turul,192.6,823.1,0,1940,900);e(E.arvizpat,189.5,783.9,0,1970);
+  // Helyi közlés szerint már elkorhadt. Az eltűnés éve becslés.
+  e(E.fakereszt,680.4,722.6,.3,1996).userData.s[4]=toS(2023);
+  e(E.utkereszt,991,574,.06,1996);
   {const x=172,z=853,y0=ground(x,z)-.05;e(B=>E.kogat(B,[[-42,3],[-20,1.4],[2,-.4],[22,-2],[42,-3.5]],(u,v)=>ground(x+u,z+v)-y0),x,z,0,1901,1100,3)}
   // Izsa: szobor, árvízi emlékmű, keresztek, temetőkápolna, kőhíd. A kápolna, a szobor és a híd évét nem ismerjük, a kezdetük saját választás
   e(E.nepomuk,-4644,-577,-2.75,1850);e(E.arviziza,-5023,-705,-1.57,1995,1000);e(E.kereszt50,-4038,-282,-.555,1950);e(E.kapolna,-4489.7,-852.3,-1.76,1900,1500,8);e(E.nagykereszt,-4490.4,-844.3,-.19,1788);e(E.hid,-3222,274,.35,1800,1200,4);
@@ -347,7 +350,8 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
     m.geometry.getAttribute('aT').setX(0,s-2.61);
   };
   for(const {k,x,z,start,ry} of SIGHTS)if(start){
-    opened(B=>B.with({w:0},()=>models[k](B)),x,z,ry,start,1000,7);
+    const dy=k==='pstone'?terrainBase(...dikeAt(x))+3.4-ground(x,z):0;
+    opened(B=>B.with({w:0},()=>B.at(0,dy,0,0,()=>models[k](B))),x,z,ry,start,1000,7);
   }
   opened(museum,-4829.4,-444.9,-.35,2013,3800,14);
   opened(workshops,-4816.4,-483.5,-.33,2021,3800,9);
