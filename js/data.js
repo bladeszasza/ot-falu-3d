@@ -81,6 +81,7 @@ export const REF={
   iza_muz:['Obec Iža · Kelemantia','https://www.iza.sk/obec-2/institucie/rimske-a-narodopisne-muzeum-kelemantia/'],
   iza_tor:['Denník N · Rímska strážna veža v Iži, 2025','https://hiking.dennikn.sk/ga/74300/rimska_strazna_veza_v_izi.html'],
   iza_kos:['Obec Iža: kostoly','https://www.iza.sk/obec-2/pamiatky/kostoly/'],iza_poz:['Obec Iža: pozoruhodnosti','https://www.iza.sk/obec-2/pamiatky/pozoruhodnosti/'],iza_kri:['Obec Iža: kamenné kríže a pamiatky','https://www.iza.sk/obec-2/pamiatky/kamenne-krize-a-pamiatky/'],szka_iza:['Szakrális Kisemlék Archívum: Izsa','https://szka.adatbank.sk/?site_section=sacralarchive&searchsettl=Izsa%20%5BI%C5%BEa%5D'],vd_muz:['visitdanube.eu: Rímske a národopisné múzeum, Iža','https://visitdanube.eu/zaujimavost/rimske-a-narodopisne-muzeum-kelemantia/'],sav_kel:['SAV: Roman Fort in Iža, Monument','https://archeol.sav.sk/kelemantia/pamiatkakelen.htm'],whc:['UNESCO: Danube Limes (Western Segment)','https://whc.unesco.org/en/list/1608'],
+  virt_kast:['Pamiatky na Slovensku – Virt','https://www.pamiatkynaslovensku.sk/virt'],
   virt_o:['Obec Virt: o obci','https://www.obecvirt.sk/obec-kozseg/o-obci-rolunk/'],rad_o:['Obec Radvaň nad Dunajom','https://www.radvannaddunajom.sk/obec/'],vets_rad:['vets.cz: Radvaň nad Dunajom','https://www.vets.cz/vpm/mista/obec/3478-radvan-nad-dunajom/'],kt_beke:['Köztérkép: Zsitvatoroki békekötés emlékműve','https://www.kozterkep.hu/22544/zsitvatoroki-bekekotes-emlekmuve'],
   patnote:['A pati templom, kutatási jegyzet','https://github.com/bladeszasza/patince-3d/blob/main/docs/kutatas.md']};
 // Látnivalók ma. k: kulcs, a szövege si.<k> a js/lang mappában; v: falu; x,z: hely; h: a jel magassága; i: ikon; y: kiírt év (ha üres, a szöveg adja meg);
@@ -109,7 +110,7 @@ export const SIGHTS=[
  si('iert','iza',-6667,93,8,'fort','','o',[235,196,24],'sav_kel ldl whc'),
  si('vch','virt',2255.65,-868.7,19,'church','','o',[44,184,13,5.8],'virt_o v_kos'),
  si('vbar','virt',2245,-885,6,'grave','1819','k',[70,150,24],'virt_o'),
- si('vkas','virt',2411,-649,11,'manor','','o',[52,205,15,2],'virt_o'),
+ si('vkas','virt',2407.4,-655.5,11,'manor','','o',[73,81,18,3],'virt_o virt_kast'),
  si('zbek','zit',3838.2,80.4,7.4,'peace','2006','o',[18,202,9,1.35],'kt_beke hu_beke'),
  si('zpar','zit',4226,90,7.4,'monument','','o',[24,340,13,.6],'rad_o vets_rad'),
  si('rref','rad',6164.75,-127.3,21,'church','','o',[51,281,14,6.7],'rad_o bk7'),

@@ -7,7 +7,8 @@ import {SPOTS,HOLD,shore} from './geo.js';
 import {Folk,prep} from './folk.js';
 import {trees,scatter,billboards} from './plants.js';
 import {puffs,birds,rapids} from './fx.js';
-import {TYPES,roof,walls,door,win,side,church,manor,single,CH} from './houses.js';
+import {TYPES,roof,walls,door,win,side,church,single,CH} from './houses.js';
+import {pyber} from './pyber.js';
 import * as E from './sights.js';
 import {thermalPark} from './pat-spa.js';
 import {hotel,park,HOTEL,PARK} from './pat-hotel.js';
@@ -323,7 +324,12 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
   // a pati templom: kváderkövekből, romként is állt. Mai mérete és iránya a térképről: a szentély kelet-északkeletre néz
   const pat=o=>B=>church(B,{L:7.1,W:5.5,h:4.85,r:3.2,tw:0,wall:'ash',wn:2,ww:.3,sd:1,base:0,wt:[1,.98,.92],...o}),[px,pz]=CH.pat,pq=.3;a(pat({rf:'shingle',rt:[.8,.78,.74]}),px,pz,pq,1130,1532,'fire','#ffffff');a(pat({ruin:1}),px,pz,pq,1532.4,1724,'pit','#e6ddcc');a(pat({wall:'plaster',rf:'tile',ww:.7}),px,pz,pq,1725,1905,'pit','#f3efe4');a(pat({wall:'plaster',rf:'tile',ww:.7,tur:1,wt:[1,.86,.52]}),px,pz,pq,1905,2017,'pit','#f3e2b4');a(B=>E.cs(B,5,()=>vendel(B)),px,pz,pq,2017,9999,'pit','#ffffff');
   a(B=>church(B,{L:15,W:7.4,h:7,r:5.4,tw:4.2,th:12,sp:7,arch:2,rf:'shingle',rt:[.8,.78,.74],wall:'ash'}),3960,40,0,1420,1572,'fire','#efe6d2');a(B=>church(B,{L:15,W:7.4,h:3.4,r:0,tw:4.2,th:5,ruin:1,wall:'stone',wn:0}),3960,40,0,1572.4,1830,'pit','#d9cfbc');
-  a(manor,2411,-649,.82,1720,9999,'pit','#f2dfa8');
+  // A merőleges szárny és a portikusz a 19. század elején épült. Az év becslés.
+  const manor=(extended,year)=>a(B=>pyber(B,extended),2411,-649,-.756,year,9999,'pit','#fffaf0');
+  const original=manor(false,1720),expanded=manor(true,1810);
+  original.userData.s[4]=toS(1810);
+  expanded.userData.s[3]=toS(1810)-.0001;
+  expanded.geometry.getAttribute('aT').setX(0,toS(1810)-2.61);
   // pati gőzszivattyú-telep, 1897
   a(szivattyu,2818,284,-.89,1897,9999,'pit','#ffffff');
   // Pat: Lourdes-i barlang, emlékművek, keresztek, kőgát

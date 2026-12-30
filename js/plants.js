@@ -123,9 +123,15 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
   // sövények és örökzöldek az emlékműveknél, két öreg fa az izsai kőhídnál
   const bk=(x,z,s,y)=>l.push(['bush',x,z,s*(.92+r()*.16),6,,toS(y)]);for(let i=0;i<32;i++){const a=Math.PI*lerp(.41,1.38,(i+.5)/32);bk(3838.2+Math.cos(a)*9.75,80.4+Math.sin(a)*9.75,.44,2006)}for(const s of[-1,1])for(let i=0;i<4;i++)bk(-5022.2+(i%2)*.9,-705+s*(2.2+i*.95),.38+.1*(i%3),1995);for(let i=0;i<15;i++)bk(4218.8+i*1.0,96.2,.42,1970);
   l.push(['oak',-3230.5,268.5,1.25,6,,toS(1900)],['oak',-3215.9,264.3,1.15,6,,toS(1900)]);
+  // A virti kastély parkjának becsült lombkoronái a légifotó nyomán.
+  for(const [x,z,size] of [[-25,5,1.08],[-21,12,.85],[-17,-10,.93],[-24,-16,1.15],[-14,-21,.89],
+    [-8,18,1.1],[1,21,.85],[8,23,1.04],[14,20,.62],[-9,-28,.76],[-19,20,.8]]){
+    l.push(['oak',2411+x,-649+z,size,6,,toS(1810)]);
+  }
   // Az új kilátók, a múzeum udvara és a fürdő szabadon maradnak. Utólag szűrünk,
   // hogy a véletlen számsor és a többi falu fái ne változzanak meg.
   return billboards(l.filter(([,x,z])=>{
+    if(x>2415&&x<2441&&z>-670&&z<-642)return false; // szabad rálátás az udvarra
     if(izaTowers.some(t=>Math.abs(x-t.x)<15&&Math.abs(z-t.z)<15))return false;
     if(Math.abs(x+4827)<22&&Math.abs(z+449)<30){
       const u=x+4829.4,v=z+444.9;

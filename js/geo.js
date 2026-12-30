@@ -35,6 +35,11 @@ export function height(x,z){let h=base(x,z);const d=shore(x,z,0),e=shore(x,z,1),
   if(d<170){const t=d<0?Math.max(-7,d*.11-.35):d<14?-.35+d*.075:.7+(d-14)*(.1+.05*noise2(x*.004,z*.004));h=Math.min(h,t)}
   if(e<70){const t=e<0?Math.max(-2.4,e*.13-.3):-.3+e*.11;h=Math.min(h,t)}
   if(p<60){const t=p<0?Math.max(-.6,p*.06-.05):p<12?p*.07:.84+(p-12)*.2;h=Math.min(h,t)}
+  // A túlmagasított domboldal a virti kastély oldalszárnyán az ablakokig érne.
+  if(Math.abs(x-2411)<48&&Math.abs(z+657)<48){
+    const t=clamp((Math.hypot(x-2411,z+657)-29)/19,0,1);
+    h=lerp(13.3,h,t*t*(3-2*t));
+  }
   return h}
 export function farH(x,z){const n=400,a=161,u=clamp(x/n+80,0,159.99),v=clamp(z/n+60,0,119.99),i=u|0,j=v|0,s=u-i,t=v-j,k=j*a+i,h=G.far;return lerp(lerp(h[k],h[k+1],s),lerp(h[k+a],h[k+a+1],s),t)}
 export function normal(x,z,e=6){const a=height(x-e,z)-height(x+e,z),b=height(x,z-e)-height(x,z+e),l=Math.hypot(a,2*e,b);return[a/l,2*e/l,b/l]}

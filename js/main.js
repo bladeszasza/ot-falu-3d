@@ -59,8 +59,9 @@ A.when=(v,S)=>{A.village(v,'e');if(!G){return}const s0=A.S;G.ahead(S-2,S+2);vfre
 function sightScale(r,icon){
   if(!small())return r.pk||1;
   const wide=icon==='bath'||icon==='museum'||icon==='fort';
+  const width=icon==='manor'?1.06:wide?.92:.72;
   const height=Math.max(.35,1+2*r.oy-60/innerHeight);
-  return clamp(Math.max((wide?.92:.72)*innerHeight/innerWidth,.98/height),1,2.6)
+  return clamp(Math.max(width*innerHeight/innerWidth,.98/height),1,2.6)
 }
 A.sight=(k,now)=>{const s=SIGHTS.find(q=>q.k===k);if(!s)return;stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.free();ui.sight(k);layout();url();if(!G)return;const r=A.rig,L=Math.hypot(s.x-r.v.x,s.z-r.v.z),[d,az,el,up=0]=s.c;if(A.S<S1-1){G.ahead(S1-1,S1);vfree={a:A.S,b:S1,t:0,sec:now?.01:2.6}}r.fly({x:s.x,z:s.z,y:G.y(s.x,s.z)+up,d:d*sightScale(r,s.i),az,el},calm||now?0:clamp(1.8+L/1900,2,4.8));r.drift=0;A.fc=-1;freeS()};
 // egy közös csapás messziről: mind az öt falu egyszerre látszik
