@@ -1,3 +1,4 @@
+import {izaMary} from './iza-mary.js';
 // Köztéri emlékek. A +z néz a néző felé. A táblákon a sorok helyét jelezzük.
 import {roof} from './houses.js';
 import {kk,korpusz,lep,sorok,virag} from './sights.js';
@@ -157,29 +158,23 @@ function gate(B){
   for(let i=-7;i<=7;i++)for(const s of [-1,1])
     B.t(i%2?[.75,.61,.48]:[.86,.7,.53],()=>B.beam('wood',[i*.18,3.28,s*.64],[i*.18,3.84,0],.19,.1));
 }
-function mary(B,niche=false){
-  if(niche){
-    slab(B,pink,0,-.24,0,1.7,.42,1.23);
-    for(const s of [-1,1]){
-      slab(B,light,.57*s,.18,0,.15,1.65,.72);
-      B.t(rust,()=>B.beam('wood',[s*.84,1.66,0],[0,2.78,0],.15,.98));
-      B.beam('render',[s*.55,1.77,0],[0,2.57,0],.18,.7);
-    }
-    kk(B,'plain',2.67,.43,.037,.04,.13,iron);
-    slab(B,light,0,.18,0,1.15,1.59,.08);
-    slab(B,gray,0,.18,.15,1.11,.36,.49);
-  }else{
-    lep(B,'render',1.13,.97,2,.19,.19,gray);
-    slab(B,light,0,.38,0,.76,1.39,.7);
-    slab(B,gray,0,1.77,0,.98,.18,.92);
+function cemeteryShrine(B){
+  slab(B,pink,0,-.24,0,1.7,.42,1.23);
+  for(const s of [-1,1]){
+    slab(B,light,.57*s,.18,0,.15,1.65,.72);
+    B.t(rust,()=>B.beam('wood',[s*.84,1.66,0],[0,2.78,0],.15,.98));
+    B.beam('render',[s*.55,1.77,0],[0,2.57,0],.18,.7);
   }
-  const y=niche?.54:1.95,z=niche?.23:0,r=niche?.8:1.21;
+  kk(B,'plain',2.67,.43,.037,.04,.13,iron);
+  slab(B,light,0,.18,0,1.15,1.59,.08);
+  slab(B,gray,0,.18,.15,1.11,.36,.49);
+  const y=.54,z=.23,r=.8;
   B.t(light,()=>{
     B.lathe('plaster',0,z,[[.25*r,y],[.19*r,y+.45*r],[.13*r,y+.73*r],[.193*r,y+.84*r],[.08*r,y+.94*r]],12);
     B.ball('plaster',0,y+1.052*r,z,.115*r,.168*r,.133*r);
     for(const s of [-1,1])B.pole('plaster',[s*.135*r,y+.87*r,z],[s*.028*r,y+.69*r,z+.173*r],.073*r,.041*r);
   });
-  flowers(B,.44,.49,niche?.18:.19);
+  flowers(B,.44,.49,.18);
 }
 function spring(B){
   slab(B,gray,0,-.43,0,4,.5,4);
@@ -299,8 +294,8 @@ function ferry(B){
 export const models={
   zferry:ferry,rpost:B=>post(B,'bridge'),rbar:B=>post(B,'poem'),r1918:B=>warCross(B,false),
   pstone:stonePair,p1918:B=>warCross(B,true),psouth:marker,
-  icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,iniche:B=>mary(B,true),
-  igate:gate,i1848:B=>post(B,'dark'),ihidfa:B=>post(B,'poem'),ikut:spring,imaria: B=>mary(B),
+  icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,iniche:cemeteryShrine,
+  igate:gate,i1848:B=>post(B,'dark'),ihidfa:B=>post(B,'poem'),ikut:spring,imaria:izaMary,
   vbar:poet,vbust:bust,vcrypt:crypt,
   vpost:B=>post(B,'charter'),vwar:B=>post(B,'war'),vcr:B=>crucifix(B,false),vbig:B=>crucifix(B,true)
 };

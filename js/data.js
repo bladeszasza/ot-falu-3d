@@ -131,7 +131,7 @@ export const SIGHTS=[
  memorial('i1848','iza',-4554,-583,4.56,'monument','2014',[10,164,9,1.2],'kt_1848 vets_iza'),
  memorial('ihidfa','iza',-4604,-670,4.5,'monument','2017',[10.7,149,10,1.16],'iza_poz'),
  memorial('ikut','iza',-4392.8,-429.8,4.4,'grotto','',[13,164,12,1.2],'iza_poz',2021),
- memorial('imaria','iza',-4387.7,-427,4.9,'saint','1857',[11,169,10,1.23],'ma7_szuz'),
+ memorial('imaria','iza',-4387.7,-427,5.1,'saint','1857',[9.5,171,6,1.03],'ma7_szuz'),
  memorial('vbar','virt',2237,-907,3.8,'grave','1819',[10.2,164,13,.6],'virt_o sz_bar'),
  memorial('vbust','virt',2793,-662,3.5,'statue','',[7.9,190,8,.7],'virt_o sz_bust',2021),
  memorial('vpost','virt',2765,-690,6.1,'monument','2004',[14,166,10,1.8],'sz_1256'),
