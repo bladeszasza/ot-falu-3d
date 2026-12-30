@@ -482,7 +482,10 @@ A múzeum és a két kilátó alaprajzához a 2023-as légi felvételt használt
 | Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
 |---|---|---|---|---|
 | Szentháromság-templom | 18. századi barokk temetőkápolna. A tornyot 1945 után építették hozzá. A modellben 1946-tól látható, az építés pontos évét nem ismerjük | OSM | 🟦 | [Virt község][virt_o], [Pamiatky na Slovensku](https://www.pamiatkynaslovensku.sk/virt-kostol-najsvatejsej-trojice) |
-| Baróti Szabó Dávid sírja | költő, nyelvújító, jezsuita (1739–1819); 1799-től haláláig Virten élt egykori tanítványánál. A sír nemzeti kulturális emlék | a temető; a sír helyét nem ismerjük | 🟦 | [Virt község][virt_o]. A faluban mellszobra is áll; a helyét és az évét nem találtuk. (A Köztérkép 19742-es lapja a székelyföldi Barót szobráról szól, nem a virtiről.) |
+| Baróti Szabó Dávid sírja | költő, nyelvújító, jezsuita (1739–1819); 1799-től haláláig Virten élt egykori tanítványánál. A sír nemzeti kulturális emlék | SZMMI | 🟦 | [Virt község][virt_o] és [SZMMI](https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-sirja/) |
+| A Fő utca emlékei | [A költő mellszobra](https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-mellszobra/) és [a falu első említésének kopjafája](https://csemadok.sk/emlekhelyek/emlekhelyek/kopjafa-a-telepules-elso-irasos-emlitesenek-evfordulojara-virten/) | SZMMI | 🟦 | A kopjafát 2004-ben állították |
+| A temető további emlékei | Pyber Benedek, a családi kripta, Polony és Kuppis síremlékei, háborús kopjafa | SZMMI | 🟦 | Az adatlapokon a közvetlen források |
+| A templom feszülete és a temetői nagykereszt | Mindkettőt felsorolja a község | becsült | 🟦 | [Virt község][virt_o]. A pontos forma bizonytalan. A keltezetlen emlékeknél 2021 a megjelenítés választott határa |
 | Pyber-kastély | 1720 körül kéttornyú kúria. A 19. század elején csatlakozott hozzá a második szárny és a négyoszlopos udvari bejárat. Az idővonalon 1810 a bővítés becsült éve. A homlokzat színei, a nyílások kiosztása, az oszlopcsarnok méretei és a park fái közelítőek. | [OSM][virt_osm] | 🟦 | [Virt község][virt_o], [műemléki leírás és fotók][virt_kast], [ortofotó © GKÚ Bratislava, NLC][virt_ortho] |
 
 ### Zsitvatő

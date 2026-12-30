@@ -8,6 +8,8 @@ import {Folk,prep} from './folk.js';
 import {trees,scatter,billboards} from './plants.js';
 import {puffs,birds,rapids} from './fx.js';
 import {TYPES,roof,walls,door,win,side,church,single,CH} from './houses.js';
+import {models} from './memorials.js';
+import {SIGHTS} from './data.js';
 import {pyber} from './pyber.js';
 import * as E from './sights.js';
 import {thermalPark} from './pat-spa.js';
@@ -344,6 +346,9 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
     m.userData.s[3]=s-.0001;
     m.geometry.getAttribute('aT').setX(0,s-2.61);
   };
+  for(const {k,x,z,start,ry} of SIGHTS)if(start){
+    opened(B=>B.with({w:0},()=>models[k](B)),x,z,ry,start,1000,7);
+  }
   opened(museum,-4829.4,-444.9,-.35,2013,3800,14);
   opened(workshops,-4816.4,-483.5,-.33,2021,3800,9);
   for(const {x,z,ry,k} of izaTowers)opened(B=>izaTower(B,k),x,z,ry,2021,2600,10);

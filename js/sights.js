@@ -5,6 +5,7 @@ import {walls,roof,win,door,side,church} from './houses.js';
 import {LID} from './textures.js';
 import {rng,lerp} from './util.js';
 const {PI,cos,sin,abs,hypot,sqrt,min,max}=Math;
+export {kk,korpusz,lep,sorok,virag};
 const FEH=[1.02,1.0,.95],MESZ=[.93,.91,.85],GRANIT=[.17,.17,.18],ARANY=[.95,.70,.22],VAS=[.13,.14,.15];
 // --- közös elemek
 // a cseréptető színe: 1 narancs, 2 téglavörös, 3 sötétszürke, 4 világosszürke, 5 barna

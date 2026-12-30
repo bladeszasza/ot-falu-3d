@@ -7,7 +7,7 @@ import {G,SITE} from './geo.js';
 import {plots,stand,CH} from './plots.js';
 import {LID} from './textures.js';
 import {toS,toY} from './time.js';
-import {V} from './data.js';
+import {V,SIGHTS} from './data.js';
 // --- tetők. A gerinc az x tengely mentén; hip: kontyolás mértéke (0 oromfal, 1 teljes konty)
 export function roof(B,m,{L,W,h,r,ov=.45,th=.12,t=[1,1,1],hip=0,sag=0,q=1,o=.62,ovx=null}){if(q<.2){const a=L/2+(ovx??ov),b=W/2+ov,k=r/(W/2),y0=h-ov*k+th,y1=h+r+th,x=a-hip*b*.95,T={tint:t,o,w:0},S=Math.hypot(b,y1-y0);B.with(T,()=>{for(const s of[1,-1]){B.quad(m,[-a*s,y0,b*s],[a*s,y0,b*s],[x*s,y1,0],[-x*s,y1,0],[[0,0],[2*a,0],[a+x,S],[a-x,S]]);if(hip)B.tri(m,[a*s,y0,b*s],[a*s,y0,-b*s],[x*s,y1,0],[[0,0],[2*b,0],[b,S]])}});return}
   const a=L/2+(ovx??ov),b=W/2+ov,k=r/(W/2),ye=h-ov*k,yr=h+r,hx=hip*(W/2+ov)*.95;B.with({tint:t,o,w:0},()=>{const nu=q>.6?10:3,nv=q>.6?6:2,S=Math.hypot(b,yr-ye);
@@ -60,7 +60,7 @@ export const TYPES={
   // sír: keret, fedlap, fejkő
   grave(B,q){B.with({w:1,o:.1},()=>{B.t([.92,.92,.92],()=>B.box('render',-1.05,-.3,-.95,1.05,.16,.95));B.t([.70,.70,.70],()=>B.box('render',-.92,.16,-.82,.70,.22,.82))});B.with({w:1,o:.5},()=>B.box('render',-1.0,.1,-.62,-.84,1.05,.62));B.with({w:0,o:.6},()=>{if(!(q>.5))return B.t([.40,.27,.20],()=>B.box('plain',.32,.20,-.20,.60,.36,.20));const r=rng(9);B.t([.52,.30,.22],()=>B.box('plain',.34,.20,-.19,.58,.30,.19));B.t([.15,.28,.08],()=>{for(let i=0;i<12;i++){const x=.36+r()*.2,z=-.16+r()*.32,b=r()*6.28,l=.05+r()*.07;B.tri('plain',[x-.02,.28,z-.02],[x+.02,.28,z+.02],[x+Math.cos(b)*l,.38+r()*.1,z+Math.sin(b)*l],[[0,0],[.05,0],[.02,.2]])}});for(let i=0;i<8;i++)B.t([[.80,.12,.12],[.96,.90,.82],[.90,.62,.16],[.72,.34,.55]][r()*4|0],()=>B.ball('plain',.36+r()*.2,.38+r()*.08,-.17+r()*.34,.045,.030,.045,5))})}};
 // templomok és nagykeresztek körül, a bejáratuk előtt nincs sír: [x, z, sugár]
-const UT=[[6700.4,-414.6,9],[6692,-410.4,5],[2254.5,-867.8,11.5],[2244.5,-859,5],[-4489.7,-851.5,6.5],[-4491.5,-842.5,7],[-4493,-835,4]];
+const UT=[...SIGHTS.filter(s=>s.start).map(s=>[s.x,s.z,s.k==='vcrypt'?4.5:2.55]),[6700.4,-414.6,9],[6692,-410.4,5],[2254.5,-867.8,11.5],[2244.5,-859,5],[-4489.7,-851.5,6.5],[-4491.5,-842.5,7],[-4493,-835,4]];
 const MAI={cube:[9.6,9.2],neu:[12,8.4],hos:[18,7.2],aux:[8,5],hut:[7,5.4],hall:[40,12],grave:[1,1]};
 // templom: nyugati torony, hajó, szentély
 export function church(B,{L=18,W=8.5,h=6.2,r=4.2,tw=4.4,th=13,sp=6,wall='plaster',rf='tile',rt=[.9,.8,.74],apse=1,base=.6,wt=[1,1,1],wn=3,onion=0,ruin=0,arch=1,ww=.95,sd=0,tur=0}={}){const q=1;walls(B,wall,{L,W,h,r,t:wt,w:1,base,bt:[.62,.58,.52]});if(!ruin)roof(B,rf,{L,W,h,r,ov:.3,th:.1,t:rt,q});const Wn=(f,u,v,w,hh)=>{B.with({w:0},()=>{B.t([.8,.8,.8],()=>{const g=w/2,P=[];for(let i=0;i<=8;i++){const a=Math.PI*i/8;P.push([u+Math.cos(a)*g,v+hh+Math.sin(a)*g*(arch>1?1.7:1)])}const c=f(u,v+hh*.6,.03);const pts=[[u-g,v],[u+g,v],...P];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],A=f(a[0],a[1],.03),Bb=f(b[0],b[1],.03);B.tri(ruin||wall!=='plaster'?'dark':'glass',c,A,Bb,[[0,0],[.3,.3],[.3,.6]]);B.tri(ruin||wall!=='plaster'?'dark':'glass',c,Bb,A,[[0,0],[.3,.3],[.3,.6]])}})})};

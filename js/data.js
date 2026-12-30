@@ -59,6 +59,14 @@ export const LOST=[
 // miből épült: [kezdet, vég, anyag, honnan tudjuk (f feltárt, i írott, j jellemző, r rekonstrukció)]
 export const MATS=[['pit',1000,1250,'f'],['daub',1250,1700,'j'],['mud',1700,1965,'j'],['brick',1900,2026,'j'],['block',1965,2026,'r']];
 export const REF={
+  sz_bar:["SZMMI – Baróti Szabó Dávid sírja","https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-sirja/"],
+  sz_bust:["SZMMI – Baróti Szabó Dávid mellszobra","https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-mellszobra/"],
+  sz_1256:["SZMMI – Virt, 1256","https://csemadok.sk/emlekhelyek/emlekhelyek/kopjafa-a-telepules-elso-irasos-emlitesenek-evfordulojara-virten/"],
+  sz_vwar:["SZMMI – Virt, 1939–1945","https://csemadok.sk/emlekhelyek/emlekhelyek/ii-vilaghaboru-aldozatainak-tiszteletere-emelt-kopjafa-virten/"],
+  sz_ben:["SZMMI – Pyber Benedek","https://csemadok.sk/emlekhelyek/emlekhelyek/gyorkenyi-pyber-benedek-sirja/"],
+  sz_pair:["SZMMI – Polony és Kuppis","https://csemadok.sk/emlekhelyek/emlekhelyek/dr-polony-bela-orvos-es-kuppis-jozsef-sirjai/"],
+  sz_crypt:["SZMMI – Pyber-sírkamra","https://csemadok.sk/emlekhelyek/emlekhelyek/gyerkenyi-pyber-csalad-sirkamraja/"],
+  sz_vch:["SZMMI – Virt, Szentháromság","https://csemadok.sk/emlekhelyek/emlekhelyek/virt-a-szentharomsag-tiszteletere-szentelt-romai-katolikus-templom/"],
   bk7:['Borovszky Samu: Komárom vármegye és város, 1907, községek','https://mek.oszk.hu/09500/09536/html/0012/7.html'],bk5:['Borovszky: természeti viszonyok','https://mek.oszk.hu/09500/09536/html/0012/5.html'],bk9:['Borovszky: a nép, építkezés, viselet','https://mek.oszk.hu/09500/09536/html/0012/9.html'],
   sz23:['I. Cheben: Patince, Študijné zvesti AÚ SAV 23, 1987','https://cevnad.sav.sk/aktivita_1_1/SZ_23.pdf'],sla14:['Iža, Ďatelinová ulica, Slovenská archeológia 62/1, 2014','https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_2014_1.pdf'],av08:['AVANS v roku 2008','https://cevnad.sav.sk/aktivita_1_1/AVANS_v_roku_2008.pdf'],
   sla56:['V. Budinský-Krička: Žitavská Tôň, Slovenská archeológia, 1956','https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_1956_1.pdf'],sla63:['Z. Čilinská: Žitavská Tôň, Slovenská archeológia, 1963','https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_1963_1.pdf'],sla70:['Z. Čilinská: Virt, Slovenská archeológia, 1970','https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_1970_1.pdf'],sla08:['J. Zábojník: Žitavská Tôň, Slovenská archeológia, 2008','https://cevnad.sav.sk/aktivita_1_1/slovenska_archeologia_2008_2.pdf'],
@@ -87,8 +95,19 @@ export const REF={
 // Látnivalók ma. k: kulcs, a szövege si.<k> a js/lang mappában; v: falu; x,z: hely; h: a jel magassága; i: ikon; y: kiírt év (ha üres, a szöveg adja meg);
 // o: honnan való a hely (o OpenStreetMap, l légi fotó, k közelítő); c: nézet [távolság, irány, magasság, a célpont emelése]; s: források
 const si=(k,v,x,z,h,i,y,o,c,s)=>({k,v,x,z,h,i,y,o,c,s:s.split(' ')});
+// A megjelenés becsült éve (start) különbözik a felirat évétől (y).
+const memorial=(k,v,x,z,h,i,y,c,s,start=Number(y),ry=0)=>({...si(k,v,x,z,h,i,y,'k',c,s),start,ry});
 export const TOUR_ORDER=['iza','pat','virt','zit','rad'];
 export const SIGHTS=[
+ memorial('vbar','virt',2237,-907,3.8,'grave','1819',[10.2,164,13,.6],'virt_o sz_bar'),
+ memorial('vbust','virt',2794,-675,3.5,'statue','',[7.9,190,8,.7],'virt_o sz_bust',2021),
+ memorial('vpost','virt',2772,-691,6.1,'monument','2004',[14,166,10,1.8],'sz_1256'),
+ memorial('vwar','virt',2262,-859,3.6,'monument','',[8.6,166,10,.81],'sz_vwar',2021),
+ memorial('vben','virt',2226,-893,3.4,'grave','',[7.6,168,9,.78],'sz_ben',1823),
+ memorial('vpair','virt',2243,-889,2.9,'grave','',[8.8,161,13,.4],'sz_pair',2021),
+ memorial('vcrypt','virt',2245,-847,4.4,'grave','',[12.8,155,12,1],'sz_crypt',2021),
+ memorial('vcr','virt',2248,-864,4.4,'cross','',[10.6,168,9,1.19],'virt_o sz_vch',2021),
+ memorial('vbig','virt',2245,-859,4.6,'cross','',[11,191,8,1.3],'virt_o',2021),
  si('pbar','pat',219,824,4.4,'grotto','1933','l',[11,188,7,.55],'op_pam_hu op_hist vd_lurd szka_pat bern'),
  si('pch','pat',684.8,715.5,9.6,'church','','o',[23,145,11,2.4],'op_pam_hu op_hist patnote aps_pat'),
  si('pkf','pat',680.4,722.6,4.4,'cross','1996','k',[10,170,6,1],'op_hist'),
@@ -110,7 +129,6 @@ export const SIGHTS=[
  si('ihid','iza',-3222,274,5,'bridge','','o',[25,136,16],'iza_poz'),
  si('iert','iza',-6667,93,8,'fort','','o',[235,196,24],'sav_kel ldl whc'),
  si('vch','virt',2255.65,-868.7,19,'church','','o',[44,184,13,5.8],'virt_o v_kos'),
- si('vbar','virt',2245,-885,6,'grave','1819','k',[70,150,24],'virt_o'),
  si('vkas','virt',2407.4,-655.5,11,'manor','','o',[73,81,18,3],'virt_o virt_kast'),
  si('zbek','zit',3838.2,80.4,7.4,'peace','2006','o',[18,202,9,1.35],'kt_beke hu_beke'),
  si('zpar','zit',4226,90,7.4,'monument','','o',[24,340,13,.6],'rad_o vets_rad'),
