@@ -43,7 +43,7 @@ si:{
  rbar:["Cippo di Dávid Baróti Szabó","Lo scolpì Szilveszter Sidó. Le fonti indicano due anni diversi per la posa.","1989 / 1999"],
  r1918:["Monumento alla prima guerra mondiale","La croce vicino alla cappella del cimitero reca i nomi delle vittime locali.","Senza data"],
  pstone:["Memoriale della rotta dell’argine","Due pietre ricordano il cedimento del 15 giugno 1965. La posizione è indicativa."],
- p1918:["Croce ai caduti della prima guerra mondiale","Inaugurata nel 2018. La collocazione nel cimitero è ipotetica."],
+ p1918:["Croce ai caduti della prima guerra mondiale","Un vialetto sul margine nordorientale del cimitero conduce alla croce inaugurata nel 2018."],
  psouth:["Punto più a sud della Slovacchia","Una foto del 2024 mostra il palo rosso sulla riva del Danubio.","Senza data"],
  photel:["Wellness Hotel Patince","L’albergo e le sue piscine nel complesso termale.","Senza data"],
  icr78:["Seconda croce del cimitero","Il parroco Ferenc Pongrácz la commissionò in marmo di Süttő. La posizione è indicativa."],

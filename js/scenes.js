@@ -30,7 +30,7 @@ export const AT={neo:[-1924,462],rez:[-4560,-640],fort:[-6667,93],camp:[3240,-19
 SPOTS.push([...AT.neo,150,130],[...AT.rez,70,0],[...AT.fort,170,150],[...AT.avar,90,62],[...AT.hal,70,40],[AT.r1303[0],AT.r1303[1],74,0],[...AT.old,80,0],[...AT.beke,110,95],[...AT.uj,50,27],[AT.ch[0],AT.ch[1],70,0],[...AT.mill,60,34],[AT.utca[0],AT.utca[1],90,0],[AT.epit[0],AT.epit[1],40,0],[...AT.iza99,80,0],[...AT.ma,80,40],[...AT.gat,60,26],[...AT.rom,60,0],[...AT.part,62,0],[...AT.viza,46,30],[...AT.bal,24,24],[...AT.kereszt,26,30],[6238,-122,1,48]);
 // a látnivalók körül nem nő fa
 SPOTS.push(...izaTowers.map(({x,z})=>[x,z,35,10]));
-SPOTS.push([221,823,0,5],[192.6,823,0,6],[189.5,784,0,6],[991,574,0,10],[-4638,-557,0,24],[-4644,-577,0,9],[-4965,-700,0,16],[-5023,-705,0,11],[-4572,-670,0,17],[-4038,-282,0,10],[-4490,-849,0,13],[-3222,274,0,17],[3838,80,0,14],[4226,88,0,18],[6192,-120,0,10],[6165,-125,0,16],[6700,-414,0,13],[2256,-869,0,16]);
+SPOTS.push([221,823,0,5],[192.6,823,0,6],[190.5,778.5,0,6],[991,574,0,10],[-4638,-557,0,24],[-4644,-577,0,9],[-4965,-700,0,16],[-5023,-705,0,11],[-4572,-670,0,17],[-4038,-282,0,10],[-4490,-849,0,13],[-3222,274,0,17],[3838,80,0,14],[4226,88,0,18],[6192,-120,0,10],[6165,-125,0,16],[6700,-414,0,13],[2256,-869,0,16]);
 HOLD.push([...AT.uj,24,218],[...AT.bal,20,264],[...AT.mill,30,323],[6238,-122,36,323],[AT.epit[0],AT.epit[1],12,373.5]);
 // a harmadik szám elfordítja a jelenetet: a pati utcaképek a régi főutcán, az 1967-es építkezés a három járás építette utcában áll
 class Sc{constructor(C,at){this.C=C;[this.X,this.Z,this.q=0]=at;const qc=Math.cos(this.q),qs=Math.sin(this.q);this.rt=(x,z)=>[x*qc+z*qs,z*qc-x*qs];this.w=(x,z)=>{const p=this.rt(x,z);return[p[0]+this.X,p[1]+this.Z]};this.lo=(x,z)=>{x-=this.X;z-=this.Z;return[x*qc-z*qs,z*qc+x*qs]};this.fo=L=>this.q?L.map(([k,x,z,a,...e])=>{if(e[2]?.path)e[2]={...e[2],path:e[2].path.map(p=>this.rt(...p))};return[k,...this.rt(x,z),a+this.q,...e]}):L;this.B=new Builder(6);this.H=new Builder(6);this.g=new THREE.Group();this.o=new THREE.Group();this.o.position.set(this.X,0,this.Z);this.o.rotation.y=this.q;this.g.add(this.o);this.f=[];this.an=[];this.p=[];this.n=[];const w=this.w;this.y=(x,z)=>ground(...w(x,z));this.r=rng(Math.abs(at[0]*7+at[1])|0)}
@@ -311,6 +311,17 @@ epit:[362.5,373,C=>{const s=new Sc(C,AT.epit),B=s.B;s.at(0,0,.3,B=>{const L=9.6,
 ma:[375,999,C=>{const s=new Sc(C,AT.ma),B=s.B;s.folk([['mno',0,0,0,.97,'#4c8f8a',{path:[[-36,8],[-14,7],[0,-4],[4,-7]],v:1.1}],['mgy',0,0,0,.66,'#e0b13e',{path:[[-37,9.2],[-15,8.2],[-1,-3],[3,-6]],v:1.1}],...ketten(['mffi',9.9,5.3,1.02,'#b9a26a'],['mno2',8.8,4.9,.95,'#7b8c86']),['mffi2',-6.6,5.4,.9,1,'#c8cdd3'],['mnop',...nal(-9,9.6,2.9,.28,-.05),2.9,.95,'#a8596a',{Y:s.y(-9,9.6)}],['mffip',...nal(-9,9.6,2.9,-.34,-.05),2.9,1,'#7a8a6a',{Y:s.y(-9,9.6)}],['mnop',...nal(12.6,3.4,-2.2,.1,-.05),-2.2,.95,'#c9a04c',{Y:s.y(12.6,3.4),t:.4}],...[['mnob','#4a7aa0',.44,.95],['mgyb','#d65a3f',.40,.72]].map(([k,c,t,z])=>[k,0,0,0,z,c,{path:[[-90,9.2],[90,5.6]],loop:1,v:3.4,t,g:'bicaj'}])]);P.bench(B,12.6,s.y(12.6,3.4),3.4,-2.2);P.bench(B,-9,s.y(-9,9.6),9.6,2.9);P.bike(B,14.8,s.y(14.8,4.4),4.4,.4);P.bike(B,15.2,s.y(15.2,5.1),5.1,.5,[.16,.36,.56]);s.tag(-5,-19.6,9.4,'church12','f');s.trees([['oak',-16,-6,1],['fruit',16,-8,1.1],['oak',24,8,.95],['lomb',-26,-20,.9],['fruit',-20,16,1]]);s.tufts(5200,34,(x,z)=>near(x,z,[[-4,-20,7]])&&Math.abs(z-7.4+x*.02)>1.1?.5:0);return s}],
 gat:[375,999,C=>{const s=new Sc(C,AT.gat),B=s.B,D=x=>dikeAt(s.X+x)[1]-s.Z,Y=x=>s.y(x,D(x))+3.45;const hf=x=>Y(x),ut=(a,b,o)=>{const n=Math.ceil(abs(b-a)/12);return Array.from({length:n+1},(_,i)=>{const x=lerp(a,b,i/n);return[x,D(x)+o]})},E=ut(-66,58,.45),F=ut(62,-54,.05),w=(k,sc,c,path,o)=>[k,0,0,0,sc,c,{path,hf,...o}];s.folk([w('mno',.97,'#d65a3f',E,{v:1.15,t:.46,lat:.36,fo:1}),w('mffi',1,'#4a6a88',E,{v:1.15,t:.46,lat:-.36,fo:1}),w('mno2',.95,'#8a6a78',F,{v:.95,t:.38,lat:.34,fo:1}),w('mgy',.68,'#3f8a5a',F,{v:.95,t:.38,lat:-.36,fo:1}),w('kutya',1,0,F,{v:.95,t:.402,lat:-.9,fo:1}),w('mffib',1,'#c9a04c',ut(-130,130,1.25),{v:4.2,t:.42,loop:1,g:'bicaj'}),w('mnob',.95,'#5a8aa0',ut(130,-130,1.25),{v:3.8,t:.30,loop:1,g:'bicaj'}),['mnop',...nal(22,D(22)-2.0,PI,0,-.05),PI,.95,'#7a4f6a',{Y:Y(22)-.02}]]);B.at(4,Y(4),D(4)-1.0,.06,()=>P.bike(B,0,0,0,0));B.at(6,Y(6),D(6)-1.1,.02,()=>P.bike(B,0,0,0,0,[.18,.4,.36]));B.at(22,Y(22)-.02,D(22)-2.0,PI,()=>P.bench(B,0,0,0,0));s.tag(-20,D(-20),6,'dike','m');s.tufts(3200,34,(x,z)=>Math.abs(z-D(x))>5?.8:0);return s}]};
 function atan(x,z){return Math.atan2(x,z)+PI/2+PI}
+// A vízszintes talapzat a lejtő legmagasabb pontján is kiemelkedik.
+// A single() alapból 5 cm-rel a terepszint alá süllyeszti a tárgyat.
+function pedestalLift(x,z,ry,w,back,front){
+  const c=cos(ry),s=sin(ry);
+  let top=ground(x,z);
+  for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){
+    const u=lerp(-w,w,i/8),v=lerp(-back,front,j/8);
+    top=Math.max(top,ground(x+c*u+s*v,z-s*u+c*v));
+  }
+  return top-ground(x,z)+.13;
+}
 // a mindig látható, egyedi épületek és emlékek. A látnivalók helye: js/data.js SIGHTS és docs/kutatas.md 12. szakasz
 export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=9999,k='pit',t='#f3eddf',o)=>{const m=single(M,fn,x,z,ry,y0,y1,k,t,o);m.userData.s=[x,z,1e9,toS(y0)-2,y1>3000?1e9:toS(y1)+18];g.add(m);return m},
   // kis tárgy: csak közelről és a saját korában rajzoljuk
@@ -335,7 +346,13 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
   // pati gőzszivattyú-telep, 1897
   a(szivattyu,2818,284,-.89,1897,9999,'pit','#ffffff');
   // Pat: Lourdes-i barlang, emlékművek, keresztek, kőgát
-  e(E.barlang,219,824,0,1933,900);e(E.turul,192.6,823.1,0,1940,900);e(E.arvizpat,189.5,783.9,0,1970);
+  e(E.barlang,219,824,0,1933,900);e(E.turul,192.6,823.1,0,1940,900);
+  // A 63-as főút helyi szakaszával párhuzamos emléklapok.
+  {
+    const {x,z}=SIGHTS.find(s=>s.k==='parv'),ry=Math.atan2(45,131);
+    const lift=pedestalLift(x,z,ry,2.2,2.6,3.9);
+    e(B=>B.at(0,lift,0,0,()=>E.arvizpat(B)),x,z,ry,1970);
+  }
   // A kereszt régi, álló helyzetét mutatjuk. A mai állapotát az adatlap írja le.
   e(E.fakereszt,680.4,722.6,.3,1996);
   e(E.utkereszt,991,574,.06,1996);
@@ -350,7 +367,8 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
     m.geometry.getAttribute('aT').setX(0,s-2.61);
   };
   for(const {k,x,z,start,ry} of SIGHTS)if(start){
-    const dy=k==='pstone'?terrainBase(...dikeAt(x))+3.4-ground(x,z):k==='zferry'?.05-ground(x,z):0;
+    const dy=k==='pstone'?terrainBase(...dikeAt(x))+3.4-ground(x,z):k==='zferry'?.05-ground(x,z)
+      :k==='p1918'?pedestalLift(x,z,ry,1.91,1.83,1.83):0;
     opened(B=>B.with({w:0},()=>B.at(0,dy,0,0,()=>models[k](B))),x,z,ry,start,1000,7);
   }
   opened(museum,-4829.4,-444.9,-.35,2013,3800,14);

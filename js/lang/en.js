@@ -43,7 +43,7 @@ si:{
  rbar:["Memorial to Dávid Baróti Szabó","Szilveszter Sidó carved the post. Sources give two different dates for its installation.","1989 / 1999"],
  r1918:["First World War memorial","The cross near the cemetery chapel bears the names of villagers who died in the war.","Undated"],
  pstone:["Dike breach memorial","Two stones mark the breach of 15 June 1965. The position on the dike is approximate."],
- p1918:["First World War memorial cross","Unveiled in 2018. The cemetery setting is an estimate, as the exact location is unknown."],
+ p1918:["First World War memorial cross","A short path on the northeast edge of the cemetery leads to the cross unveiled in 2018."],
  psouth:["Southernmost point of Slovakia","A 2024 photograph shows this red marker on the Danube bank.","Undated"],
  photel:["Wellness Hotel Patince","The hotel and its pools in the thermal spa complex.","Undated"],
  icr78:["Second cemetery cross","Father Ferenc Pongrácz commissioned this cross in marble from Süttő. The location is approximate."],

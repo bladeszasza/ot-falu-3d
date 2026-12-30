@@ -221,11 +221,23 @@ function stonePair(B){
 }
 function warCross(B,black){
   const c=black?[.084,.078,.073]:pink;
+  if(black){
+    // Világos kavicságy sötét szegéllyel. A nyugati járda innen a ravatalozó felé vezet.
+    slab(B,gray,0,-.7,0,3.82,.71,3.66);
+    slab(B,light,0,.01,0,3.57,.026,3.42,'stone');
+    slab(B,ink,0,.034,0,2.13,.052,1.96,'plain');
+    for(let i=0;i<8;i++)slab(B,gray,0,-.29,2.34+i*1.04,1.22,.31,1.03);
+  }
   lep(B,'render',1.31,1.16,2,.19,.33,c);
   slab(B,c,0,.38,0,1.12,.42,.83);
   slab(B,c,0,.8,0,.88,1.26,.68);
   slab(B,c,0,2.06,0,1.11,.14,.86);
-  sorok(B,-.37,.37,.87,1.98,.342,15,black?light:ink);
+  sorok(B,-.37,.37,.87,1.98,.342,black?17:15,black?light:ink);
+  if(black){
+    sorok(B,-.49,.49,.43,.72,.42,3,light);
+    slab(B,light,0,4.52,.092,.22,.115,.025,'plain');
+    slab(B,light,0,.15,.586,.76,.116,.017,'plain');
+  }
   kk(B,'render',2.2,2.6,.24,.17,.85,c);
   korpusz(B,3.98,.17,1.35,black?[.87,.88,.92]:bronze);
   flowers(B,.62,.48,.38);

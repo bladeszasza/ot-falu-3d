@@ -43,7 +43,7 @@ si:{
  rbar:["Memorial de Dávid Baróti Szabó","Szilveszter Sidó talló el poste. Las fuentes difieren sobre el año de instalación.","1989 / 1999"],
  r1918:["Memorial de la Primera Guerra Mundial","La cruz junto a la capilla del cementerio lleva los nombres de las víctimas locales.","Sin fecha"],
  pstone:["Memorial de la rotura del dique","Dos piedras recuerdan la rotura del 15 de junio de 1965. La posición es aproximada."],
- p1918:["Cruz a los caídos de la Primera Guerra Mundial","Inaugurada en 2018. Su ubicación en el cementerio es una hipótesis."],
+ p1918:["Cruz a los caídos de la Primera Guerra Mundial","Un sendero en el extremo noreste del cementerio lleva a la cruz inaugurada en 2018."],
  psouth:["Punto más meridional de Eslovaquia","Una fotografía de 2024 muestra el poste rojo a orillas del Danubio.","Sin fecha"],
  photel:["Wellness Hotel Patince","El hotel y sus piscinas en el complejo termal.","Sin fecha"],
  icr78:["Segunda cruz del cementerio","El párroco Ferenc Pongrácz encargó esta cruz de mármol de Süttő. La ubicación es aproximada."],

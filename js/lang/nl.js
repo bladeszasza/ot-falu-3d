@@ -43,7 +43,7 @@ si:{
  rbar:["Gedenkpaal voor Dávid Baróti Szabó","Szilveszter Sidó maakte het houtsnijwerk. De bronnen geven twee verschillende jaartallen.","1989 / 1999"],
  r1918:["Monument voor de Eerste Wereldoorlog","Op het kruis bij de kerkhofkapel staan de namen van de plaatselijke slachtoffers.","Zonder datum"],
  pstone:["Monument voor de dijkbreuk","Twee stenen herinneren aan de dijkbreuk op 15 juni 1965. De plek is bij benadering aangegeven."],
- p1918:["Herdenkingskruis voor de Eerste Wereldoorlog","Onthuld in 2018. De plaats op de begraafplaats is een aanname."],
+ p1918:["Herdenkingskruis voor de Eerste Wereldoorlog","Aan de noordoostrand van de begraafplaats leidt een kort pad naar het in 2018 onthulde kruis."],
  psouth:["Zuidelijkste punt van Slowakije","Een foto uit 2024 toont de rode paal op de oever van de Donau.","Zonder datum"],
  photel:["Wellness Hotel Patince","Het hotel en zijn zwembaden op het terrein van de thermen.","Zonder datum"],
  icr78:["Tweede kerkhofkruis","Pastoor Ferenc Pongrácz liet het maken van marmer uit Süttő. De plek is bij benadering aangegeven."],
