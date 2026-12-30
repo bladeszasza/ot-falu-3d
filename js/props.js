@@ -63,7 +63,25 @@ export function weir(B,pts,{y=-1.1,h=1.75,gap=1.35,deep=-7.6}={}){const r=rng(pt
 export const roofcross=(B,x,y,z,ry=0,s=1)=>B.at(x,y,z,ry,()=>B.t([.86,.85,.80],()=>{B.box('plain',-.055*s,-.3,-.045*s,.055*s,1.50*s,.045*s);B.box('plain',-.40*s,.92*s,-.04*s,.40*s,1.04*s,.04*s);B.box('plain',-.24*s,.42*s,.045*s,.24*s,.70*s,.065*s);for(const q of[-1,1]){B.beam('plain',[0,1.66*s,0],[q*.50*s,1.06*s,0],.20*s,.028*s);B.box('plain',q*.37*s-.03*s,1.03*s,-.035*s,q*.37*s+.03*s,1.20*s,.035*s)}}));
 // dohány: nagy levelű tövek, illetve zsinórra fűzött, száradó levelek
 export function tobacco(B,x,y,z,s=1,q=0,n=9){B.t([.50,.66,.30],()=>{B.pole('plain',[x,y,z],[x,y+1.25*s,z],.022*s,.014*s,5);for(let i=0;i<n;i++){const a=q+i*2.4,h=(.16+i/n*.95)*s,L=(.52-.028*i)*s,c=cos(a),d=sin(a);B.surf('plain',(u,v)=>{const w=(v-.5)*.24*s*sin(Math.min(1,u*1.02)*PI*.94+.12),e=u*L;return[x+c*e-d*w,y+h+.20*s*sin(u*2.1)-.10*s*u*u+Math.abs(v-.5)*.05*s,z+d*e+c*w]},4,2,{col:(u,v)=>{const k=.82+.28*u-(Math.abs(v-.5)<.1?.10:0);return[.46*k,.60*k,.27*k]}})}})}
-export function leaves(B,p,q,n=16){B.t([.66,.50,.32],()=>B.pole('plain',p,q,.010,.010,4));const r=rng(n+3);for(let i=0;i<n;i++){const u=(i+.5)/n,x=lerp(p[0],q[0],u),y=lerp(p[1],q[1],u),z=lerp(p[2],q[2],u),L=.46+r()*.16,a=(r()-.5)*1.1,k=.8+r()*.4;B.surf('plain',(s,v)=>{const w=(v-.5)*.20*sin(s*PI*.9+.15);return[x+cos(a)*w+.03*sin(s*3+i),y-s*L,z+sin(a)*w+.04*sin(s*4+v*3+i)]},4,2,{col:()=>[.60*k,.42*k,.20*k]})}}
+export function leaves(B,p,q,n=16){
+  B.t([.66,.50,.32],()=>B.pole('plain',p,q,.010,.010,4));
+  const r=rng(n+3),near=q[0]-p[0]<1;
+  for(let i=0;i<n;i++){
+    const u=(i+.5)/n,x=lerp(p[0],q[0],u),y=lerp(p[1],q[1],u),z=lerp(p[2],q[2],u);
+    const L=.45+r()*.16,a=(r()-.5)*1.5,k=.78+r()*.36;
+    const base=near?[.39+.22*u,.46-.09*u,.17]:[.6,.42,.20];
+    const leaf=(s,v)=>{
+      const w=(v-.5)*.212*sin(s*PI*.97+.08)*(1+.08*sin(s*23+i+v*5));
+      const twist=a+.33*sin(s*3+i),curl=.04*sin(s*4+i)*s+.018*(v-.5)**2;
+      return[x+cos(twist)*w+.024*sin(s*4)*sin(i),y-s*L+.016*s*sin(i+s*4),z+sin(twist)*w+curl]
+    };
+    B.surf('plain',leaf,near?10:6,near?4:2,{col:(s,v)=>base.map(c=>c*k*(.75+.28*s+.13*sin(i+s*6+v*3)))});
+    if(near)B.t([.64,.55,.29],()=>{for(let j=0;j<6;j++){
+      const vein=t=>{const p=leaf(t,.5);p[2]+=.002;return p};
+      B.pole('plain',vein(j/7),vein((j+1)/7),.005-j*.0006,.0044-j*.0006,4)
+    }})
+  }
+}
 export const cross=(B,x,y,z,ry=0,s=1,t=oldw)=>B.at(x,y,z,ry,()=>B.t(t,()=>{B.box('wood',-.05*s,-.3,-.05*s,.05*s,1.25*s,.05*s);B.box('wood',-.38*s,.8*s,-.04*s,.38*s,.9*s,.04*s)}));
 export function nets(B,y,x0,z0,x1,z1,n=5){const p=i=>{const u=i/n,x=lerp(x0,x1,u),z=lerp(z0,z1,u);return[x,y(x,z),z]};B.t(oldw,()=>{for(let i=0;i<=n;i++){const q=p(i);B.pole('log',[q[0],q[1]-.3,q[2]],[q[0],q[1]+1.95,q[2]],.05,.04,6)}});B.t([.62,.56,.44],()=>{for(let i=0;i<n;i++){const a=p(i),b=p(i+1),P=(u,v)=>{const s=sin(u*PI);return[lerp(a[0],b[0],u),lerp(a[1],b[1],u)+lerp(1.9,.42,v)-s*.22*(1-v*.4),lerp(a[2],b[2],u)+.1*sin(v*4+i)]};for(let k=0;k<=14;k++)for(let j=0;j<5;j++)B.beam('plain',P(k/14,j/5),P(k/14,(j+1)/5),.010,.010);for(let j=0;j<=9;j++)for(let k=0;k<5;k++)B.beam('plain',P(k/5,j/9),P((k+1)/5,j/9),j?.010:.03,j?.010:.03)}})}
 export function rack(B,y,x,z,ry){B.at(x,y(x,z),z,ry,()=>{B.t(oldw,()=>{for(const s of[-1,1]){B.pole('log',[s*1.3,-.2,-.35],[s*1.3,1.7,0],.04,.035,5);B.pole('log',[s*1.3,-.2,.35],[s*1.3,1.7,0],.04,.035,5)}B.pole('log',[-1.5,1.65,0],[1.5,1.65,0],.035,.035,5)});B.t([.72,.76,.78],()=>{for(let i=0;i<9;i++)B.ball('plain',-1.15+i*.29,1.36,0,.045,.20,.09,7)})})}

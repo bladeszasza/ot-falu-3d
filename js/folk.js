@@ -80,7 +80,7 @@ for(const r of('leg or menet|legm or menet|jan or|hajdu or|cent mutatas|dezs mut
 const all=(k,w)=>{if(ALLAT[k])return ALLAT[k][w>=.5?1:0];const o=K[k];return o.work||o.c||(o.tool==='kosar'?'kosall':o.tool==='zsak'?'zsakall':o.kid?'gyall':o.fem?'alln':'all')},jar=k=>{if(ALLAT[k])return ALLAT[k][2];const o=K[k];return o.g||(o.tool==='kosar'?'kosjar':o.tool==='zsak'?'zsakjar':o.kid?'gyjar':o.fem&&(o.gown||!o.mod)?'jarn':'jar')};
 const MM={},GEO={},W3={un:{uClip}},kd=k=>K[k]?0:1;
 function mats(a){const k='hu3'+a;return MM[a]||={m:patch(new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),{key:k,vpars:VPL+WVP,vert:WORK(true)+TONE,fpars:(a?'\n#define ALLAT\n':'')+FP,frag:FR,nrm:NR,post:PO,...W3}),d:depthMat({vert:WORK(false),vpars:VP+WVP,key:'hu3',...W3})}}
-const FINE={avv:1};// közelről mutatott alakok: telefonon is a részletes változat
+const FINE={avv:1,asszd:1};// közelről mutatott alakok: telefonon is a részletes változat
 const geo=(k,q)=>GEO[k+(q=FINE[k]?1:q)]||=(AN[k]?AN[k](q):human(q,K[k]||(()=>{throw Error('nincs alak: '+k)})())).geo();
 // egy alak vagy mozdulatsor előre elkészítése; hamis, ha nincs ilyen, vagy már megvan
 export const prep=(k,q)=>{if(Object.hasOwn(K,k)||Object.hasOwn(AN,k)){for(const p of q>LO?[q,LO]:[q])if(!GEO[k+(FINE[k]?1:p)]){geo(k,p);return true}if(kd(k))for(const w of ALLAT[k])if(kell(w))return true;if(K[k])for(const w of[all(k),jar(k)])if(kell(w))return true}return kell(k)};
