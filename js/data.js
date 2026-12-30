@@ -141,7 +141,7 @@ export const SIGHTS=[
  memorial('vbig','virt',2245,-859,4.6,'cross','',[11,191,8,1.3],'virt_o',2021),
  si('pbar','pat',219,824,4.4,'grotto','1933','l',[11,188,7,.55],'op_pam_hu op_hist vd_lurd szka_pat bern'),
  si('pch','pat',684.8,715.5,9.6,'church','','o',[23,145,11,2.4],'op_pam_hu op_hist patnote aps_pat'),
- si('pkf','pat',680.4,722.6,4.4,'cross','1996','k',[26,179,21,2.1],'op_hist'),
+ si('pkf','pat',680.4,722.6,4.4,'cross','1996','k',[10,170,6,1],'op_hist'),
  si('phos','pat',192.6,823.1,4.9,'statue','1940','l',[9,168,7,1.3],'op_hist_hu'),
  si('parv','pat',189.5,783.9,2.9,'flood','','l',[11,200,10,.2],'op_hist vd_pov'),
  si('pgat','pat',172,853,3,'wall','1901','l',[42,205,12],'op_hist'),

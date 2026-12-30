@@ -65,7 +65,7 @@ si:{
  vbig:["Cemetery cross","The village lists this cross separately from the crucifix beside the church.","Undated"],
  pbar:['Lourdes grotto','Built of rough stone in front of the school. The Virgin Mary stands inside, with Bernadette kneeling beside her. It recalls the grotto at Lourdes in France, where Bernadette said she saw Mary in 1858. Who built it in Patince, and why, we found in no source. The plaque below the niche holds a prayer for the forgiveness of sins. Bernadette was made a saint in December 1933; whether that was the reason, we do not know.'],
  pch:['St Wendelin’s Church','The oldest building in the village, from the 12th century. It stood in ruins for a time and was rebuilt more than once. St Wendelin is the patron saint of herdsmen.','12th century'],
- pkf:["Site of the former wooden cross","It was brought here from the fields called Mákosok. The flood destroyed the older cross on this spot. The cross brought here rotted away a few years ago and no longer stands."],
+ pkf:["Wooden cross by the church","Brought from Mákosok in 1996, this cross replaced one destroyed by a flood. The wood has since rotted and the cross lies on the east side of the church. The model shows it still standing."],
  phos:['War memorial','It remembers the villagers who died in the two world wars: 17 in the first and 14 in the second. A turul, a bird of legend, sits on the column.'],
  parv:['Flood memorial','In the school park, in memory of the 1965 flood: waves of the Danube and a flower on a concrete slab. The back names the districts that helped: Senica, Hodonín and Praha-východ.','after 1965'],
  pgat:['Stone dike with a railing','Built when the Danube was regulated, next to today’s nursery school.'],

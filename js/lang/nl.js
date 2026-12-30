@@ -65,7 +65,7 @@ si:{
  vbig:["Kerkhofkruis","De gemeente vermeldt het apart van het kruisbeeld naast de kerk.","Zonder datum"],
  pbar:['Lourdesgrot','Van ruwe steen gebouwd voor de school. Binnenin staat Maria, naast haar knielt Bernadette. De grot herinnert aan Lourdes in Frankrijk, waar Bernadette in 1858 volgens haar visioenen Maria zag. Wie hem in Patince bouwde en waarom, vonden we in geen enkele bron. Op het plaatje onder de nis staat een gebed om vergeving van zonden. Bernadette werd in december 1933 heilig verklaard; of dat de reden was, weten we niet.'],
  pch:['Sint-Wendelinuskerk','Het oudste gebouw van het dorp, uit de 12e eeuw. Het was een tijd een ruïne en werd meerdere keren herbouwd. Sint-Wendelinus is de patroonheilige van de herders.','12e eeuw'],
- pkf:["Plek van het vroegere houten kruis","Het werd hierheen gebracht uit het veld Mákosok. De overstroming vernielde het oudere kruis op deze plek. Het hierheen gebrachte kruis is een paar jaar geleden weggerot en staat er nu niet meer."],
+ pkf:["Houten kruis bij de kerk","Dit kruis kwam in 1996 uit Mákosok ter vervanging van het kruis dat door de overstroming verloren ging. Het hout is verrot en het kruis ligt nu ten oosten van de kerk. In het model staat het nog overeind."],
  phos:['Oorlogsmonument','Het herdenkt de dorpelingen die in de twee wereldoorlogen stierven: 17 in de eerste en 14 in de tweede. Op de zuil zit een turul, een vogel uit de sagen.'],
  parv:['Overstromingsmonument','In het schoolpark, ter herinnering aan de overstroming van 1965: golven van de Donau en een bloem op een betonplaat. Achterop staan de districten die hielpen: Senica, Hodonín en Praha-východ.','na 1965'],
  pgat:['Stenen dijk met leuning','Gebouwd bij de regulering van de Donau, naast de huidige kleuterschool.'],
