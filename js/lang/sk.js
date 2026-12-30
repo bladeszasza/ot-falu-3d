@@ -38,6 +38,13 @@ ev:{z1075:'Opátstvo dostáva jedenásť rybárov',z1158:'Vyberá sa mýto, v ro
  i1268:'Prvá istá zmienka',i1590:'Väčšia časť zanikne, zostane dvadsať obývateľných domov',i1615:'Možno opustená: pramene sa nezhodujú',i1720:'Nový kostol, obec opäť žije',i1763:'Zemetrasenie, poškodený kostol',i1822:'Zemetrasenie: 16 domov zostalo celých',i1899:'Zhorí takmer polovica',i1899b:'O týždeň povodeň',i1930:'2363 obyvateľov, najviac',i1947:'148 rodín presídlili',i1965:'Povodeň: zrútilo sa 273 domov',
  p1268:'Prvá istá zmienka',p1532:'Vypálená',p1615:'Opustená dedina',p1760:'Nová dedina o kilometer východnejšie',p1876:'Ľadová povodeň rúca domy',p1926:'Pretrhnutie hrádze',p1942:'Ľadová povodeň',p1947:'24 rodín odviezli do Čiech',p1965:'Povodeň: zrútilo sa 99 domov'},
 si:{
+ zferry:["Kompa Neszmély – Radvaň nad Dunajom","Premávka pri Žitave sa začala v júni 2023. Kompa dlhá vyše 42 metrov je tu zobrazená pri brehu."],
+ rpost:["Stĺp Dní mostu priateľstva","Vyrezávaný drevený stĺp stojí na okrúhlom kamennom podstavci."],
+ rbar:["Pamätný stĺp Dávida Barótiho Szabóa","Vyrezal ho Szilveszter Sidó. Pramene uvádzajú dva rôzne roky osadenia.","1989 / 1999"],
+ r1918:["Pamätník obetiam prvej svetovej vojny","Na kríži pri kaplnke na cintoríne sú mená miestnych obetí.","Bez dátumu"],
+ randor:["Hrob Mihálya Andorfera","Drevený kríž označuje hrob maďarského vojaka, ktorý zomrel v roku 1945."],
+ rvoros:["Hrob Lászlóa Vörösa","Narodil sa v roku 1929. Je pochovaný za kaplnkou."],
+ rbitter:["Náhrobok rodiny Bitterovcov","Na hrobe Lászlóa je aj pamiatka na Istvána, ktorý padol v roku 1943."],
  pstone:["Pamätník pretrhnutia hrádze","Dva kamene pripomínajú pretrhnutie hrádze 15. júna 1965. Poloha je približná."],
  p1918:["Kríž padlým v prvej svetovej vojne","Odhalili ho v roku 2018. Umiestnenie na cintoríne je predpoklad."],
  psouth:["Značka najjužnejšieho bodu Slovenska","Červený stĺp na brehu Dunaja zachytáva fotografia z roku 2024.","Bez dátumu"],

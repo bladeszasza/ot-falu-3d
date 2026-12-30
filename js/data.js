@@ -59,6 +59,11 @@ export const LOST=[
 // miből épült: [kezdet, vég, anyag, honnan tudjuk (f feltárt, i írott, j jellemző, r rekonstrukció)]
 export const MATS=[['pit',1000,1250,'f'],['daub',1250,1700,'j'],['mud',1700,1965,'j'],['brick',1900,2026,'j'],['block',1965,2026,'r']];
 export const REF={
+  kozut_komp:["Magyar Közút – Dunaradvány, 2023","https://internet.kozut.hu/2023/06/30/video-bejartuk-a-vadonatuj-dunaradvany-neszmely-komp-minden-szegletet/"],
+  hajo_komp:["Hajozas.hu – Neszmély–Dunaradvány","https://hajozas.hu/magazin/itthon/neszmely-es-dunaradvany-kozott-uj-kompjarat-koti-ossze-magyarorszagot-szlovakiaval/"],
+  sz_hid:["SZMMI – Hídverő Napok","https://csemadok.sk/emlekhelyek/emlekhelyek/kopjafa-a-hidvero-napok-alkalmabol/"],
+  sz_rbar:["SZMMI – Baróti Szabó Dávid","https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-emlekkopjafa/"],
+  kt_rbar:["Köztérkép – Baróti Szabó Dávid","https://www.kozterkep.hu/7223/baroti-szabo-david-emlekkopjafaja"],
   pt_south:["Jozef Kotulič – Patince, 2024","https://commons.wikimedia.org/wiki/File%3ANajju%C5%BEnej%C5%A1%C3%AD_bod_Slovenska%2C_Patince_24_Slovakia_3.jpg"],
   dun18:["Dunatáj, 2018/36, 2.","https://dunataj.sk/wp-content/uploads/2021/02/36_2018.pdf#page=2"],
   kt_ihos:["Köztérkép – Izsa, 1914–1920","https://www.kozterkep.hu/35349/az-elso-vilaghaboruban-elesettek-emlekmuve"],
@@ -111,6 +116,13 @@ const si=(k,v,x,z,h,i,y,o,c,s)=>({k,v,x,z,h,i,y,o,c,s:s.split(' ')});
 const memorial=(k,v,x,z,h,i,y,c,s,start=Number(y),ry=0)=>({...si(k,v,x,z,h,i,y,'k',c,s),start,ry});
 export const TOUR_ORDER=['iza','pat','virt','zit','rad'];
 export const SIGHTS=[
+ memorial('zferry','zit',4306,390,13,'bridge','2023',[85,123,17,5],'kozut_komp hajo_komp'),
+ memorial('rpost','rad',6549.4,-253.1,4.5,'monument','2006',[11.6,154,10,1.13],'sz_hid'),
+ memorial('rbar','rad',6220,-124,4.5,'monument','',[11,161,10,1.24],'sz_rbar kt_rbar',1999),
+ memorial('r1918','rad',6687,-392,6,'cross','',[14.4,164,10,1.71],'vets_rad',2013),
+ memorial('randor','rad',6710,-407.7,2.85,'grave','1945',[8.3,166,14,.1],'vets_rad'),
+ memorial('rvoros','rad',6710,-417,2.78,'grave','1972',[8.3,160,14,.1],'vets_rad'),
+ memorial('rbitter','rad',6711,-424,2.93,'grave','1975',[8.35,162,14,.1],'vets_rad'),
  memorial('pstone','pat',2456,601.7,7.14,'flood','1965',[11.8,12,10,4.06],'op_pam_hu op_pam',1966,3.38),
  memorial('p1918','pat',92,451,6.1,'cross','2018',[14.4,194,12,1.59],'op_pam_hu dun18'),
  memorial('psouth','pat',144,1284,5.9,'monument','',[14.6,22,10,1.62],'pt_south',2024,3.1),
@@ -126,10 +138,10 @@ export const SIGHTS=[
  memorial('i1848','iza',-4554,-583,4.56,'monument','2014',[10,164,9,1.2],'kt_1848 vets_iza'),
  memorial('ihidfa','iza',-4604,-670,4.5,'monument','2017',[10.7,149,10,1.16],'iza_poz'),
  memorial('ikut','iza',-4392.8,-429.8,4.4,'grotto','',[13,164,12,1.2],'iza_poz',2021),
- memorial('imaria','iza',-4385.5,-428,4.9,'saint','1857',[11,169,10,1.23],'ma7_szuz'),
+ memorial('imaria','iza',-4387.7,-427,4.9,'saint','1857',[11,169,10,1.23],'ma7_szuz'),
  memorial('vbar','virt',2237,-907,3.8,'grave','1819',[10.2,164,13,.6],'virt_o sz_bar'),
- memorial('vbust','virt',2794,-675,3.5,'statue','',[7.9,190,8,.7],'virt_o sz_bust',2021),
- memorial('vpost','virt',2772,-691,6.1,'monument','2004',[14,166,10,1.8],'sz_1256'),
+ memorial('vbust','virt',2793,-662,3.5,'statue','',[7.9,190,8,.7],'virt_o sz_bust',2021),
+ memorial('vpost','virt',2765,-690,6.1,'monument','2004',[14,166,10,1.8],'sz_1256'),
  memorial('vwar','virt',2262,-859,3.6,'monument','',[8.6,166,10,.81],'sz_vwar',2021),
  memorial('vben','virt',2226,-893,3.4,'grave','',[7.6,168,9,.78],'sz_ben',1823),
  memorial('vpair','virt',2243,-889,2.9,'grave','',[8.8,161,13,.4],'sz_pair',2021),

@@ -38,6 +38,13 @@ ev:{z1075:'Tizenegy halászt kap az apátság',z1158:'Vámot szednek, 1373-ban r
  i1268:'Első biztos említés',i1590:'Nagyobb része elpusztul, húsz lakható ház marad',i1615:'Talán elhagyott: a források nem egyeznek',i1720:'Új templom épül, a falu újra él',i1763:'Földrengés, megrongált templom',i1822:'Földrengés: 16 ház marad épen',i1899:'Majdnem a fele leég',i1899b:'Egy hét múlva árvíz',i1930:'2363 lakos, a legtöbb',i1947:'148 családot elköltöztetnek',i1965:'Árvíz: 273 ház dől össze',
  p1268:'Első biztos említés',p1532:'Felégetik',p1615:'Elhagyott falu',p1760:'Új falu épül, egy kilométerre keletre',p1876:'Jeges ár, házak dőlnek le',p1926:'Gátszakadás',p1942:'Jeges ár',p1947:'24 családot Csehországba visznek',p1965:'Árvíz: 99 ház dől össze'},
 si:{
+ zferry:["A Neszmély–Dunaradvány komp","A zsitvatői parton 2023 júniusában indult meg az új átkelés. A több mint 42 méteres kompot kikötve ábrázoljuk."],
+ rpost:["A Hídverő Napok kopjafája","A rendezvény emlékére állított faragott oszlop egy kerek kőtalapzaton áll."],
+ rbar:["Baróti Szabó Dávid emlékkopjafája","Sidó Szilveszter faragta. Az állítás évére két különböző adat maradt fenn.","1989 / 1999"],
+ r1918:["Az első világháború áldozatainak emlékműve","A temetőben, a kápolna közelében álló kereszten a radványi áldozatok nevei olvashatók.","Évszám nélkül"],
+ randor:["Andorfer Mihály sírja","Az egyszerű fakereszt egy 1945-ben meghalt magyar katona sírját jelöli."],
+ rvoros:["Vörös László sírja","A kápolna mögött nyugszik. 1929-ben született."],
+ rbitter:["A Bitter család síremléke","Bitter László sírján az 1943-ban elesett Istvánról is megemlékeznek."],
  pstone:["Emlékkő a gátszakadásnál","A két kő az 1965. június 15-i gátszakadásra emlékeztet. A töltésen belüli helye becslés."],
  p1918:["Az első világháború hőseinek keresztje","2018-ban avatták fel. A pontos helyét nem sikerült igazolni, a temetőben látható elhelyezés feltételezés."],
  psouth:["Szlovákia legdélibb pontjának jelzése","A Duna partján vörös oszlop jelzi a déli határpont környékét. A jelölést 2024-ben fényképezték.","Évszám nélkül"],

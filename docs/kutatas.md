@@ -427,7 +427,7 @@ A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA]
 
 Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk mellett a forrással. A képük saját rajz, a községi honlapok és az adatbázisok fényképeit csak megnéztük, nem vettük át. Magánszemélyek (adományozók, kőfaragók) nevét nem írjuk ki.
 
-Az oldalon mind a 29 látnivalónak saját lapja van. Ezeket a falu lapján a „Látnivalók ma” fülről, az utolsó fejezetből vagy a szabad bejárásban a tájra tett jelekre kattintva lehet megnyitni. Közvetlen cím is adható, például `?hely=pbar` a pati barlang.
+Az oldalon mind a 60 látnivalónak saját lapja van. Ezeket a falu lapján a „Látnivalók ma” fülről, az utolsó fejezetből vagy a szabad bejárásban a tájra tett jelekre kattintva lehet megnyitni. Közvetlen cím is adható, például `?hely=pbar` a pati barlang.
 
 **A hely jele.** *OSM*: az OpenStreetMap pontja vagy épülete. *Légi fotó*: saját leolvasás a 2023-as szlovák légi felvételről (© GKÚ, NLC, CC BY 4.0). *Nincs*: a pontos helyét nem találtuk, ezért nincs a térképen.
 
@@ -499,6 +499,8 @@ A múzeum és a két kilátó alaprajzához a 2023-as légi felvételt használt
 | A zsitvatoroki béke emlékműve | 2006, az 1606-os béke 400. évfordulójára. Kerek mészkőasztal fölött három lábú acélív hat haranggal: a három ág a két hadviselő fél és a közvetítő, a harangok a béke harangjai, a félhold a török korra utal. A hagyomány szerint itt állt a béke öreg tölgye az 1940-es évekig | OSM | 🟦 | [Köztérkép][kt_beke] |
 | Második világháborús emlékmű | 1945 márciusában itt szállt partra a szovjet flottilla. Obeliszk, bevésett horgonnyal, csillaggal és az 1945. március 28-i dátummal; az állításának évét nem találtuk | OSM | 🟦 | [Dunaradvány község][rad_o], [vets.cz][vets_rad] |
 
+A [Neszmély és Dunaradvány közti komp](https://internet.kozut.hu/2023/06/30/video-bejartuk-a-vadonatuj-dunaradvany-neszmely-komp-minden-szegletet/) 2023-tól a zsitvatői partszakasznál látható, kikötött helyzetben. A rámpa tájolása és a hajó részletei közelítőek.
+
 ### Dunaradvány
 
 | Látnivaló | Mikor és miért | Hely | Jel | Forrás, megjegyzés |
@@ -508,6 +510,8 @@ A múzeum és a két kilátó alaprajzához a 2023-as légi felvételt használt
 | A második világháború áldozatainak emlékoszlopa | 1994, a református templom mellett, a Duna-parton | OSM | 🟦 | [vets.cz][vets_rad] |
 
 ---
+
+A Duna-parti Baróti-kopjafa évére az [SZMMI](https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-emlekkopjafa/) 1999-et, a [Köztérkép](https://www.kozterkep.hu/7223/baroti-szabo-david-emlekkopjafaja) 1989-et ad meg. A modellben 1999-től jelenik meg. A [Hídverő Napok oszlopa](https://csemadok.sk/emlekhelyek/emlekhelyek/kopjafa-a-hidvero-napok-alkalmabol/) 2006-os. A temetői háborús kereszthez, Andorfer Mihály, Vörös László és a Bitter család síremlékéhez a [vets.cz fényképeit és helyleírásait][vets_rad] használtuk. A temetőben a helyek közelítőek.
 
 ## 13. Nyitott kérdések
 

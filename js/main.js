@@ -58,7 +58,7 @@ A.when=(v,S)=>{A.village(v,'e');if(!G){return}const s0=A.S;G.ahead(S-2,S+2);vfre
 // Álló képernyőn az adatlap fölötti szabad terület és a kép szélessége is határt szab.
 function sightScale(r,icon){
   if(!small())return r.pk||1;
-  const wide=icon==='bath'||icon==='museum'||icon==='fort';
+  const wide=icon==='bath'||icon==='museum'||icon==='fort'||icon==='bridge';
   const width=icon==='manor'?1.06:wide?.92:.72;
   const height=Math.max(.35,1+2*r.oy-60/innerHeight);
   return clamp(Math.max(width*innerHeight/innerWidth,.98/height),1,2.6)

@@ -350,7 +350,7 @@ export function landmarks(C){const M=C.M,g=new THREE.Group(),a=(fn,x,z,ry,y0,y1=
     m.geometry.getAttribute('aT').setX(0,s-2.61);
   };
   for(const {k,x,z,start,ry} of SIGHTS)if(start){
-    const dy=k==='pstone'?terrainBase(...dikeAt(x))+3.4-ground(x,z):0;
+    const dy=k==='pstone'?terrainBase(...dikeAt(x))+3.4-ground(x,z):k==='zferry'?.05-ground(x,z):0;
     opened(B=>B.with({w:0},()=>B.at(0,dy,0,0,()=>models[k](B))),x,z,ry,start,1000,7);
   }
   opened(museum,-4829.4,-444.9,-.35,2013,3800,14);

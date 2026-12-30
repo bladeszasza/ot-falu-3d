@@ -38,6 +38,13 @@ ev:{z1075:'L’abbazia riceve undici pescatori',z1158:'Si riscuote il pedaggio; 
  i1268:'Prima menzione sicura',i1590:'Gran parte è distrutta; restano venti case abitabili',i1615:'Forse abbandonato: le fonti non concordano',i1720:'Chiesa nuova, il villaggio rivive',i1763:'Terremoto, chiesa danneggiata',i1822:'Terremoto: 16 case restano intatte',i1899:'Brucia quasi metà villaggio',i1899b:'Una settimana dopo, alluvione',i1930:'2363 abitanti, il massimo',i1947:'148 famiglie trasferite',i1965:'Alluvione: crollano 273 case',
  p1268:'Prima menzione sicura',p1532:'Bruciato',p1615:'Villaggio abbandonato',p1760:'Nuovo villaggio, un chilometro più a est',p1876:'La piena di ghiaccio abbatte case',p1926:'Rottura dell’argine',p1942:'Piena di ghiaccio',p1947:'24 famiglie portate in Boemia',p1965:'Alluvione: crollano 99 case'},
 si:{
+ zferry:["Traghetto Neszmély–Radvaň","Il collegamento è stato inaugurato nel giugno 2023. Il traghetto di oltre 42 metri è ormeggiato a Žitava."],
+ rpost:["Cippo della festa dell’amicizia","Un palo di legno intagliato poggia su una base circolare in pietra."],
+ rbar:["Cippo di Dávid Baróti Szabó","Lo scolpì Szilveszter Sidó. Le fonti indicano due anni diversi per la posa.","1989 / 1999"],
+ r1918:["Monumento alla prima guerra mondiale","La croce vicino alla cappella del cimitero reca i nomi delle vittime locali.","Senza data"],
+ randor:["Tomba di Mihály Andorfer","Una croce di legno indica la tomba di un soldato ungherese morto nel 1945."],
+ rvoros:["Tomba di László Vörös","Nacque nel 1929 ed è sepolto dietro la cappella."],
+ rbitter:["Tomba della famiglia Bitter","La tomba di László ricorda anche István, caduto nel 1943."],
  pstone:["Memoriale della rotta dell’argine","Due pietre ricordano il cedimento del 15 giugno 1965. La posizione è indicativa."],
  p1918:["Croce ai caduti della prima guerra mondiale","Inaugurata nel 2018. La collocazione nel cimitero è ipotetica."],
  psouth:["Punto più a sud della Slovacchia","Una foto del 2024 mostra il palo rosso sulla riva del Danubio.","Senza data"],

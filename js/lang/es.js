@@ -38,6 +38,13 @@ ev:{z1075:'La abadía recibe once pescadores',z1158:'Se cobra peaje; en 1373 hay
  i1268:'Primera mención segura',i1590:'Se destruye la mayor parte; quedan veinte casas habitables',i1615:'Quizá abandonado: las fuentes no coinciden',i1720:'Iglesia nueva; el pueblo revive',i1763:'Terremoto, iglesia dañada',i1822:'Terremoto: 16 casas intactas',i1899:'Arde casi la mitad',i1899b:'Inundación una semana después',i1930:'2363 habitantes, el máximo',i1947:'Trasladan a 148 familias',i1965:'Inundación: se hunden 273 casas',
  p1268:'Primera mención segura',p1532:'Quemado',p1615:'Pueblo abandonado',p1760:'Pueblo nuevo, un kilómetro al este',p1876:'La riada de hielo derriba casas',p1926:'Rotura del dique',p1942:'Riada de hielo',p1947:'Llevan a 24 familias a Bohemia',p1965:'Inundación: se hunden 99 casas'},
 si:{
+ zferry:["Ferri de Neszmély a Radvaň","La ruta se inauguró en junio de 2023. El ferri de más de 42 metros aparece atracado en Žitava."],
+ rpost:["Monumento a la fiesta de la amistad","Un poste tallado sobre una base circular de piedra recuerda la fiesta."],
+ rbar:["Memorial de Dávid Baróti Szabó","Szilveszter Sidó talló el poste. Las fuentes difieren sobre el año de instalación.","1989 / 1999"],
+ r1918:["Memorial de la Primera Guerra Mundial","La cruz junto a la capilla del cementerio lleva los nombres de las víctimas locales.","Sin fecha"],
+ randor:["Tumba de Mihály Andorfer","Una cruz de madera señala la tumba de un soldado húngaro fallecido en 1945."],
+ rvoros:["Tumba de László Vörös","Nació en 1929 y está enterrado detrás de la capilla."],
+ rbitter:["Sepultura de la familia Bitter","La tumba de László también recuerda a István, caído en 1943."],
  pstone:["Memorial de la rotura del dique","Dos piedras recuerdan la rotura del 15 de junio de 1965. La posición es aproximada."],
  p1918:["Cruz a los caídos de la Primera Guerra Mundial","Inaugurada en 2018. Su ubicación en el cementerio es una hipótesis."],
  psouth:["Punto más meridional de Eslovaquia","Una fotografía de 2024 muestra el poste rojo a orillas del Danubio.","Sin fecha"],

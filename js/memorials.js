@@ -86,7 +86,7 @@ function crypt(B){
 function post(B,style){
   const tall=style==='charter',war=style==='war',pale=style==='poem';
   const h=tall?4.7:war?2.45:3.34,c=pale?[1.44,.98,.46]:[.86,.42,.235];
-  if(tall)B.t(gray,()=>B.cyl('stone',0,-.45,0,1.64,1.48,.91,18));
+  if(tall||style==='bridge')B.t(gray,()=>B.cyl('stone',0,-.45,0,1.64,1.48,tall?.91:.6,18));
   else slab(B,gray,0,-.55,0,1.41,.7,1.27);
   const base=tall?.46:.15;
   B.t(c,()=>{
@@ -256,7 +256,71 @@ function marker(B){
   }
   slab(B,red,0,4.31,0,.2,.17,.28,'plain');
 }
+// A 2023-ban átadott Neszmély–Dunaradvány komp a zsitvatői partnál.
+// A parton a rámpa, a hajón a jobb oldalra húzott felépítmény és az átjárható fedélzet látszik.
+function ferry(B){
+  const white=[.93,.96,.96],steel=[.32,.37,.39],deck=[.47,.5,.5],glass=[.095,.19,.22];
+  slab(B,gray,0,-1.7,-28,13,2.38,15);
+  for(const s of [-1,1]){
+    B.beam('render',[3.23*s,.24,-31],[3.23*s,4.35,-62],6.55,1.3);
+    for(let i=0;i<5;i++){
+      const z=-25-i*4;
+      slab(B,iron,s*5.36,.68,z,.45,1.15,.42,'plain');
+      slab(B,light,s*5.36,1.21,z,.51,.26,.48,'plain');
+    }
+  }
+  slab(B,steel,0,-1.28,0,10.6,2.14,30,'plain',.32);
+  slab(B,deck,0,.82,0,10.8,.18,30,'plain');
+  for(const s of [-1,1]){
+    B.t(steel,()=>B.beam('plain',[0,.89,s*14.75],[0,.66,s*21.4],8.6,.24));
+    for(const t of [-1,1]){
+      B.t(white,()=>B.beam('plain',[t*4.8,1,s*11],[t*4.24,5.25,s*14.64],.31,.27));
+      B.pole('plain',[t*4.24,5.25,s*14.64],[t*4.04,.79,s*21.23],.038);
+      slab(B,white,t*4.72,1,s*14.43,.21,4.33,.24,'plain');
+    }
+    slab(B,white,4.1,1,s*9,2.12,1.27,10.99,'plain');
+    slab(B,gold,s*2.88,1,0,.113,.013,29,'plain');
+    if(s>0)for(let j=0;j<15;j++){
+      const z=-14+2*j;
+      slab(B,white,-5.17,1,z,.066,1.13,.066,'plain');
+      if(j%2===0)B.t(iron,()=>B.ball('plain',-5.3,.57,z,.21,.53,.47));
+    }
+    slab(B,white,-5.17,s>0?2.12:1.55,0,.074,.071,28,'plain');
+  }
+  slab(B,white,3.8,1,0,3.03,3.57,9,'plain');
+  slab(B,steel,3.77,4.57,0,3.68,.17,10.8,'plain');
+  slab(B,white,3.78,4.7,0,2.79,2.4,4.15,'plain');
+  slab(B,steel,3.78,7.1,0,3.37,.19,4.75,'plain');
+  for(const s of [-1,1]){
+    for(let j=-2;j<=2;j++)slab(B,glass,3.8+s*1.52,2.72,j*1.49,.07,1.2,1.14,'plain');
+    for(let j=-1;j<=1;j++){
+      slab(B,glass,3.78+s*1.42,5.46,j*1.29,.08,1.52,1.14,'plain');
+      slab(B,glass,3.78+.87*j,5.46,s*2.09,.77,1.52,.07,'plain');
+    }
+    slab(B,white,3.78,7.28,s*1.78,.09,1.23,.09,'plain');
+    B.t(white,()=>B.ball('plain',3.78,8.52,s*1.78,.19));
+  }
+}
+function fallen(B,k){
+  slab(B,gray,0,-.47,.38,1.93,.62,2.38);
+  slab(B,[.29,.29,.27],0,.15,.38,1.71,.074,2.19,'stone');
+  if(k==='andor'){
+    kk(B,'wood',.16,1.37,.11,.115,.39,[.45,.32,.24]);
+    plaque(B,0,.81,.068,.37,.25,3,gray);
+  }else{
+    slab(B,gray,0,.19,-.45,1.62,1.02,.29);
+    slab(B,ink,0,1.21,-.45,1.71,.055,.34);
+    if(k==='bitter'){
+      for(const s of [-1,1])B.t(gray,()=>B.beam('render',[0,1.54,-.45],[s*.89,1.25,-.45],.09,.43));
+      for(const s of [-1,1])slab(B,gray,.78*s,.2,-.44,.14,1.05,.41);
+    }
+    sorok(B,-.56,.56,.41,1.08,-.301,k==='bitter'?7:5,ink);
+  }
+  flowers(B,.49,.5,.24);
+}
 export const models={
+  zferry:ferry,rpost:B=>post(B,'bridge'),rbar:B=>post(B,'poem'),r1918:B=>warCross(B,false),
+  randor:B=>fallen(B,'andor'),rbitter:B=>fallen(B,'bitter'),rvoros:B=>fallen(B,'voros'),
   pstone:stonePair,p1918:B=>warCross(B,true),psouth:marker,
   icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,inadai:B=>grave(B,'pink'),iniche:B=>mary(B,true),
   igate:gate,i1848:B=>post(B,'dark'),ihidfa:B=>post(B,'poem'),ikut:spring,imaria: B=>mary(B),

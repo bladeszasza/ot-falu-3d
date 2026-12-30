@@ -38,6 +38,13 @@ ev:{z1075:'The abbey is given eleven fishermen',z1158:'Toll is collected; a ferr
  i1268:'First certain mention',i1590:'Most of it is destroyed; twenty habitable houses are left',i1615:'Perhaps deserted: the sources disagree',i1720:'A new church; the village lives again',i1763:'Earthquake damages the church',i1822:'Earthquake: 16 houses stay intact',i1899:'Nearly half burns down',i1899b:'Flood a week later',i1930:'2,363 people, the peak',i1947:'148 families are moved away',i1965:'Flood: 273 houses collapse',
  p1268:'First certain mention',p1532:'Burnt down',p1615:'Deserted village',p1760:'New village, one kilometre further east',p1876:'Ice flood knocks houses down',p1926:'Dike breach',p1942:'Ice flood',p1947:'24 families are taken to Bohemia',p1965:'Flood: 99 houses collapse'},
 si:{
+ zferry:["Neszmély–Radvaň ferry","The crossing opened in June 2023. The ferry is over 42 metres long and is shown moored on the Žitava side."],
+ rpost:["Friendship festival memorial","A carved post on a circular stone base commemorates the festival."],
+ rbar:["Memorial to Dávid Baróti Szabó","Szilveszter Sidó carved the post. Sources give two different dates for its installation.","1989 / 1999"],
+ r1918:["First World War memorial","The cross near the cemetery chapel bears the names of villagers who died in the war.","Undated"],
+ randor:["Grave of Mihály Andorfer","A wooden cross marks the grave of a Hungarian soldier who died in 1945."],
+ rvoros:["Grave of László Vörös","Born in 1929, he is buried behind the chapel."],
+ rbitter:["Bitter family memorial","László Bitter’s grave also commemorates István, who fell in 1943."],
  pstone:["Dike breach memorial","Two stones mark the breach of 15 June 1965. The position on the dike is approximate."],
  p1918:["First World War memorial cross","Unveiled in 2018. The cemetery setting is an estimate, as the exact location is unknown."],
  psouth:["Southernmost point of Slovakia","A 2024 photograph shows this red marker on the Danube bank.","Undated"],

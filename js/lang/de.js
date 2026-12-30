@@ -38,6 +38,13 @@ ev:{z1075:'Die Abtei erhält elf Fischer',z1158:'Zoll wird erhoben, 1373 auch ei
  i1268:'Erste sichere Erwähnung',i1590:'Der größere Teil geht unter, zwanzig bewohnbare Häuser bleiben',i1615:'Vielleicht verlassen: Die Quellen sind uneinig',i1720:'Neue Kirche, das Dorf lebt wieder',i1763:'Erdbeben beschädigt die Kirche',i1822:'Erdbeben: 16 Häuser bleiben heil',i1899:'Fast die Hälfte brennt ab',i1899b:'Eine Woche später Hochwasser',i1930:'2363 Einwohner, die meisten',i1947:'148 Familien werden umgesiedelt',i1965:'Hochwasser: 273 Häuser stürzen ein',
  p1268:'Erste sichere Erwähnung',p1532:'Niedergebrannt',p1615:'Verlassenes Dorf',p1760:'Neues Dorf, einen Kilometer weiter östlich',p1876:'Eishochwasser reißt Häuser um',p1926:'Dammbruch',p1942:'Eishochwasser',p1947:'24 Familien kommen nach Böhmen',p1965:'Hochwasser: 99 Häuser stürzen ein'},
 si:{
+ zferry:["Fähre Neszmély–Radvaň","Die Verbindung wurde im Juni 2023 eröffnet. Die über 42 Meter lange Fähre liegt hier am Ufer von Žitava."],
+ rpost:["Gedenkpfahl zum Freundschaftsfest","Der geschnitzte Holzpfahl steht auf einem runden Steinsockel."],
+ rbar:["Gedenkpfahl für Dávid Baróti Szabó","Szilveszter Sidó schnitzte den Pfahl. Die Quellen nennen zwei verschiedene Jahre.","1989 / 1999"],
+ r1918:["Denkmal des Ersten Weltkriegs","Das Kreuz an der Friedhofskapelle trägt die Namen der örtlichen Kriegsopfer.","Undatiert"],
+ randor:["Grab von Mihály Andorfer","Ein Holzkreuz kennzeichnet das Grab eines 1945 gestorbenen ungarischen Soldaten."],
+ rvoros:["Grab von László Vörös","Er wurde 1929 geboren und ist hinter der Kapelle bestattet."],
+ rbitter:["Grabmal der Familie Bitter","Das Grab von László erinnert auch an den 1943 gefallenen István."],
  pstone:["Denkmal am Deichbruch","Zwei Steine erinnern an den Deichbruch vom 15. Juni 1965. Die Lage ist geschätzt."],
  p1918:["Gedenkkreuz für die Gefallenen des Ersten Weltkriegs","2018 eingeweiht. Die Platzierung auf dem Friedhof ist eine Annahme."],
  psouth:["Südlichster Punkt der Slowakei","Ein Foto von 2024 zeigt den roten Pfahl am Donauufer.","Undatiert"],

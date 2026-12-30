@@ -38,6 +38,13 @@ ev:{z1075:'De abdij krijgt elf vissers',z1158:'Er wordt tol geheven; in 1373 ook
  i1268:'Eerste zekere vermelding',i1590:'Het grootste deel verdwijnt, twintig bewoonbare huizen blijven over',i1615:'Misschien verlaten: de bronnen verschillen',i1720:'Nieuwe kerk, het dorp leeft weer',i1763:'Aardbeving beschadigt de kerk',i1822:'Aardbeving: 16 huizen blijven heel',i1899:'Bijna de helft brandt af',i1899b:'Een week later overstroming',i1930:'2363 inwoners, het hoogste aantal',i1947:'148 gezinnen moeten verhuizen',i1965:'Overstroming: 273 huizen storten in',
  p1268:'Eerste zekere vermelding',p1532:'Platgebrand',p1615:'Verlaten dorp',p1760:'Nieuw dorp, een kilometer oostelijker',p1876:'IJsvloed duwt huizen om',p1926:'Dijkdoorbraak',p1942:'IJsvloed',p1947:'24 gezinnen worden naar Bohemen gebracht',p1965:'Overstroming: 99 huizen storten in'},
 si:{
+ zferry:["Veerpont Neszmély–Radvaň","De verbinding opende in juni 2023. De ruim 42 meter lange pont ligt hier aangemeerd bij Žitava."],
+ rpost:["Gedenkpaal voor het vriendschapsfeest","De bewerkte houten paal staat op een ronde stenen voet."],
+ rbar:["Gedenkpaal voor Dávid Baróti Szabó","Szilveszter Sidó maakte het houtsnijwerk. De bronnen geven twee verschillende jaartallen.","1989 / 1999"],
+ r1918:["Monument voor de Eerste Wereldoorlog","Op het kruis bij de kerkhofkapel staan de namen van de plaatselijke slachtoffers.","Zonder datum"],
+ randor:["Graf van Mihály Andorfer","Een houten kruis markeert het graf van een Hongaarse soldaat die in 1945 stierf."],
+ rvoros:["Graf van László Vörös","Hij werd geboren in 1929 en ligt achter de kapel begraven."],
+ rbitter:["Graf van de familie Bitter","Het graf van László herdenkt ook István, die in 1943 sneuvelde."],
  pstone:["Monument voor de dijkbreuk","Twee stenen herinneren aan de dijkbreuk op 15 juni 1965. De plek is bij benadering aangegeven."],
  p1918:["Herdenkingskruis voor de Eerste Wereldoorlog","Onthuld in 2018. De plaats op de begraafplaats is een aanname."],
  psouth:["Zuidelijkste punt van Slowakije","Een foto uit 2024 toont de rode paal op de oever van de Donau.","Zonder datum"],
