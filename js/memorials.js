@@ -55,23 +55,6 @@ function bust(B){
   });
   flowers(B,.42,.42,.26);
 }
-function grave(B,variant){
-  const c=variant==='pair'?gray:pink;
-  const one=()=>{
-    lep(B,'render',.96,.46,2,.125,.095,c);
-    slab(B,c,0,.25,0,.89,1.23,.29);
-    B.t(c,()=>B.ball('render',0,1.4,0,.446,.37,.145));
-    sorok(B,-.34,.34,.47,1.34,.15,9,ink);
-    if(variant!=='pair')kk(B,'render',1.62,.86,.148,.16,.34,c,.56);
-    else for(const s of [-1,1]){
-      slab(B,c,s*.43,.24,0,.1,1.3,.33);
-      slab(B,c,s*.43,1.54,0,.16,.12,.37);
-    }
-    flowers(B,.38,.28,.22);
-  };
-  if(variant==='pair')for(const s of [-1,1])B.at(.69*s,0,0,0,one);
-  else one();
-}
 function crypt(B){
   slab(B,gray,0,-.64,0,4.2,.83,3.54);
   slab(B,light,0,.19,0,3.89,2.54,3.1);
@@ -301,29 +284,11 @@ function ferry(B){
     B.t(white,()=>B.ball('plain',3.78,8.52,s*1.78,.19));
   }
 }
-function fallen(B,k){
-  slab(B,gray,0,-.47,.38,1.93,.62,2.38);
-  slab(B,[.29,.29,.27],0,.15,.38,1.71,.074,2.19,'stone');
-  if(k==='andor'){
-    kk(B,'wood',.16,1.37,.11,.115,.39,[.45,.32,.24]);
-    plaque(B,0,.81,.068,.37,.25,3,gray);
-  }else{
-    slab(B,gray,0,.19,-.45,1.62,1.02,.29);
-    slab(B,ink,0,1.21,-.45,1.71,.055,.34);
-    if(k==='bitter'){
-      for(const s of [-1,1])B.t(gray,()=>B.beam('render',[0,1.54,-.45],[s*.89,1.25,-.45],.09,.43));
-      for(const s of [-1,1])slab(B,gray,.78*s,.2,-.44,.14,1.05,.41);
-    }
-    sorok(B,-.56,.56,.41,1.08,-.301,k==='bitter'?7:5,ink);
-  }
-  flowers(B,.49,.5,.24);
-}
 export const models={
   zferry:ferry,rpost:B=>post(B,'bridge'),rbar:B=>post(B,'poem'),r1918:B=>warCross(B,false),
-  randor:B=>fallen(B,'andor'),rbitter:B=>fallen(B,'bitter'),rvoros:B=>fallen(B,'voros'),
   pstone:stonePair,p1918:B=>warCross(B,true),psouth:marker,
-  icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,inadai:B=>grave(B,'pink'),iniche:B=>mary(B,true),
+  icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,iniche:B=>mary(B,true),
   igate:gate,i1848:B=>post(B,'dark'),ihidfa:B=>post(B,'poem'),ikut:spring,imaria: B=>mary(B),
-  vbar:poet,vbust:bust,vben:B=>grave(B,'pink'),vpair:B=>grave(B,'pair'),vcrypt:crypt,
+  vbar:poet,vbust:bust,vcrypt:crypt,
   vpost:B=>post(B,'charter'),vwar:B=>post(B,'war'),vcr:B=>crucifix(B,false),vbig:B=>crucifix(B,true)
 };

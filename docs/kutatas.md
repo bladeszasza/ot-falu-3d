@@ -427,7 +427,7 @@ A gőzhajók Bécs és Pest között 1830–31-től jártak rendszeresen ([SITA]
 
 Az oldalon ezek a látnivalók a valódi helyükre kerültek, a leírásuk mellett a forrással. A képük saját rajz, a községi honlapok és az adatbázisok fényképeit csak megnéztük, nem vettük át. Magánszemélyek (adományozók, kőfaragók) nevét nem írjuk ki.
 
-Az oldalon mind a 60 látnivalónak saját lapja van. Ezeket a falu lapján a „Látnivalók ma” fülről, az utolsó fejezetből vagy a szabad bejárásban a tájra tett jelekre kattintva lehet megnyitni. Közvetlen cím is adható, például `?hely=pbar` a pati barlang.
+Az oldalon mind az 54 látnivalónak saját lapja van. Ezeket a falu lapján a „Látnivalók ma” fülről, az utolsó fejezetből vagy a szabad bejárásban a tájra tett jelekre kattintva lehet megnyitni. Közvetlen cím is adható, például `?hely=pbar` a pati barlang.
 
 **A hely jele.** *OSM*: az OpenStreetMap pontja vagy épülete. *Légi fotó*: saját leolvasás a 2023-as szlovák légi felvételről (© GKÚ, NLC, CC BY 4.0). *Nincs*: a pontos helyét nem találtuk, ezért nincs a térképen.
 
@@ -488,7 +488,7 @@ A múzeum és a két kilátó alaprajzához a 2023-as légi felvételt használt
 | Szentháromság-templom | 18. századi barokk temetőkápolna. A tornyot 1945 után építették hozzá. A modellben 1946-tól látható, az építés pontos évét nem ismerjük | OSM | 🟦 | [Virt község][virt_o], [Pamiatky na Slovensku](https://www.pamiatkynaslovensku.sk/virt-kostol-najsvatejsej-trojice) |
 | Baróti Szabó Dávid sírja | költő, nyelvújító, jezsuita (1739–1819); 1799-től haláláig Virten élt egykori tanítványánál. A sír nemzeti kulturális emlék | SZMMI | 🟦 | [Virt község][virt_o] és [SZMMI](https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-sirja/) |
 | A Fő utca emlékei | [A költő mellszobra](https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-mellszobra/) és [a falu első említésének kopjafája](https://csemadok.sk/emlekhelyek/emlekhelyek/kopjafa-a-telepules-elso-irasos-emlitesenek-evfordulojara-virten/) | SZMMI | 🟦 | A kopjafát 2004-ben állították |
-| A temető további emlékei | Pyber Benedek, a családi kripta, Polony és Kuppis síremlékei, háborús kopjafa | SZMMI | 🟦 | Az adatlapokon a közvetlen források |
+| A temető további emlékei | A Pyber család sírkamrája és a háborús kopjafa | SZMMI | 🟦 | Az adatlapokon a közvetlen források |
 | A templom feszülete és a temetői nagykereszt | Mindkettőt felsorolja a község | becsült | 🟦 | [Virt község][virt_o]. A pontos forma bizonytalan. A keltezetlen emlékeknél 2021 a megjelenítés választott határa |
 | Pyber-kastély | 1720 körül kéttornyú kúria. A 19. század elején csatlakozott hozzá a második szárny és a négyoszlopos udvari bejárat. Az idővonalon 1810 a bővítés becsült éve. A homlokzat színei, a nyílások kiosztása, az oszlopcsarnok méretei és a park fái közelítőek. | [OSM][virt_osm] | 🟦 | [Virt község][virt_o], [műemléki leírás és fotók][virt_kast], [ortofotó © GKÚ Bratislava, NLC][virt_ortho] |
 
@@ -511,7 +511,7 @@ A [Neszmély és Dunaradvány közti komp](https://internet.kozut.hu/2023/06/30/
 
 ---
 
-A Duna-parti Baróti-kopjafa évére az [SZMMI](https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-emlekkopjafa/) 1999-et, a [Köztérkép](https://www.kozterkep.hu/7223/baroti-szabo-david-emlekkopjafaja) 1989-et ad meg. A modellben 1999-től jelenik meg. A [Hídverő Napok oszlopa](https://csemadok.sk/emlekhelyek/emlekhelyek/kopjafa-a-hidvero-napok-alkalmabol/) 2006-os. A temetői háborús kereszthez, Andorfer Mihály, Vörös László és a Bitter család síremlékéhez a [vets.cz fényképeit és helyleírásait][vets_rad] használtuk. A temetőben a helyek közelítőek.
+A Duna-parti Baróti-kopjafa évére az [SZMMI](https://csemadok.sk/emlekhelyek/emlekhelyek/baroti-szabo-david-emlekkopjafa/) 1999-et, a [Köztérkép](https://www.kozterkep.hu/7223/baroti-szabo-david-emlekkopjafaja) 1989-et ad meg. A modellben 1999-től jelenik meg. A [Hídverő Napok oszlopa](https://csemadok.sk/emlekhelyek/emlekhelyek/kopjafa-a-hidvero-napok-alkalmabol/) 2006-os. A temetői háborús kereszthez a [vets.cz fényképeit és helyleírásait][vets_rad] használtuk. A temetőben a helyek közelítőek.
 
 ## 13. Nyitott kérdések
 
