@@ -21,8 +21,67 @@ export function rapids(x,y,z,ry,w,l,S){const G=new THREE.PlaneGeometry(1,1,24,24
       }`});const q=new THREE.Mesh(G,m);q.position.set(x,y,z);q.rotation.y=ry;q.frustumCulled=false;q.renderOrder=4;return q}
 // madárraj: kör, amelyen repülnek: {x,y,z,r,n,s,v}
 export function birds(L,col=[.16,.16,.17]){const n=L.reduce((s,e)=>s+e.n,0),A=new Float32Array(n*4),B=new Float32Array(n*4),r=rng(n);let i=0;for(const e of L)for(let k=0;k<e.n;k++){A.set([e.x,e.y+(r()-.5)*e.r*.12,e.z,e.r*(.85+r()*.3)],i*4);B.set([e.a0!=null?e.a0+r()*.35:r()*6.283,e.v||.12,e.s||1,r()],i*4);i++}
-  const G=new THREE.InstancedBufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(new Float32Array([0,0,.5,0,0,-.35,1.1,0,-.05, 0,0,.5,-1.1,0,-.05,0,0,-.35]),3));G.setAttribute('aA',new THREE.InstancedBufferAttribute(A,4));G.setAttribute('aB',new THREE.InstancedBufferAttribute(B,4));
-  const m=new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,vertexShader:'attribute vec4 aA,aB;uniform float uTime;varying vec3 vWp;void main(){float a=aB.x+uTime*aB.y;vec3 p=position*aB.z;p.y+=abs(position.x)*aB.z*(.15+.55*sin(uTime*(5.+aB.w*3.)+aB.w*20.));float c=cos(-a),s=sin(-a);p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z);p+=vec3(aA.x+cos(a)*aA.w,aA.y+sin(uTime*.4+aB.w*9.)*2.,aA.z+sin(a)*aA.w);vWp=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',fragmentShader:`uniform vec3 uCam;varying vec3 vWp;${HAZE}void main(){gl_FragColor=vec4(haze(vec3(${col.join()})*(.4+uHor),vWp,uCam),1.);
+  // A törzs, a csőr, a legyezőfarok és a két ívelt szárny egyetlen közös háló.
+  // A helyi +z a csőr iránya. A negyedik érték a tollazat relatív világossága.
+  const pos=[],light=[],index=[];
+  function strip(rows){
+    let prev=null;
+    for(const row of rows){
+      const offset=light.length;
+      for(const [x,y,z,t] of row){pos.push(x,y,z);light.push(t)}
+      if(prev!==null)for(let k=1;k<row.length;k++){
+        index.push(prev+k-1,offset+k-1,prev+k,prev+k,offset+k-1,offset+k);
+      }
+      prev=offset;
+    }
+  }
+  for(const s of [-1,1]){
+    strip([[-.31,.02,.036,.03],[-.08,0,.086,.084],[.104,.01,.084,.093],
+      [.224,.038,.057,.062],[.302,.046,.048,.048],[.342,.04,.027,.02],[.413,.022,.002,.003]]
+      .map(([z,y,w,h])=>[[0,y+h,z,1.08],[s*w,y,z,.85],[0,y-h,z,.68]]));
+    strip([[.047,.015,.145,-.143],[.28,.071,.188,-.142],[.51,.086,.206,-.087],
+      [.72,.061,.14,-.098],[.91,.02,.036,-.12],[1.09,-.015,-.111,-.125]]
+      .map(([x,y,f,b])=>[[s*x,y,f,1.08],[s*x,y+.032*(1-x*.85),.58*f+.42*b,.95],[s*x,y-.01,b,.67]]));
+  }
+  strip([[[0,.03,-.21,.85],[0,.045,-.485,.78]],
+    [[-.058,.01,-.205,.9],[-.142,.022,-.45,.64]]]);
+  strip([[[0,.03,-.21,.85],[0,.045,-.485,.78]],
+    [[.058,.01,-.205,.9],[.142,.022,-.45,.64]]]);
+  const G=new THREE.InstancedBufferGeometry();
+  G.setIndex(index);
+  G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  G.setAttribute('aLight',new THREE.Float32BufferAttribute(light,1));
+  G.setAttribute('aA',new THREE.InstancedBufferAttribute(A,4));
+  G.setAttribute('aB',new THREE.InstancedBufferAttribute(B,4));
+  const m=new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,vertexShader:`
+    attribute vec4 aA,aB;
+    attribute float aLight;
+    uniform float uTime;
+    varying vec3 vWp;
+    varying float vLight;
+    void main(){
+      float a=aB.x+uTime*aB.y, dir=sign(aB.y);
+      vec3 p=position;
+      // A csukló vezeti a csapást, a szárnyvég késve követi. Közben rövid siklások.
+      float wing=max(0.,abs(p.x)-.09),tip=smoothstep(.30,1.,wing);
+      float phase=uTime*(7.+aB.w*3.)/sqrt(aB.z)+aB.w*20.;
+      float beat=smoothstep(-.55,.18,sin(uTime*(.82+.31*aB.w)+aB.w*19.));
+      float flap=.075+beat*(.48*sin(phase-.76*tip)+.075);
+      p.y+=wing*flap;
+      p.x*=1.-.52*flap*flap*smoothstep(0.,.75,wing);
+      p.z-=.072*beat*tip*cos(phase);
+      // A kör belseje felé dől, a csőre mindig a pálya érintője felé néz.
+      float bank=dir*clamp(aA.w*aB.y*aB.y*.087,.045,.36);
+      p.xy=mat2(cos(bank),sin(bank),-sin(bank),cos(bank))*p.xy;
+      vec2 radial=vec2(cos(a),sin(a));
+      p.xz=dir*(p.x*radial+p.z*vec2(-radial.y,radial.x));
+      p*=aB.z;
+      p+=vec3(aA.x+radial.x*aA.w,aA.y+sin(uTime*.4+aB.w*9.)*2.,aA.z+radial.y*aA.w);
+      vWp=p;
+      vLight=aLight;
+      gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+    }`,fragmentShader:`uniform vec3 uCam;varying vec3 vWp;varying float vLight;${HAZE}
+  void main(){gl_FragColor=vec4(haze(vec3(${col.join()})*(.4+uHor)*vLight,vWp,uCam),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   }`});const q=new THREE.Mesh(G,m);q.frustumCulled=false;return q}
