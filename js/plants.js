@@ -143,6 +143,11 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
   for(const [x,z,size] of [[115,413,.76],[117,421,.46],[121,436,.53],[128,418,.31]]){
     l.push(['oak',x,z,size,6,,toS(1970)]);
   }
+  // Az izsai Hídverő-oszlophoz két sövény között vezet a járda.
+  const path=SIGHTS.find(s=>s.k==='ihidfa');
+  for(const s of [-1,1])for(let i=0;i<8;i++){
+    l.push(['bush',path.x+s*(1.09+.085*Math.sin(i*3)),path.z-1.42+i*.567,.276+.035*Math.cos(i*6+s),6,,toS(path.start)]);
+  }
   // A virti kastély parkjának becsült lombkoronái a légifotó nyomán.
   for(const [x,z,size] of [[-25,5,1.08],[-21,12,.85],[-17,-10,.93],[-24,-16,1.15],[-14,-21,.89],
     [-8,18,1.1],[1,21,.85],[8,23,1.04],[14,20,.62],[-9,-28,.76],[-19,20,.8]]){
