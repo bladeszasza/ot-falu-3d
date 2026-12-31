@@ -150,7 +150,10 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
   }
   // Az új kilátók, a múzeum udvara és a fürdő szabadon maradnak. Utólag szűrünk,
   // hogy a véletlen számsor és a többi falu fái ne változzanak meg.
+  const hidvero=SIGHTS.find(s=>s.k==='rpost');
   return billboards(l.filter(([,x,z])=>{
+    // A Duna-parti füzek ágai ne takarják el a Hídverő Napok oszlopát.
+    if(Math.abs(x-hidvero.x)<6.8 && z>hidvero.z-6 && z<hidvero.z+21)return false;
     if(x>2415&&x<2441&&z>-670&&z<-642)return false; // szabad rálátás az udvarra
     if(izaTowers.some(t=>Math.abs(x-t.x)<15&&Math.abs(z-t.z)<15))return false;
     if(Math.abs(x+4827)<22&&Math.abs(z+449)<30){
