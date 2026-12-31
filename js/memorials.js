@@ -1,4 +1,6 @@
 import {baroti} from './baroti.js';
+import {cemeteryMary} from './iza-saints.js';
+import {crypt} from './pyber-crypt.js';
 import {izaMary} from './iza-mary.js';
 // Köztéri emlékek. A +z néz a néző felé. A táblákon a sorok helyét jelezzük.
 import {roof} from './houses.js';
@@ -30,17 +32,6 @@ function poet(B){
   laurel(B,2.07,-.15);
   sorok(B,-.31,.31,.89,1.68,-.155,7,gold);
   flowers(B,.48,.12,.21);
-}
-function crypt(B){
-  slab(B,gray,0,-.64,0,4.2,.83,3.54);
-  slab(B,light,0,.19,0,3.89,2.54,3.1);
-  slab(B,gray,0,2.73,0,4.24,.26,3.5);
-  for(const s of [-1,1]){
-    slab(B,gray,1.73*s,.18,1.6,.27,2.54,.25);
-    slab(B,[.22,.25,.25],.404*s,.19,1.57,.79,1.94,.08,'plain');
-    B.at(.404*s,0,1.63,0,()=>kk(B,'plain',1.37,.6,.052,.045,.18,iron));
-  }
-  sorok(B,-.78,.78,2.2,2.36,1.56,1,ink);
 }
 function post(B,style){
   const tall=style==='charter',war=style==='war',pale=style==='poem';
@@ -132,24 +123,6 @@ function gate(B){
   for(let i=-2;i<=2;i++)B.t(ink,()=>B.ball('plain',i*.43,3.102,.176,.074,.073,.018));
   for(let i=-7;i<=7;i++)for(const s of [-1,1])
     B.t(i%2?[.75,.61,.48]:[.86,.7,.53],()=>B.beam('wood',[i*.18,3.28,s*.64],[i*.18,3.84,0],.19,.1));
-}
-function cemeteryShrine(B){
-  slab(B,pink,0,-.24,0,1.7,.42,1.23);
-  for(const s of [-1,1]){
-    slab(B,light,.57*s,.18,0,.15,1.65,.72);
-    B.t(rust,()=>B.beam('wood',[s*.84,1.66,0],[0,2.78,0],.15,.98));
-    B.beam('render',[s*.55,1.77,0],[0,2.57,0],.18,.7);
-  }
-  kk(B,'plain',2.67,.43,.037,.04,.13,iron);
-  slab(B,light,0,.18,0,1.15,1.59,.08);
-  slab(B,gray,0,.18,.15,1.11,.36,.49);
-  const y=.54,z=.23,r=.8;
-  B.t(light,()=>{
-    B.lathe('plaster',0,z,[[.25*r,y],[.19*r,y+.45*r],[.13*r,y+.73*r],[.193*r,y+.84*r],[.08*r,y+.94*r]],12);
-    B.ball('plaster',0,y+1.052*r,z,.115*r,.168*r,.133*r);
-    for(const s of [-1,1])B.pole('plaster',[s*.135*r,y+.87*r,z],[s*.028*r,y+.69*r,z+.173*r],.073*r,.041*r);
-  });
-  flowers(B,.44,.49,.18);
 }
 function spring(B){
   slab(B,gray,0,-.43,0,4,.5,4);
@@ -290,7 +263,7 @@ function ferry(B){
 export const models={
   zferry:ferry,rpost:B=>post(B,'bridge'),rbar:B=>post(B,'poem'),r1918:B=>warCross(B,false),
   pstone:stonePair,p1918:B=>warCross(B,true),psouth:marker,
-  icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,iniche:cemeteryShrine,
+  icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,iniche:cemeteryMary,
   igate:gate,i1848:B=>post(B,'dark'),ihidfa:B=>post(B,'poem'),ikut:spring,imaria:izaMary,
   vbar:poet,vbust:baroti,vcrypt:crypt,
   vpost:B=>post(B,'charter'),vwar:B=>post(B,'war'),vcr:B=>crucifix(B,false),vbig:B=>crucifix(B,true)
