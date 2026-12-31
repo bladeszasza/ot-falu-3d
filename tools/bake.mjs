@@ -21,7 +21,14 @@ const lake=os.filter(e=>tag(e).name==='Virtské jazero').flatMap(rings);fill(zs,
 const px=([a,b])=>[a*10-O.W/2,b*10-O.H/2];
 export const ZS=[[60,-20],[95,18],[122,28],[150,40],[190,50],[222,72],[232,100],[250,117],[275,98],[300,108],[345,92],[392,80],[436,98],[470,72],[508,62],[528,88],[552,98],[530,148],[572,146],[602,128],[650,120],[700,128],[738,138],[772,162],[812,178],[866,196],[905,205],[950,222],[985,214],[1012,188],[1050,192],[1070,178],[1076,205],[1090,240],[1092,280],[1110,322],[1150,360],[1190,398],[1222,432],[1262,470],[1300,500],[1330,530],[1346,556],[1362,580]].map(px);
 const spl=(P,n=8)=>{const o=[];for(let i=0;i<P.length-1;i++){const[a,b,C,d]=[P[Math.max(0,i-1)],P[i],P[i+1],P[Math.min(P.length-1,i+2)]];for(let k=0;k<n;k++){const t=k/n;o.push([0,1].map(q=>.5*(2*b[q]+(C[q]-a[q])*t+(2*a[q]-5*b[q]+4*C[q]-d[q])*t*t+(3*b[q]-a[q]-3*C[q]+d[q])*t*t*t)))}}o.push(P[P.length-1]);return o};
-const Z=spl(ZS);line(zs,w,h,c,Z,24);
+// A virti üdülősornál az OSM 53584095-ös tópartja a mérvadó.
+// A vázlatos medret ezen az egy szakaszon visszahajlítjuk a tó belsejébe,
+// hogy a 24 m-es sugara se vágjon bele a partba. A két végén az érintő változatlan.
+const Z=spl(ZS).map(([x,z])=>{
+  const u=(x-2430)/560;
+  return [x,z+(u>0&&u<1?100*Math.sin(Math.PI*u)**2:0)];
+});
+line(zs,w,h,c,Z,24);
 for(const e of os){const t=tag(e);if(t.natural==='wetland'&&/Žitavy/.test(t.name||''))fill(zs,w,h,c,rings(e));else if(t.natural==='wetland'||(t.natural==='water'&&!/Duna|Virtsk/.test(t.name||'')&&!/basin|wastewater|reservoir|pond/.test(t.water||'')&&!/kanál/.test(t.name||''))){const R=rings(e);if(R[0].some(p=>p[1]<900))fill(pool,w,h,c,R)}}
 // --- magasság 40 m-en, zajszűrve (a forrás felszínmodell: lombot és házat is tartalmaz)
 const C=40,W=O.W/C+1,H=O.H/C+1;
