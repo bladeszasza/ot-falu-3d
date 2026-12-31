@@ -1,3 +1,4 @@
+import {baroti} from './baroti.js';
 import {izaMary} from './iza-mary.js';
 // Köztéri emlékek. A +z néz a néző felé. A táblákon a sorok helyét jelezzük.
 import {roof} from './houses.js';
@@ -29,32 +30,6 @@ function poet(B){
   laurel(B,2.07,-.15);
   sorok(B,-.31,.31,.89,1.68,-.155,7,gold);
   flowers(B,.48,.12,.21);
-}
-function bust(B){
-  lep(B,'render',1.22,1.06,2,.13,.16,light);
-  B.t(light,()=>B.lathe('render',0,0,[[.46,.25],[.38,1.42],[.4,1.52],[0,1.52]],16));
-  plaque(B,0,.58,.444,.46,.66);
-  B.t(bronze,()=>{
-    B.surf('plain',(u,v)=>{
-      const a=u*2*PI,w=.57-.15*v-.26*v**6;
-      return [cos(a)*w,1.5+v*.54,sin(a)*(.34-.08*v-.11*v**5)];
-    },24,10,{flip:true});
-    B.ball('plain',0,2.09,0,.135,.17,.128);
-    B.ball('plain',0,2.194,.092,.146,.15,.13);
-    B.ball('plain',0,2.285,.022,.187,.246,.184,16);
-    B.ball('plain',0,2.26,.19,.037,.059,.044);
-    for(const s of [-1,1]){
-      for(let i=0;i<5;i++)B.ball('plain',(.17-i*.008)*s,2.155+i*.064,-.037,.071,.112,.148);
-      B.t(iron,()=>B.ball('plain',s*.074,2.3,.194,.04,.019,.016));
-      B.ball('plain',s*.09,2.241,.163,.069,.049,.043);
-      B.beam('plain',[.138*s,2,.185],[.25*s,1.51,.313],.115,.067);
-      B.pole('plain',[.028*s,2.333,.192],[.129*s,2.34,.154],.015,.009);
-    }
-    B.t(iron,()=>B.pole('plain',[-.055,2.157,.217],[.055,2.157,.217],.009));
-    for(let i=0;i<5;i++)B.ball('plain',0,1.92-i*.076,.268+i*.017,.022);
-    for(let i=0;i<3;i++)B.beam('plain',[-.12,1.921-i*.11,.26+i*.02],[.12,1.921-i*.11,.26+i*.02],.018,.02);
-  });
-  flowers(B,.42,.42,.26);
 }
 function crypt(B){
   slab(B,gray,0,-.64,0,4.2,.83,3.54);
@@ -317,6 +292,6 @@ export const models={
   pstone:stonePair,p1918:B=>warCross(B,true),psouth:marker,
   icr78:B=>crucifix(B,true),iwest:marbleCross,ihos:honour,iwar:tablets,iniche:cemeteryShrine,
   igate:gate,i1848:B=>post(B,'dark'),ihidfa:B=>post(B,'poem'),ikut:spring,imaria:izaMary,
-  vbar:poet,vbust:bust,vcrypt:crypt,
+  vbar:poet,vbust:baroti,vcrypt:crypt,
   vpost:B=>post(B,'charter'),vwar:B=>post(B,'war'),vcr:B=>crucifix(B,false),vbig:B=>crucifix(B,true)
 };

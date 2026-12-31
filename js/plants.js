@@ -126,7 +126,7 @@ export function forest(q){const r=rng(11),l=[],free=(x,z,m=6)=>shore(x,z,0)>m&&s
   // A dunaradványi parti sétány és a temető fái.
   for(const [x,z,size] of [[6187,-127,.76],[6196,-128,.83],[6214,-122,.79],[6227,-123,.98],
     [6542,-249,.69],[6557,-256,.84],[6680,-395,.72],[6698,-389,.51],[6721,-417,.79],
-    [2760,-695,.61],[2800,-659,.79]]){
+    [2760,-695,.61],[2806,-654,.62]]){
     l.push(['oak',x,z,size,6,,toS(1960)]);
   }
   // Izsa, a Török híd és a községi emlékek körüli növényzet. A fajok és a helyek becslések.
