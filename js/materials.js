@@ -25,8 +25,34 @@ irradiance+=getHemisphereLightIrradiance(hemisphereLights[0],geometryNormal);
 #endif`,
 SUNSH=`#include <shadowmap_pars_fragment>
 #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS>0
+// A napfény árnyékszélét a térképhez rögzített sátorszűrő lágyítja.
+// Egy bilineáris mintával négy szomszéd súlya összegezhető. A kisebb
+// térképen 4, a részletesebb közelin 9 mintát olvasunk.
+#ifdef SHADOWMAP_TYPE_PCF
+float nearShadow(sampler2DShadow sm,vec2 size,float bias,vec4 coord){
+  vec3 p=coord.xyz/coord.w;
+  vec2 tex=p.xy*size+.5,f=fract(tex),base=floor(tex)-.5;
+  float z=p.z+bias;
+#if NUM_DIR_LIGHT_SHADOWS == 1
+    vec2 l=3.-2.*f,r=1.+2.*f;
+    vec2 a=(base-1.+(2.-f)/l)/size,b=(base+1.+f/r)/size;
+    return (l.x*l.y*texture(sm,vec3(a,z))+r.x*r.y*texture(sm,vec3(b,z))+
+      l.x*r.y*texture(sm,vec3(a.x,b.y,z))+r.x*l.y*texture(sm,vec3(b.x,a.y,z)))/16.;
+#else
+  vec2 l=4.-3.*f,r=1.+3.*f;
+  vec2 a=(base-2.+(3.-2.*f)/l)/size,b=(base+(3.+f)/7.)/size,c=(base+2.+f/r)/size;
+  return (l.y*(l.x*texture(sm,vec3(a,z))+7.*texture(sm,vec3(b.x,a.y,z))+r.x*texture(sm,vec3(c.x,a.y,z)))+
+           7.*(l.x*texture(sm,vec3(a.x,b.y,z))+7.*texture(sm,vec3(b,z))+r.x*texture(sm,vec3(c.x,b.y,z)))+
+          r.y*(l.x*texture(sm,vec3(a.x,c.y,z))+7.*texture(sm,vec3(b.x,c.y,z))+r.x*texture(sm,vec3(c,z))))/144.;
+#endif
+}
+#endif
 float sunShadow(){vec3 a=vDirectionalShadowCoord[0].xyz;float e=max(max(abs(a.x-.5),abs(a.y-.5))*2.,step(1.,a.z)),w=smoothstep(.82,.98,e),s=1.;
+#ifdef SHADOWMAP_TYPE_PCF
+if(w<1.)s=nearShadow(directionalShadowMap[0],directionalLightShadows[0].shadowMapSize,directionalLightShadows[0].shadowBias,vDirectionalShadowCoord[0]);
+#else
 if(w<1.)s=getShadow(directionalShadowMap[0],directionalLightShadows[0].shadowMapSize,1.,directionalLightShadows[0].shadowBias,directionalLightShadows[0].shadowRadius,vDirectionalShadowCoord[0]);
+#endif
 #if NUM_DIR_LIGHT_SHADOWS>1
 if(w>0.){vec3 b=vDirectionalShadowCoord[1].xyz;float g=1.;if(max(abs(b.x-.5),abs(b.y-.5))<.5)g=getShadow(directionalShadowMap[1],directionalLightShadows[1].shadowMapSize,1.,directionalLightShadows[1].shadowBias,directionalLightShadows[1].shadowRadius,vDirectionalShadowCoord[1]);s=mix(s,g,w);}
 #else

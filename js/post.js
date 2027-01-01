@@ -18,8 +18,21 @@ export class Post{
 void main(){float d=textureLod(tD,v,0.).r;if(d>=.99999){gl_FragColor=vec4(1.);return;}vec3 p=vp(v);vec2 e=px;vec3 a=vp(v+vec2(e.x,0.))-p,b=p-vp(v-vec2(e.x,0.)),c=vp(v+vec2(0.,e.y))-p,f=p-vp(v-vec2(0.,e.y));vec3 dx=abs(a.z)<abs(b.z)?a:b,dy=abs(c.z)<abs(f.z)?c:f,n=normalize(cross(dx,dy));
   float z=-p.z,R=clamp(z*ar.x,ar.y,ar.z),rp=min(R/(z*pr.x)*.5,.11),phi=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,s=0.;const int N=10;
   for(int i=0;i<N;i++){float t=(float(i)+.6)/float(N),q=phi+float(i)*2.39996;vec2 o=vec2(cos(q),sin(q)*pr.x/pr.y)*rp*t;vec3 w=vp(v+o)-p;float dd=dot(w,w),nv=dot(w,n)-.012*z*.12-.01;s+=max(nv,0.)/(dd+.02*R*R)*max(0.,1.-dd/(R*R))*R;}
-  float ao=max(0.,1.-s*1.55/float(N));gl_FragColor=vec4(ao,min(z/400.,1.),0.,1.);}`);
-    this.mBl=m(`void main(){vec2 c=texture2D(tA,v).rg;float s=0.,w=0.;for(int i=-3;i<=3;i++){vec2 t=texture2D(tA,v+k.xy*float(i)).rg;float g=exp(-float(i*i)*.16)*max(0.,1.-abs(t.g-c.g)*60./(c.g*8.+.05));s+=t.r*g;w+=g;}gl_FragColor=vec4(s/max(w,1e-3),c.g,0.,1.);}`);
+  // A G és B csatorna együtt tárolja a mélységet. Egy csatorna
+  // 400 méteren csak 1,57 méteres különbséget tudott megkülönböztetni.
+  float ao=max(.16,1.-s*1.62/float(N)),depth=255.*min(z/400.,1.);
+  gl_FragColor=vec4(ao,floor(depth)/255.,fract(depth),1.);}`);
+    this.mBl=m(`float depth(vec3 a){return dot(a.gb,vec2(400.,400./255.));}
+void main(){
+  vec3 c=texture2D(tA,v).rgb;
+  float d=depth(c),s=0.,w=0.;
+  for(int i=-3;i<=3;i++){
+    vec3 t=texture2D(tA,v+k.xy*float(i)).rgb;
+    float g=exp(-float(i*i)*.18)*max(0.,1.-abs(depth(t)-d)/(.044*d+.075));
+    s+=t.r*g;w+=g;
+  }
+  gl_FragColor=vec4(s/max(w,1e-3),c.gb,1.);
+}`);
     this.mDn=m(`vec3 T(vec2 o){return min(texture2D(tA,v+o*k.xy).rgb,vec3(24.));}void main(){vec3 a=T(vec2(-1.,-1.))+T(vec2(1.,-1.))+T(vec2(-1.,1.))+T(vec2(1.,1.)),b=T(vec2(-2.,-2.))+T(vec2(2.,-2.))+T(vec2(-2.,2.))+T(vec2(2.,2.)),c=T(vec2(-2.,0.))+T(vec2(2.,0.))+T(vec2(0.,-2.))+T(vec2(0.,2.));gl_FragColor=vec4(a*.125+b*.03125+c*.0625+T(vec2(0.))*.125,1.);}`);
     this.mUp=m(`vec3 T(vec2 o){return texture2D(tA,v+o*k.xy).rgb;}void main(){vec3 s=(T(vec2(-1.,-1.))+T(vec2(1.,-1.))+T(vec2(-1.,1.))+T(vec2(1.,1.)))+2.*(T(vec2(-1.,0.))+T(vec2(1.,0.))+T(vec2(0.,-1.))+T(vec2(0.,1.)))+4.*T(vec2(0.));gl_FragColor=vec4(s/16.*k.z+texture2D(tB,v).rgb,1.);}`);
     // összerakás: AO csak ott, ahol a pára nem fedi; fényudvar; távoli lágyítás; élesítés; tónusgörbe; peremsötétítés
@@ -27,7 +40,8 @@ void main(){float d=textureLod(tD,v,0.).r;if(d>=.99999){gl_FragColor=vec4(1.);re
 void main(){vec3 c=texture2D(tC,v).rgb;vec3 a=texture2D(tC,v+vec2(px.x,0.)).rgb,b=texture2D(tC,v-vec2(px.x,0.)).rgb,e=texture2D(tC,v+vec2(0.,px.y)).rgb,f=texture2D(tC,v-vec2(0.,px.y)).rgb;vec3 mn=min(c,min(min(a,b),min(e,f))),mx=max(c,max(max(a,b),max(e,f)));
   float d=textureLod(tD,v,0.).r,z=lz(d);c=clamp(c+(c-(a+b+e+f)*.25)*k.w,mn,mx);
   if(fo.y>0.&&d<1.1){float co=smoothstep(fo.x*2.2,fo.x*11.,z)*fo.y;if(co>.01)c=mix(c,texture2D(tS,v).rgb,co);}
-  if(d<.99999){float o=texture2D(tA,v).r;o=mix(1.,o,fo.z*exp(-z*fo.w));float l=dot(c,vec3(.3,.6,.1));c*=mix(vec3(o),mix(vec3(o),vec3(1.),.35),clamp(c/(l*2.+.05),0.,1.));}
+  if(d<.99999){vec3 ao=texture2D(tA,v).rgb;float dz=abs(dot(ao.gb,vec2(400.,400./255.))-min(z,400.));
+    float o=mix(1.,ao.r,fo.z*exp(-z*fo.w)*(1.-smoothstep(.055*z+.09,.18*z+.22,dz)));float l=dot(c,vec3(.3,.6,.1));c*=mix(vec3(o),mix(vec3(o),vec3(1.),.35),clamp(c/(l*2.+.05),0.,1.));}
   c+=texture2D(tB,v).rgb*k.x;vec2 q=(v-.5)*vec2(1.05,.95);c*=1.-k.y*smoothstep(.18,.75,dot(q,q)*2.);
   c=grade(c*expo);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(vec3(.0031308),c));float n=fract(52.9829189*fract(dot(gl_FragCoord.xy+time*37.,vec2(.06711056,.00583715))));gl_FragColor=vec4(c+(n-.5)/255.,1.);}`);un.expo=un.exp;
     // a víz számára: az átlátszatlan világ képe és mélysége a rajzolás közben
