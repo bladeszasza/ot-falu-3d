@@ -4,7 +4,7 @@ import {LM,LID} from './textures.js';
 import {LU,HAZE,CLOUDSH,CLOUDS} from './look.js';
 export{HAZE,CLOUDSH,CLOUDS};
 const v3=()=>new THREE.Vector3(),C=()=>new THREE.Color();
-export const U={uTime:{value:0},uS:{value:0},uCam:{value:v3()},uNoise:{value:null},uWave:{value:null},uArr:{value:null},uGrass:{value:null},
+export const U={uTime:{value:0},uS:{value:0},uCam:{value:v3()},uNoise:{value:null},uWave:{value:null},uArr:{value:null},uSurf:{value:null},uGrass:{value:null},
   uZen:{value:C()},uHor:{value:C()},uSunC:{value:C()},uSunD:{value:v3().set(0,1,0)},uGlow:{value:.5},uFog:{value:.00006},uSnow:{value:0},uWind:{value:1},uMag:{value:1},
   uRect:{value:new THREE.Vector4(0,0,0,0)},...LU};
 // csak a közeli, illetve csak a távoli árnyéktérképbe rajzolt tárgyak
@@ -68,7 +68,7 @@ w=instanceMatrix*w;
 vWp=(modelMatrix*w).xyz;}`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
 uniform float uTime,uS,uSnow;uniform vec3 uCam;uniform sampler2D uNoise;varying vec3 vWp;varying float vChar,vMud;float gSh=1.;
-${layer?`uniform highp sampler2DArray uArr;varying vec2 vU;varying float vPt;flat varying float vL;${LMG}\n#ifdef INST\nvarying vec3 vPc;varying float vHy;flat varying float vRf;\n#endif`:''}
+${layer?`uniform highp sampler2DArray uArr,uSurf;varying vec2 vU;varying float vPt;flat varying float vL;${LMG}\n#ifdef INST\nvarying vec3 vPc;varying float vHy;flat varying float vRf;\n#endif`:''}
 ${HAZE}${CLOUDSH}${fpars}`).replace('#include <lights_fragment_begin>',LIGHTS).replace('#include <shadowmap_pars_fragment>',SUNSH).replace('#include <map_fragment>',`#include <map_fragment>
 ${layer?`{int L=int(vL+.5);vec4 t=texture(uArr,vec3(vU*LM[L],float(L)));diffuseColor.rgb*=t.rgb;float rf=vPt>9.?floor(vPt-9.5):0.;
 #ifdef INST
@@ -96,12 +96,38 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.052,.045,.040)*(.5+1.1*n),vChar*(.50
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.24,.19,.125)*(.6+.8*n),vMud*.62);}`:''}
 ${frag}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 ${nrm}
-${layer?`{float dc=distance(vWp,uCam);if(dc<220.){int L=int(vL+.5);vec2 q=vU*LM[L],qx=dFdx(q),qy=dFdy(q);float h0=texture(uArr,vec3(q,float(L))).a;vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);float hx=dFdx(h0),hy=dFdy(h0);
-// közelről képpontonként mérjük a lejtést, különben a finom erezet kockásan, pontsorosan jelenne meg
-if(dc<36.){hx=textureGrad(uArr,vec3(q+qx,float(L)),qx,qy).a-h0;hy=textureGrad(uArr,vec3(q+qy,float(L)),qx,qy).a-h0;}
-vec3 R1=cross(sy,normal),R2=cross(normal,sx);float det=dot(sx,R1);vec3 gd=sign(det)*(hx*R1+hy*R2)*.03*(1.-smoothstep(90.,220.,dc));normal=normalize(abs(det)*normal-gd);}}`:''}`)
+${layer?`float surfaceRoughness=1.;
+{
+  int layerId=int(vL+.5);
+  vec2 tex=vU*LM[layerId],du=dFdx(tex),dv=dFdy(tex);
+  vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);
+  float fade=1.-smoothstep(80.,225.,length(vViewPosition));
+  if(fade>0. && layerId!=${LID.plain} && layerId!=${LID.glass} && layerId!=${LID.dark}){
+    vec4 detail=textureGrad(uSurf,vec3(tex,float(layerId)),du,dv);
+    vec3 rx=cross(sy,normal),ry=cross(normal,sx);
+    vec3 tu=rx*du.x+ry*dv.x,tv=rx*du.y+ry*dv.y;
+    float inv=sign(dot(rx,sx))*inversesqrt(max(max(dot(tu,tu),dot(tv,tv)),1.e-18));
+    vec2 tilt=(detail.rg*255.-128.)/127.;
+    normal=normalize(normal*sqrt(max(.1,1.-dot(tilt,tilt)))+fade*inv*(tilt.x*tu+tilt.y*tv));
+    diffuseColor.rgb*=mix(1.,detail.a,fade);
+    surfaceRoughness=mix(1.,detail.b,fade);
+  }
+}`:''}`)
      .replace('#include <opaque_fragment>',`${layer||leaf===3?`if(uSnow>.01){vec3 wn=inverseTransformDirection(normal,viewMatrix);float sn=uSnow*smoothstep(.45,.8,wn.y+.2*(texture2D(uNoise,vWp.xz*.23).g-.5));outgoingLight=mix(outgoingLight,(vec3(.80,.86,.95)*(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.02))),sn*.92);}`:''}
 ${layer?`if(abs(vL-${LID.glass}.)<.5&&vChar<.5){vec3 V=normalize(uCam-vWp),N=inverseTransformDirection(normal,viewMatrix),R=reflect(-V,N);float f=.08+.66*pow(1.-clamp(dot(N,V),0.,1.),3.);vec3 sk=skyc(normalize(vec3(R.x,abs(R.y)*.7+.04,R.z)));sk=mix(vec3(dot(sk,vec3(.3,.6,.1))),sk,.42);outgoingLight=mix(outgoingLight,sk*(.62+.36*texture2D(uNoise,vWp.xy*.4+vWp.z*.3).r)+uSunC*2.*pow(max(dot(R,uSunD),0.),180.)*gSh,f);}`:''}
+${layer?`// A simább fa és égetett cserép szórt fénye. Az üveget külön kezeljük.
+#if NUM_DIR_LIGHTS>0
+if(surfaceRoughness<.92 && gSh>.01){
+  vec3 viewDir=normalize(vViewPosition),lightDir=directionalLights[0].direction;
+  vec3 halfDir=normalize(viewDir+lightDir);
+  float gloss=1.-surfaceRoughness;
+  float nDotL=max(dot(normal,lightDir),0.);
+  float lobe=pow(max(0.,dot(normal,halfDir)),mix(8.,106.,gloss*gloss));
+  float fresnel=.035+.17*pow(1.-clamp(dot(viewDir,halfDir),0.,1.),5.);
+  outgoingLight+=directionalLights[0].color*gSh*nDotL*fresnel*lobe*gloss*(.55+1.6*gloss)*(1.-vChar)*(1.-uSnow);
+}
+#endif
+`:''}
 ${post}
 outgoingLight=haze(outgoingLight,vWp,uCam);
 #include <opaque_fragment>`);
@@ -112,7 +138,7 @@ export function depthMat({inst=false,layer=false,key='',vpars='',vert='',un={},m
 uniform float uTime,uS,uWind,uMag;uniform vec3 uCam;varying float vChar,vMud;
 ${layer?'attribute vec4 aC;\n#ifdef INST\nattribute vec4 aT;\n#endif':''}${vpars}`).replace('#include <begin_vertex>',`#include <begin_vertex>
 ${layer?LIFE:''}${vert}`)};m.customProgramCacheKey=()=>'ofd-'+key+inst+layer+!!map;return m}
-export function makeMats(T){U.uNoise.value=T.noise;U.uWave.value=T.wave;U.uArr.value=T.arr;U.uGrass.value=T.grass;const M={};
+export function makeMats(T){U.uNoise.value=T.noise;U.uWave.value=T.wave;U.uArr.value=T.arr;U.uSurf.value=T.surface;U.uGrass.value=T.grass;const M={};
   M.solid=patch(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),{layer:true,key:'solid'});M.solidD=depthMat({layer:true,key:'solid'});
   M.house=patch(new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}),{layer:true,inst:true,key:'house'});M.houseD=depthMat({layer:true,inst:true,key:'house'});
   // feltételezett tárgyak: áttetsző, krétarajzszerű
