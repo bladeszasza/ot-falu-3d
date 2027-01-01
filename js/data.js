@@ -109,6 +109,7 @@ export const REF={
   patnote:['A pati templom, kutatási jegyzet','https://github.com/bladeszasza/patince-3d/blob/main/docs/kutatas.md']};
 // Látnivalók ma. k: kulcs, a szövege si.<k> a js/lang mappában; v: falu; x,z: hely; h: a jel magassága; i: ikon; y: kiírt év (ha üres, a szöveg adja meg);
 // o: honnan való a hely (o OpenStreetMap, l légi fotó, k közelítő); c: nézet [távolság, irány, magasság, a célpont emelése]; s: források
+// A kamera ötödik, opcionális értéke a célpont emelése keskeny képernyőn.
 const si=(k,v,x,z,h,i,y,o,c,s)=>({k,v,x,z,h,i,y,o,c,s:s.split(' ')});
 // A megjelenés becsült éve (start) különbözik a felirat évétől (y).
 const memorial=(k,v,x,z,h,i,y,c,s,start=Number(y),ry=0)=>({...si(k,v,x,z,h,i,y,'k',c,s),start,ry});
@@ -140,7 +141,7 @@ export const SIGHTS=[
  memorial('vcrypt','virt',2245,-847,4.4,'grave','',[10,196,5,.65],'sz_crypt',2021),
  memorial('vcr','virt',2248,-864,4.4,'cross','',[10.6,168,9,1.19],'virt_o sz_vch',2021),
  memorial('vbig','virt',2245,-859,4.6,'cross','',[11,191,8,1.3],'virt_o',2021),
- si('pbar','pat',219,824,4.4,'grotto','1933','l',[11.7,188,7,.64],'op_pam_hu op_hist vd_lurd szka_pat bern'),
+ si('pbar','pat',219,824,4.4,'grotto','1933','l',[9.35,181,5,.36,.63],'op_pam_hu op_hist vd_lurd szka_pat bern'),
  si('pch','pat',684.8,715.5,9.6,'church','','o',[23,145,11,2.4],'op_pam_hu op_hist patnote aps_pat'),
  si('pkf','pat',680.4,722.6,4.4,'cross','1996','k',[10,170,6,1],'op_hist'),
  si('phos','pat',192.6,823.1,4.9,'statue','1940','l',[10.9,164,9,.95],'op_hist_hu'),

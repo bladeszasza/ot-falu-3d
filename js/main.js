@@ -63,7 +63,7 @@ function sightScale(r,icon){
   const height=Math.max(.35,1+2*r.oy-60/innerHeight);
   return clamp(Math.max(width*innerHeight/innerWidth,.98/height),1,2.6)
 }
-A.sight=(k,now)=>{const s=SIGHTS.find(q=>q.k===k);if(!s)return;stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.free();ui.sight(k);layout();url();if(!G)return;const r=A.rig,L=Math.hypot(s.x-r.v.x,s.z-r.v.z),[d,az,el,up=0]=s.c;if(A.S<S1-1){G.ahead(S1-1,S1);vfree={a:A.S,b:S1,t:0,sec:now?.01:2.6}}r.fly({x:s.x,z:s.z,y:G.y(s.x,s.z)+up,d:d*sightScale(r,s.i),az,el},calm||now?0:clamp(1.8+L/1900,2,4.8));r.drift=0;A.fc=-1;freeS()};
+A.sight=(k,now)=>{const s=SIGHTS.find(q=>q.k===k);if(!s)return;stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.free();ui.sight(k);layout();url();if(!G)return;const r=A.rig,L=Math.hypot(s.x-r.v.x,s.z-r.v.z),[d,az,el,up=0,mobileUp=up]=s.c;if(A.S<S1-1){G.ahead(S1-1,S1);vfree={a:A.S,b:S1,t:0,sec:now?.01:2.6}}r.fly({x:s.x,z:s.z,y:G.y(s.x,s.z)+(small()?mobileUp:up),d:d*sightScale(r,s.i),az,el},calm||now?0:clamp(1.8+L/1900,2,4.8));r.drift=0;A.fc=-1;freeS()};
 // egy közös csapás messziről: mind az öt falu egyszerre látszik
 A.joint=j=>{stop();if(A.m!=='free'){A.m='free';seq=null;rew=0;ui.setMode('free')}ui.vill.hidden=true;ui.vv=null;ui.free();layout();url();if(!G)return;const b=lerp(j.s[0],j.s[1],.45);A.S=Math.max(S0,j.s[0]-3);vfree={a:A.S,b,t:0,sec:6};G.ahead(A.S,b);const f=small()?[900,-200,14200,97,36]:[2700,0,10800,113,24];A.rig.fly({x:f[0],z:f[1],d:f[2]*(A.rig.pk||1)*(small()?.8:1),az:f[3],el:f[4]},3);A.rig.drift=.4};
 A.closeVillage=()=>{layout();url()};

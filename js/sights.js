@@ -2,6 +2,7 @@
 // néztük meg, a helyüket az OpenStreetMap vagy a 2023-as szlovák légi felvétel adja (docs/kutatas.md, 12. szakasz). A méretek becslések.
 // Helyi rendszer: a tárgy eleje +z felé néz (a templomoké és a kápolnáé az x tengelyen fekszik), y a talajtól.
 import {walls,roof,win,door,side,church} from './houses.js';
+import {figures} from './pat-grotto.js';
 import {korpusz} from './korpusz.js';
 import {LID} from './textures.js';
 import {rng,lerp} from './util.js';
@@ -40,24 +41,19 @@ export function barlang(B){const r=rng(77),TOP=3.56,ny0=1.26,nw=.45,nk=2.36,ZE=.
   const ny=y=>y<ny0||y>nk+nw?0:y<nk?nw:sqrt(max(0,nw*nw-(y-nk)*(y-nk)));
   const szin=y=>{const q=r(),k=.82+r()*.34;return(y>2&&q<.26?[.40,.42,.30]:q<.34?[.97,.88,.80]:q<.56?[1.02,.98,.90]:q<.74?[.72,.70,.67]:q<.90?[.84,.73,.56]:[.55,.53,.50]).map(v=>v*k)};
   B.with({w:0},()=>{// habarcsmag vízszintes sávokban, a fülke helyén kihagyva
-    B.t([.58,.55,.50],()=>{let y=-.6;for(const e of[0,.35,.7,1,ny0,1.55,1.85,2.1,nk,2.50,2.62,2.70,2.76,nk+nw,3.0,3.2,3.38,TOP-.06]){const h=HW(max(0,(y+e)/2))-.09,n=ny((y+e)/2),z=ZH(max(0,y));if(n>.03){for(const s of[-1,1])B.box('render',s<0?-h:n,y,z,s<0?-n:h,e,ZE);B.box('render',-n-.02,y,z,n+.02,e,-.08)}else B.box('render',-h,y,z,h,e,ZE);y=e}});
+    B.t([.58,.55,.50],()=>{let y=-.6;for(const e of[0,.35,.7,1,ny0,1.55,1.85,2.1,nk,2.50,2.62,2.70,2.76,nk+nw,3.0,3.2,3.38,TOP-.06]){const h=HW(max(0,(y+e)/2))-.09,n=max(ny(y+.001),ny((y+e)/2)),z=ZH(max(0,y));if(n>.03){for(const s of[-1,1])B.box('render',s<0?-h:n,y,z,s<0?-n:h,e,ZE);B.box('render',-n-.02,y,z,n+.02,e,-.08)}else B.box('render',-h,y,z,h,e,ZE);y=e}});
     // kövek soronként, elöl és hátul; a sorok és a kövek mérete változó
     const sor=(el)=>{for(let y=.0;y<TOP-.12;){const h=.17+r()*.13,m=y+h/2,nn=max(ny(y+.02),ny(m),ny(y+h-.02),y<nk&&y+h>nk?nw:0),g=el&&nn?nn+.10:0,pl=el&&m>.84&&m<1.14?.20:0,q=max(g,pl),H=HW(m)-.03;for(const[a,b]of q?[[-H,-q],[q,H]]:[[-H,H]]){for(let x=a;x<b-.05;){let w=min(b-x,.20+r()*.34);if(b-x-w<.12)w=b-x;B.t(szin(y),()=>ko(B,r,x+w/2,m+(r()-.5)*.03,w/2-.012,h/2-.010,el?ZE:-ZH(y),.035+r()*.045));x+=w}}y+=h}};sor(true);B.at(0,0,0,PI,()=>sor(false));
     // a két szél és a tető szabálytalan tömbjei
     for(let y=.10;y<TOP;y+=.21)for(const s of[-1,1])for(const z of[.24,-.14])B.t(szin(y),()=>kb(B,r,s*(HW(y)-.11+r()*.10),y,z*(1-.2*y/TOP),.12+r()*.07,.10+r()*.035,.19,'render',.62));
     for(let y=.2;y<TOP+.1;y+=.13){const a=HW(y);for(const s of[-1,1])if(y>1.6)B.t(szin(y),()=>kb(B,r,s*(a-.16),y+.05,.02,.17+r()*.05,.09+r()*.04,.34-.03*y))}for(const[x,y,w]of[[-.16,3.55,.17],[.15,3.57,.16],[0,3.66,.13]])B.t(szin(3),()=>kb(B,r,x,y,.04,w,.10,.24))});
   // a fülke belseje
-  B.with({w:0},()=>{B.t([.42,.50,.56],()=>{const P=ivP(0,ny0,2*nw-.01,nk+nw-ny0);lap(B,'plaster',(u,v,d)=>[u,v,d],P,-.06);for(let i=1;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];B.quad('plaster',[a[0],a[1],ZE+.02],[b[0],b[1],ZE+.02],[b[0],b[1],-.07],[a[0],a[1],-.07],[[0,0],[.2,0],[.2,.5],[0,.5]])}});B.t([.86,.84,.80],()=>B.box('render',-nw,ny0-.03,-.07,nw,ny0+.03,ZE+.05));
+  B.with({w:0},()=>{B.t([.20,.29,.315],()=>{const P=ivP(0,ny0,2*nw-.01,nk+nw-ny0);lap(B,'plaster',(u,v,d)=>[u,v,d],P,-.06);for(let i=1;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];B.quad('plaster',[a[0],a[1],ZE+.02],[b[0],b[1],ZE+.02],[b[0],b[1],-.07],[a[0],a[1],-.07],[[0,0],[.2,0],[.2,.5],[0,.5]])}});B.t([.86,.84,.80],()=>B.box('render',-nw,ny0-.03,-.07,nw,ny0+.03,ZE+.05));
     // zöld keret, a tetején kis lemezeresz
     B.t([.10,.33,.21],()=>{const z=ZE+.05,p=[[-nw,ny0],[-nw,nk]];for(let i=1;i<=12;i++){const a=PI-PI*i/12;p.push([cos(a)*nw,nk+sin(a)*nw])}p.push([nw,ny0]);for(let i=0;i<p.length-1;i++)B.beam('plain',[...p[i],z],[...p[i+1],z],.065,.08);B.beam('plain',[-nw-.03,ny0,z],[nw+.03,ny0,z],.075,.09);
       const e=[[-nw-.09,nk-.22]];for(let i=0;i<=12;i++){const a=PI-PI*i/12;e.push([cos(a)*(nw+.09),nk+sin(a)*(nw+.09)])}e.push([nw+.09,nk-.22]);for(let i=0;i<e.length-1;i++){const a=e[i],b=e[i+1];B.quad('plain',[a[0],a[1],ZE-.04],[a[0],a[1],ZE+.24],[b[0],b[1],ZE+.24],[b[0],b[1],ZE-.04],[[0,0],[0,.3],[.2,.3],[.2,0]])}});
-    // Szűz Mária: fehér palást, halványkék ruha és öv, imára tett kéz
-    B.t([1.0,.99,.95],()=>B.box('plain',-.24,ny0+.03,.02,.16,ny0+.16,.27,{bev:.015}));B.t([.55,.52,.40],()=>B.ball('render',-.04,ny0+.18,.14,.17,.05,.12,9));
-    B.at(-.04,ny0+.20,.14,.06,()=>{const q=.88;B.t([.80,.93,1.02],()=>B.lathe('plain',0,0,[[.130*q,0],[.118*q,.30*q],[.098*q,.50*q],[.104*q,.62*q],[.110*q,.70*q],[.080*q,.78*q],[.036*q,.82*q],[0,.83*q]],14));B.t([1.05,1.04,1.02],()=>{B.surf('plain',(u,v)=>{const a=lerp(.50,2*PI-.50,u)+PI/2,R=(v<.12?lerp(.074,.096,v/.12):v<.34?lerp(.096,.148,(v-.12)/.22):lerp(.148,.168,(v-.34)/.66))*q*(1+.05*sin(a*7)*v);return[cos(a)*R,(.985-v*.975)*q,sin(a)*R*.92-.012]},22,10);B.ball('plain',0,.925*q,-.016,.074*q,.082*q,.066*q,10);for(const s of[-1,1]){B.pole('plain',[s*.105*q,.70*q,.02],[s*.112*q,.55*q,.085],.042*q,.040*q,7);B.pole('plain',[s*.112*q,.55*q,.085],[s*.020*q,.645*q,.135],.040*q,.024*q,7)}});B.t([.30,.62,.86],()=>{B.lathe('plain',0,0,[[.103*q,.50*q],[.110*q,.525*q],[.103*q,.55*q]],14);for(const s of[-1,1])B.box('plain',s*.024-.015,.12*q,.112,s*.024+.015,.51*q,.124)});B.t([.96,.77,.64],()=>{B.ball('plain',0,.890*q,.024,.050*q,.066*q,.052*q,10);B.ball('plain',0,.672*q,.142,.016,.046,.020,7)})});
-    // a térdelő Bernadett: lila ruha, sötét kendő, fehér fejkendő
-    B.at(-.30,ny0+.03,.22,1.15,()=>{B.t([.42,.29,.50],()=>{B.lathe('plain',0,0,[[.095,0],[.088,.07],[.060,.17],[.056,.24]],12);B.pole('plain',[0,.04,-.02],[0,.03,-.15],.046,.026,7)});B.t([.34,.13,.12],()=>{B.lathe('plain',0,0,[[.064,.17],[.070,.24],[.056,.31],[.026,.345],[0,.35]],12);for(const s of[-1,1])B.pole('plain',[s*.055,.29,.01],[s*.014,.26,.10],.022,.016,6)});B.t([1.04,1.03,1.0],()=>{B.ball('plain',0,.400,-.010,.050,.058,.050,9);B.surf('plain',(u,v)=>{const a=lerp(.75,2*PI-.75,u)+PI/2,R=lerp(.049,.076,v);return[cos(a)*R,.42-v*.20,sin(a)*R-.008]},10,3)});B.t([.95,.75,.61],()=>{B.ball('plain',0,.395,.020,.032,.042,.033,8);B.ball('plain',0,.262,.112,.012,.030,.014,6)})});
-    // fehér liliomok
-    B.t([.80,.84,.80],()=>B.lathe('plain',.27,.26,[[.035,ny0+.03],[.055,ny0+.20],[.060,ny0+.21]],10));for(const[x,z,h]of[[.21,.26,.42],[.29,.30,.36],[.35,.24,.45],[.17,.32,.30],[.27,.22,.52]]){B.t([.22,.42,.17],()=>{B.pole('plain',[.27,ny0+.16,.26],[x,ny0+h,z],.007,.006,4);B.ball('plain',lerp(.27,x,.6),ny0+h*.68,z,.035,.05,.012,6)});B.t([1.06,1.05,.99],()=>{for(let k=0;k<3;k++)B.ball('plain',x+(k-1)*.030,ny0+h+(k&1)*.022,z+.012,.026,.030,.026,6)})}});
+    figures(B,ny0+.03);
+  });
   // ovális kőtábla a fülke alatt; hogy mi áll rajta, azt a szöveg mondja el
   B.with({w:0,tint:[1.05,1.04,1.0]},()=>{const g=kor(0,1.0,1,22).map(p=>[p[0]*.175,1+(p[1]-1)*.128]);lap(B,'plain',(u,v,d)=>[u,v,d],g,ZE+.085);g.forEach((a,i)=>{const b=g[(i+1)%22];B.quad('plain',[a[0],a[1],ZE-.02],[b[0],b[1],ZE-.02],[b[0],b[1],ZE+.085],[a[0],a[1],ZE+.085],[[0,0],[.1,0],[.1,.1],[0,.1]])})});
   B.with({w:0,tint:[.28,.28,.30]},()=>{[.075,.11,.13,.13,.11,.07].forEach((w,i)=>B.box('plain',-w,1.066-i*.027,ZE+.086,w,1.075-i*.027,ZE+.089))});
