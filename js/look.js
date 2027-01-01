@@ -19,8 +19,14 @@ vec3 grade(vec3 c){vec4 T=uTone.w>.5?uTone:vec4(1.,1.,0.,1.);
   float w=T.z;c*=vec3(1.+.055*w,1.,1.-.055*w);
   float l=max(dot(c,vec3(.2126,.7152,.0722)),1e-5);vec3 a=gtc(c),b=c*(gtc(vec3(l)).x/l);c=mix(a,min(b,vec3(1.2)),.30);
   l=dot(c,vec3(.2126,.7152,.0722));float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),sa=(mx-mn)/max(mx,1e-4);
-  c=mix(vec3(l),c,T.y*(1.+.22*(1.-sa)));c=mix(vec3(.18),c,T.x);
-  c+=vec3(-.004,.000,.006)*(1.-smoothstep(0.,.25,l));return clamp(c,0.,1.);}`;
+  // A mély árnyékokban maradjon rajzolat a fák lombján és a ruhákon.
+  float toe=1.-smoothstep(.0,.18,l);
+  c=mix(vec3(l),c,T.y*(1.+.17*(1.-sa)));
+  c=mix(vec3(.18),c,mix(T.x,1.,toe))+vec3(.0013,.0018,.0032)*toe;
+  // A világos vakolat és az ég színei együtt fussanak ki fehérbe.
+  float peak=max(c.r,max(c.g,c.b));
+  if(peak>.81)c*=(1.-.19*exp(-max(0.,peak-.81)/.19))/peak;
+  return clamp(c,0.,1.);}`;
 THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }',TONE+'\nvec3 CustomToneMapping(vec3 color){return grade(color*toneMappingExposure);}');
 // ég: színátmenet és a Nap udvara; légtávlat: a kék jobban szóródik, ezért a távol hűvösebb, de nem tejes
 export const HAZE=`uniform vec3 uZen,uHor,uSunC,uSunD;uniform float uGlow,uFog;uniform vec4 uMs;float gMn=1.;

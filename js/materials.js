@@ -95,7 +95,7 @@ vWp=(modelMatrix*w).xyz;}`);
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
 uniform float uTime,uS,uSnow;uniform vec3 uCam;uniform sampler2D uNoise;varying vec3 vWp;varying float vChar,vMud;float gSh=1.;
 ${layer?`uniform highp sampler2DArray uArr,uSurf;varying vec2 vU;varying float vPt;flat varying float vL;${LMG}\n#ifdef INST\nvarying vec3 vPc;varying float vHy;flat varying float vRf;\n#endif`:''}
-${HAZE}${CLOUDSH}${fpars}`).replace('#include <lights_fragment_begin>',LIGHTS).replace('#include <shadowmap_pars_fragment>',SUNSH).replace('#include <map_fragment>',`#include <map_fragment>
+${HAZE}${CLOUDSH}${layer?CLOUDS:''}${fpars}`).replace('#include <lights_fragment_begin>',LIGHTS).replace('#include <shadowmap_pars_fragment>',SUNSH).replace('#include <map_fragment>',`#include <map_fragment>
 ${layer?`{int L=int(vL+.5);vec4 t=texture(uArr,vec3(vU*LM[L],float(L)));diffuseColor.rgb*=t.rgb;float rf=vPt>9.?floor(vPt-9.5):0.;
 #ifdef INST
 if(vPt<9.)diffuseColor.rgb*=mix(vec3(1.),vPc,vPt);rf=max(rf,vRf);
@@ -140,7 +140,21 @@ ${layer?`float surfaceRoughness=1.;
   }
 }`:''}`)
      .replace('#include <opaque_fragment>',`${layer||leaf===3?`if(uSnow>.01){vec3 wn=inverseTransformDirection(normal,viewMatrix);float sn=uSnow*smoothstep(.45,.8,wn.y+.2*(texture2D(uNoise,vWp.xz*.23).g-.5));outgoingLight=mix(outgoingLight,(vec3(.80,.86,.95)*(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.02))),sn*.92);}`:''}
-${layer?`if(abs(vL-${LID.glass}.)<.5&&vChar<.5){vec3 V=normalize(uCam-vWp),N=inverseTransformDirection(normal,viewMatrix),R=reflect(-V,N);float f=.08+.66*pow(1.-clamp(dot(N,V),0.,1.),3.);vec3 sk=skyc(normalize(vec3(R.x,abs(R.y)*.7+.04,R.z)));sk=mix(vec3(dot(sk,vec3(.3,.6,.1))),sk,.42);outgoingLight=mix(outgoingLight,sk*(.62+.36*texture2D(uNoise,vWp.xy*.4+vWp.z*.3).r)+uSunC*2.*pow(max(dot(R,uSunD),0.),180.)*gSh,f);}`:''}
+${layer?`if(abs(vL-${LID.glass}.)<.5&&vChar<.5){
+  vec3 V=normalize(uCam-vWp),N=inverseTransformDirection(normal,viewMatrix),R=reflect(-V,N);
+  float f=.08+.66*pow(1.-clamp(dot(N,V),0.,1.),3.);
+  // Az üvegben a vízen is látható, napszak szerint változó ég tükröződik.
+  // A horizont alatt a talaj tompább fénye marad.
+  float dist=length(vViewPosition);
+  vec3 sk=skyc(R)*mix(.36,1.,smoothstep(-.26,.04,R.y));
+  if(R.y>0.&&dist<225.){
+    vec4 cloud=pan(R,1.8+2.2*smoothstep(12.,145.,dist));
+    sk=mix(sk,sk*cloud.a+cloud.rgb,smoothstep(.0,.09,R.y)*(1.-smoothstep(145.,225.,dist)));
+  }
+  sk=mix(vec3(dot(sk,vec3(.3,.6,.1))),sk,.62);
+  float tint=.62+.36*textureLod(uNoise,vWp.xy*.4+vWp.z*.3,1.).r;
+  outgoingLight=mix(outgoingLight,sk*tint+uSunC*2.*pow(max(dot(R,uSunD),0.),180.)*gSh,f);
+}`:''}
 ${layer?`// A simább fa és égetett cserép szórt fénye. Az üveget külön kezeljük.
 #if NUM_DIR_LIGHTS>0
 if(surfaceRoughness<.92 && gSh>.01){
